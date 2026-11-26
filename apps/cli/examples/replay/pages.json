@@ -1,0 +1,55 @@
+{
+  "listing": {
+    "url": "https://www.b2b-center.ru/app/next/market-search/",
+    "observedAt": "2026-11-26T00:00:00Z",
+    "html": "<a href=\"https://www.b2b-center.ru/market/securesuite/tender-999999999/\">Поставка ПО</a>"
+  },
+  "pages": [
+    {
+      "externalId": "999999999",
+      "url": "https://www.b2b-center.ru/market/securesuite/tender-999999999/",
+      "observedAt": "2026-11-26T00:00:00Z",
+      "text": "Поставка ПО: SecureSuite. Открытая упрощённая подача коммерческого предложения. К участию допускаются не только субъекты МСП. НМЦ 500 000 руб. Срок подачи до 05.12.2026 18:00 МСК. 10 лицензий SecureSuite для пользователей. Новые лицензии."
+    }
+  ],
+  "fixedByExternalId": {
+    "999999999": {
+      "title": "Поставка ПО: SecureSuite",
+      "customer": null,
+      "publishedAt": null,
+      "deadline": "2026-12-05T18:00:00+03:00",
+      "status": "open",
+      "amountKopecks": 50000000,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": true,
+      "mspOnly": false,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "items": [{ "id": "i1", "name": "SecureSuite", "quantity": 10, "unit": "user" }],
+      "evidence": [
+        { "field": "title", "quote": "Поставка ПО: SecureSuite" },
+        { "field": "deadline", "quote": "05.12.2026 18:00 МСК" },
+        { "field": "status", "quote": "Открытая упрощённая подача" },
+        { "field": "amountKopecks", "quote": "500 000 руб." },
+        { "field": "currency", "quote": "500 000 руб." },
+        { "field": "isSoftware", "quote": "Поставка ПО" },
+        { "field": "simplified", "quote": "упрощённая подача коммерческого предложения" },
+        { "field": "mspOnly", "quote": "не только субъекты МСП" },
+        { "field": "items.i1.name", "quote": "SecureSuite" },
+        { "field": "items.i1.quantity", "quote": "10 лицензий SecureSuite" },
+        { "field": "items.i1.unit", "quote": "для пользователей" }
+      ]
+    }
+  },
+  "discoveryByExternalId": {
+    "999999999": [
+      { "kind": "requirement", "itemId": "i1", "featureId": "license.metric", "importance": "mandatory", "operator": "eq", "value": "user", "quote": "для пользователей" },
+      { "kind": "requirement", "itemId": "i1", "featureId": "license.kind", "importance": "mandatory", "operator": "eq", "value": "new", "quote": "Новые лицензии" },
+      { "kind": "done", "signal": "agent__void" }
+    ]
+  }
+}

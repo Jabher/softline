@@ -1,0 +1,29 @@
+{
+  "name": "@forge/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node --env-file-if-exists=../../.env dist/index.js"
+  },
+  "dependencies": {
+    "@forge/pipeline": "workspace:*",
+    "@forge/reactive-core": "workspace:*",
+    "@forge/reactive-pg": "workspace:*",
+    "@forge/data": "workspace:*",
+    "pg": "^8.16.0",
+    "zod": "^4.0.0",
+    "@forge/mail": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.15.0"
+  }
+}

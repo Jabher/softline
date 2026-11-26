@@ -1,0 +1,662 @@
+{
+  "schema": [
+    {
+      "id": "procedure",
+      "label": "Способ закупки",
+      "type": "text",
+      "unit": null
+    },
+    {
+      "id": "software.family",
+      "label": "Продукт / семейство",
+      "type": "text",
+      "unit": null
+    },
+    {
+      "id": "license.action",
+      "label": "Лицензионное действие",
+      "type": "text",
+      "unit": null
+    },
+    {
+      "id": "price.basis",
+      "label": "Основание цены",
+      "type": "text",
+      "unit": null
+    },
+    {
+      "id": "payment.workdays",
+      "label": "Срок оплаты после акта",
+      "type": "number",
+      "unit": "рабочих дней"
+    }
+  ],
+  "procurements": [
+    {
+      "id": "public:121738628",
+      "externalId": "121738628",
+      "sourceId": "SberB2B через РосТендер",
+      "url": "https://rostender.info/region/sankt-peterburg-gorod/96806815-tender-prodlenie-programmy-dlya-evm-1s-bitriks-upravlenie-sajtom",
+      "title": "Продление 1С-Битрикс: Управление сайтом",
+      "customer": "АО «ЦМКБ «Алмаз»",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-11-24T09:13:00Z",
+      "deadline": "2026-11-27T05:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-121738628",
+      "status": "open",
+      "amountKopecks": 512500,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Закупки малого объёма",
+          "evidence": [
+            {
+              "sourceUrl": "https://rostender.info/region/sankt-peterburg-gorod/96806815-tender-prodlenie-programmy-dlya-evm-1s-bitriks-upravlenie-sajtom",
+              "quote": "Закупки малого объема",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-121738628"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "1С-Битрикс",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "known",
+          "value": "Продление",
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Продление 1С-Битрикс: Управление сайтом",
+          "quantity": null,
+          "unit": null,
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:10912641",
+      "externalId": "10912641",
+      "sourceId": "РТС-Тендер через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "title": "Право доступа к электронной системе «Госфинансы»",
+      "customer": "КУ г. Омска «ХЭЦ «Творчество»",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-11-26T04:54:00Z",
+      "deadline": "2026-11-27T09:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-10912641",
+      "status": "open",
+      "amountKopecks": 4620000,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Запрос цен, малая закупка",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+              "quote": "ЗАПРОС ЦЕН",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-10912641"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Госфинансы",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Право доступа к электронной системе «Госфинансы»",
+          "quantity": 1,
+          "unit": "усл ед",
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:10912570",
+      "externalId": "10912570",
+      "sourceId": "РТС-Тендер через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "title": "Неисключительные права на российскую операционную систему",
+      "customer": "Минцифры Оренбургской области",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-11-26T04:41:00Z",
+      "deadline": "2026-11-26T10:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-10912570",
+      "status": "unknown",
+      "amountKopecks": 18216000,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Запрос цен, малая закупка",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+              "quote": "ЗАПРОС ЦЕН",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-10912570"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Российская ОС, продукт не указан",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Неисключительные права на российскую операционную систему",
+          "quantity": 12,
+          "unit": "шт",
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:0319100002626000990",
+      "externalId": "0319100002626000990",
+      "sourceId": "РТС-Тендер через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "title": "Обновление лицензий Kaspersky Endpoint Security и защиты почты",
+      "customer": "Клиническая больница № 51 ФМБА",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-11-26T04:46:00Z",
+      "deadline": "2026-12-04T01:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-0319100002626000990",
+      "status": "open",
+      "amountKopecks": 88624800,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": false,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Электронный аукцион",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+              "quote": "ЭЛЕКТРОННЫЙ АУКЦИОН",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-0319100002626000990"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Kaspersky",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "known",
+          "value": "Обновление",
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "p1",
+          "name": "ПО, позиция 1 по публичной карточке",
+          "quantity": 576,
+          "unit": "шт",
+          "requirements": []
+        },
+        {
+          "id": "p2",
+          "name": "ПО, позиция 2 по публичной карточке",
+          "quantity": 400,
+          "unit": "шт",
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:0151300008726000103",
+      "externalId": "0151300008726000103",
+      "sourceId": "Сбербанк-АСТ через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "title": "Неисключительные права на ПО и сопровождение",
+      "customer": "Администрация Здвинского района Новосибирской области",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-11-26T03:56:00Z",
+      "deadline": "2026-12-04T01:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-0151300008726000103",
+      "status": "open",
+      "amountKopecks": 208980000,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": false,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": null,
+      "contract": null,
+      "delivery": null,
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Электронный аукцион",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+              "quote": "ЭЛЕКТРОННЫЙ АУКЦИОН",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-0151300008726000103"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Неисключительные права на ПО и сопровождение",
+          "quantity": null,
+          "unit": null,
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:4649309",
+      "externalId": "4649309",
+      "sourceId": "B2B-Center",
+      "url": "https://www.b2b-center.ru/market/okazanie-uslug-po-prodleniiu-antivirusnogo-programmnogo-obespecheniia/tender-4649309/",
+      "title": "Продление Kaspersky EDR: Оптимальный",
+      "customer": "АО «Электросеть»",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-10-23T01:20:00Z",
+      "deadline": "2026-10-29T08:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-4649309",
+      "status": "closed",
+      "amountKopecks": 58765000,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": "Оплата после подписания акта, в течение 7 рабочих дней",
+      "contract": null,
+      "delivery": "Декабрь 2026 — декабрь 2027",
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Запрос коммерческих предложений",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/market/okazanie-uslug-po-prodleniiu-antivirusnogo-programmnogo-obespecheniia/tender-4649309/",
+              "quote": "Запрос коммерческих предложений",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-4649309"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Kaspersky EDR",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "known",
+          "value": "Продление",
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "known",
+          "value": "Без НДС",
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "known",
+          "value": 7,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Продление Kaspersky EDR: Оптимальный",
+          "quantity": 1,
+          "unit": "ед",
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:4630362",
+      "externalId": "4630362",
+      "sourceId": "B2B-Center",
+      "url": "https://www.b2b-center.ru/market/okazanie-uslug-po-prodleniiu-antivirusnogo-programmnogo-obespecheniia/tender-4630362/",
+      "title": "Продление Kaspersky EDR: Оптимальный, предыдущая процедура",
+      "customer": "АО «Электросеть»",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-10-09T02:25:00Z",
+      "deadline": "2026-10-15T08:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-4630362",
+      "status": "closed",
+      "amountKopecks": 50908800,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": "Оплата после подписания акта, в течение 7 рабочих дней",
+      "contract": null,
+      "delivery": "Декабрь 2026 — декабрь 2027",
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Запрос коммерческих предложений",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/market/okazanie-uslug-po-prodleniiu-antivirusnogo-programmnogo-obespecheniia/tender-4630362/",
+              "quote": "Запрос коммерческих предложений",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-4630362"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Kaspersky EDR",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "known",
+          "value": "Продление",
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "known",
+          "value": "Без НДС",
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "known",
+          "value": 7,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Продление Kaspersky EDR: Оптимальный, предыдущая процедура",
+          "quantity": 1,
+          "unit": "ед",
+          "requirements": []
+        }
+      ]
+    },
+    {
+      "id": "public:4459987",
+      "externalId": "4459987",
+      "sourceId": "B2B-Center",
+      "url": "https://www.b2b-center.ru/market/otkrytyi-zapros-predlozhenii-na-pravo-zakliucheniia-dogovora-na-prodlenie/tender-4459987/",
+      "title": "Продление Kaspersky Endpoint Security и Kaspersky Security для почты",
+      "customer": "ТКБ БАНК ПАО",
+      "observedAt": "2026-11-26T13:17:02Z",
+      "publishedAt": "2026-05-22T08:35:00Z",
+      "deadline": "2026-05-28T09:00:00Z",
+      "provenance": "replay",
+      "documentId": "public-4459987",
+      "status": "closed",
+      "amountKopecks": null,
+      "currency": "RUB",
+      "isSoftware": true,
+      "simplified": null,
+      "mspOnly": null,
+      "hasSpecification": null,
+      "payment": "Предпочтительна постоплата",
+      "contract": null,
+      "delivery": "По ТЗ",
+      "quoteValidUntil": null,
+      "features": [
+        {
+          "featureId": "procedure",
+          "status": "known",
+          "value": "Открытый запрос предложений",
+          "evidence": [
+            {
+              "sourceUrl": "https://www.b2b-center.ru/market/otkrytyi-zapros-predlozhenii-na-pravo-zakliucheniia-dogovora-na-prodlenie/tender-4459987/",
+              "quote": "Без указания цены",
+              "observedAt": "2026-11-26T13:17:02Z",
+              "documentId": "public-4459987"
+            }
+          ]
+        },
+        {
+          "featureId": "software.family",
+          "status": "known",
+          "value": "Kaspersky",
+          "evidence": []
+        },
+        {
+          "featureId": "license.action",
+          "status": "known",
+          "value": "Продление",
+          "evidence": []
+        },
+        {
+          "featureId": "price.basis",
+          "status": "known",
+          "value": "Цена не опубликована",
+          "evidence": []
+        },
+        {
+          "featureId": "payment.workdays",
+          "status": "unknown",
+          "value": null,
+          "evidence": []
+        }
+      ],
+      "items": [
+        {
+          "id": "lot",
+          "name": "Продление Kaspersky Endpoint Security и Kaspersky Security для почты",
+          "quantity": null,
+          "unit": null,
+          "requirements": []
+        }
+      ]
+    }
+  ],
+  "products": [],
+  "coverage": [
+    {
+      "sourceId": "SberB2B через РосТендер",
+      "url": "https://rostender.info/region/sankt-peterburg-gorod/96806815-tender-prodlenie-programmy-dlya-evm-1s-bitriks-upravlenie-sajtom",
+      "checkedAt": "2026-11-26T13:17:02Z",
+      "status": "partial",
+      "discovered": 1,
+      "read": 1,
+      "detail": "Ручная выборка публичных карточек и поисковой выдачи для проверки XLSX. Данные не подтверждены на момент подачи. Архивные записи сохранены; условия без подтверждения неизвестны.",
+      "provenance": "replay"
+    },
+    {
+      "sourceId": "РТС-Тендер через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "checkedAt": "2026-11-26T13:17:02Z",
+      "status": "partial",
+      "discovered": 3,
+      "read": 3,
+      "detail": "Ручная выборка публичных карточек и поисковой выдачи для проверки XLSX. Данные не подтверждены на момент подачи. Архивные записи сохранены; условия без подтверждения неизвестны.",
+      "provenance": "replay"
+    },
+    {
+      "sourceId": "Сбербанк-АСТ через B2B-Center",
+      "url": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+      "checkedAt": "2026-11-26T13:17:02Z",
+      "status": "partial",
+      "discovered": 1,
+      "read": 1,
+      "detail": "Ручная выборка публичных карточек и поисковой выдачи для проверки XLSX. Данные не подтверждены на момент подачи. Архивные записи сохранены; условия без подтверждения неизвестны.",
+      "provenance": "replay"
+    },
+    {
+      "sourceId": "B2B-Center",
+      "url": "https://www.b2b-center.ru/market/okazanie-uslug-po-prodleniiu-antivirusnogo-programmnogo-obespecheniia/tender-4649309/",
+      "checkedAt": "2026-11-26T13:17:02Z",
+      "status": "partial",
+      "discovered": 3,
+      "read": 3,
+      "detail": "Ручная выборка публичных карточек и поисковой выдачи для проверки XLSX. Данные не подтверждены на момент подачи. Архивные записи сохранены; условия без подтверждения неизвестны.",
+      "provenance": "replay"
+    }
+  ]
+}

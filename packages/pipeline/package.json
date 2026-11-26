@@ -1,0 +1,39 @@
+{
+  "name": "@forge/pipeline",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./scan": {
+      "types": "./dist/scan.d.ts",
+      "import": "./dist/scan.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "@forge/domain": "workspace:*",
+    "@forge/reactive-core": "workspace:*",
+    "@forge/matching": "workspace:*",
+    "@forge/reports": "workspace:*",
+    "@forge/quotations": "workspace:*",
+    "@forge/artifacts": "workspace:*",
+    "@forge/mail": "workspace:*",
+    "@forge/extraction": "workspace:*",
+    "@forge/catalog": "workspace:*",
+    "@forge/marketplaces": "workspace:*",
+    "@forge/models": "workspace:*",
+    "@forge/page-reader": "workspace:*",
+    "zod": "^4.0.0"
+  },
+  "devDependencies": {
+    "@forge/data": "workspace:*"
+  }
+}
