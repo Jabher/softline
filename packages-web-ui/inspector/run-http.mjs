@@ -11,6 +11,7 @@ import { generateQuotation, quotationReadiness } from "@forge/quotations";
 import { qualify } from "@forge/step-qualification";
 import { procurementSourceText } from "@forge/workflows";
 import { computeEffectiveDeal } from "./runs.mjs";
+import { effectiveProto, isAllowedOrigin } from "./http-security.mjs";
 
 function normalizeProcurementForReport(doc, run) {
   const createdAt = run.createdAt ?? new Date().toISOString();
@@ -166,6 +167,8 @@ function buildEffectiveDetail(job, run) {
       margin: eff.margin,
       riskFlags: eff.riskFlags,
       readiness,
+      softwareSummary: eff.softwareSummary,
+      statusSummary: eff.statusSummary,
     },
   };
 }
@@ -208,9 +211,9 @@ export async function handleRuns(req, res, url, store, send) {
   const parts = url.pathname.split("/").filter(Boolean);
   try {
     if (req.method === "POST" || req.method === "PATCH") {
-      if (req.headers.origin !== `http://${req.headers.host}`) {
+      if (!isAllowedOrigin(req, req.headers.host ?? "", { required: true })) {
         send(403, {
-          error: "Для запуска используйте локальный веб-интерфейс.",
+          error: "Для запуска используйте веб-интерфейс этого домена.",
         });
         return true;
       }
@@ -271,7 +274,7 @@ export async function handleRuns(req, res, url, store, send) {
           .slice(0, 16);
         const intentId = `web-digest:${run.id}:${hash}`;
         const baseMsg = digestMessage(intentId, to, artifact, run.id);
-        const deepLink = `http://${req.headers.host}/?run=${encodeURIComponent(run.id)}`;
+        const deepLink = `${effectiveProto(req)}://${req.headers.host}/searches/${encodeURIComponent(run.id)}`;
         const message = {
           ...baseMsg,
           text: `${baseMsg.text}\nОткрыть в рабочем столе: ${deepLink}`,
@@ -333,7 +336,7 @@ export async function handleRuns(req, res, url, store, send) {
           inputs.offer,
           artifact,
         );
-        const deepLink = `http://${req.headers.host}/?run=${encodeURIComponent(run.id)}&job=${encodeURIComponent(job.id)}`;
+        const deepLink = `${effectiveProto(req)}://${req.headers.host}/searches/${encodeURIComponent(run.id)}/deals/${encodeURIComponent(job.id)}/kp`;
         const marginLine =
           inputs.margin?.profitKopecks != null
             ? `\nРасчётная маржа: ${moneyText(inputs.margin.profitKopecks)} (${inputs.margin.marginPercent}%)`

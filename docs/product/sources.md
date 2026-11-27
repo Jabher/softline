@@ -96,4 +96,6 @@ Arrival подключён локально и использован в исп�
   - `bidzaar` — SSR `script#bidzaar-state` (страница 1) и скачивание публичных вложений.
 - **Ограничено Anti-DDoS (1):** `rts` (`market.rts-tender.ru` / `rts-tender.ru` отдаёт HTTP 503 «Anti-DDoS защита» даже с РФ-IP; часть процедур РТС приходит через агрегатор B2B-Center).
 - **Требуют учётной записи / API поставщика Softline (5):** `maksmart`, `uptrade`, `industrial-market`, `vesna`, `cpp` (`цпп.рус`).
-- **Сетевой доступ:** в продакшене в РФ все 8 публичных источников работают напрямую без прокси; при локальной отладке из-за пределов РФ можно использовать стандартный механизм Node 26 `NODE_USE_ENV_PROXY=1 HTTPS_PROXY=...`.
+- **Сетевой доступ и вложения:**
+  - В продакшене в РФ все 8 публичных источников работают напрямую без прокси; при локальной отладке из-за пределов РФ можно использовать стандартный механизм Node 26 `NODE_USE_ENV_PROXY=1 HTTPS_PROXY=...`.
+  - Для агрегированных карточек B2B-Center промежуточные ссылки `/search/documentLink?...` автоматически разрешаются в прямую ссылку через `POST /search/api/DocumentLink` (с CSRF-токеном из cookie страницы, без обхода интерактивной капчи); при прямом скачивании файлов с `zakupki.gov.ru` автоматически доверяется встроенному корневому сертификату Минцифры РФ ([russian-trusted-root-ca.pem](../../packages-processing-steps/document-text/certs/russian-trusted-root-ca.pem)), а при локальной отладке через прокси достаточно задать `NODE_EXTRA_CA_CERTS=packages-processing-steps/document-text/certs/russian-trusted-root-ca.pem`.

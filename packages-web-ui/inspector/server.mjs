@@ -1,5 +1,11 @@
 import { RunStore } from "./runs.mjs";
 import { handleRuns } from "./run-http.mjs";
+import {
+  effectiveProto,
+  isAllowedHost,
+  isAllowedOrigin,
+  parseAllowedHosts,
+} from "./http-security.mjs";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -53,7 +59,8 @@ const isSpaRoute = (pathname) =>
   pathname === "/" ||
   pathname === "/searches" ||
   pathname.startsWith("/searches/");
-export function createInspectorServer({ runStore } = {}) {
+export function createInspectorServer({ runStore, allowedHosts } = {}) {
+  const hostsAllowlist = parseAllowedHosts(allowedHosts);
   const ready = runStore
     ? Promise.resolve(runStore)
     : new RunStore(fileURLToPath(new URL("outputs/web-runs/", root))).init();
@@ -67,12 +74,9 @@ export function createInspectorServer({ runStore } = {}) {
     };
     try {
       const host = req.headers.host ?? "";
-      if (!/^(127\.0\.0\.1|localhost)(:\d+)?$/.test(host))
-        return send(403, { error: "Local access only" });
-      if (
-        req.headers.origin &&
-        ![`http://${host}`].includes(req.headers.origin)
-      )
+      if (!isAllowedHost(host, hostsAllowlist))
+        return send(403, { error: "Host not allowed" });
+      if (!isAllowedOrigin(req, host, { required: false }))
         return send(403, { error: "Cross-origin access denied" });
 
       res.setHeader("X-Content-Type-Options", "nosniff");
@@ -80,7 +84,11 @@ export function createInspectorServer({ runStore } = {}) {
         "Content-Security-Policy",
         "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
       );
-      const url = new URL(req.url, `http://${host}`);
+      const proto = effectiveProto(req);
+      const url = new URL(req.url, `${proto}://${host}`);
+      if (req.method === "GET" && url.pathname === "/healthz") {
+        return send(200, { ok: true });
+      }
       if (req.method === "GET" && url.pathname === "/api/sources") {
         return send(200, { sources: sourceCatalog });
       }
@@ -253,7 +261,8 @@ export function createInspectorServer({ runStore } = {}) {
 }
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.INSPECTOR_PORT ?? 4317);
-  createInspectorServer().listen(port, "127.0.0.1", () =>
-    console.log(`Inspector http://127.0.0.1:${port}`),
+  const listenHost = process.env.INSPECTOR_HOST ?? "127.0.0.1";
+  createInspectorServer().listen(port, listenHost, () =>
+    console.log(`Inspector http://${listenHost}:${port}`),
   );
 }

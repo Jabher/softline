@@ -381,3 +381,41 @@ test('derives isSoftware/simplified/mspOnly and falls back to vendor-level place
   assert.equal(auctionProj.simplified, false);
   assert.equal(auctionProj.mspOnly, true);
 });
+
+test('buildProcurementProjection falls back to party.organizer feature or attachmentTexts for customer while preferring explicit document.customer', () => {
+  const fromFeature = buildProcurementProjection(
+    {
+      id: 'cust-feat',
+      customer: null,
+      features: [{ featureId: 'party.organizer', status: 'known', value: 'ООО Организатор', evidence: [] }],
+    },
+    { positions: [] },
+  );
+  assert.equal(fromFeature.customer, 'ООО Организатор');
+
+  const fromAttachment = buildProcurementProjection(
+    {
+      id: 'cust-att',
+      customer: null,
+      attachmentTexts: [
+        {
+          status: 'complete',
+          markdown:
+            '2 | Заказчик (Организатор):ГАУЗ КО «Калужская поликлиника»Адрес заказчика (место нахождения):248000 | Контакт',
+        },
+      ],
+    },
+    { positions: [] },
+  );
+  assert.equal(fromAttachment.customer, 'ГАУЗ КО «Калужская поликлиника»');
+
+  const explicit = buildProcurementProjection(
+    {
+      id: 'cust-explicit',
+      customer: 'Явный Заказчик',
+      features: [{ featureId: 'party.organizer', status: 'known', value: 'ООО Организатор', evidence: [] }],
+    },
+    { positions: [] },
+  );
+  assert.equal(explicit.customer, 'Явный Заказчик');
+});

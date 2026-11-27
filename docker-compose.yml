@@ -1,0 +1,59 @@
+services:
+  inspector:
+    build: .
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      NODE_ENV: production
+      INSPECTOR_HOST: 0.0.0.0
+      INSPECTOR_PORT: "4317"
+      INSPECTOR_ALLOWED_HOSTS: "${INSPECTOR_ALLOWED_HOSTS:-${APP_DOMAIN:-localhost}}"
+      NODE_EXTRA_CA_CERTS: /app/packages-processing-steps/document-text/certs/russian-trusted-root-ca.pem
+      DOCUMENT_TEXT_PYTHON: /opt/document-text-venv/bin/python3
+    volumes:
+      - ./outputs:/app/outputs
+    expose:
+      - "4317"
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:4317/healthz"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      inspector:
+        condition: service_healthy
+    environment:
+      APP_DOMAIN: "${APP_DOMAIN:-localhost}"
+    ports:
+      - "${CADDY_HTTP_PORT:-80}:80"
+      - "${CADDY_HTTPS_PORT:-443}:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+  postgres:
+    image: postgres:18
+    profiles: ["db"]
+    environment:
+      POSTGRES_USER: forge
+      POSTGRES_PASSWORD: forge
+      POSTGRES_DB: forge
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - forge_pg:/var/lib/postgresql
+
+volumes:
+  caddy_data:
+  caddy_config:
+  forge_pg:

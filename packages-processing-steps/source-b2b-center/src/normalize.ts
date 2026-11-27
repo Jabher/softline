@@ -104,7 +104,7 @@ export function normalizeHtml(raw: unknown): Observation {
   };
   const statusSelector = aggregate ? prop('Статус') : 'body';
   const statusText = aggregate ? clean($(statusSelector).text()) : /Процедура находится в архиве/u.test($('body').text()) ? 'Процедура находится в архиве' : '';
-  const stage = /архив/iu.test(statusText) ? known('archived', statusSelector) : /при[её]м (заявок|предложений)/iu.test(statusText) ? known('accepting', statusSelector) : /отмен/iu.test(statusText) ? known('cancelled', statusSelector) : unknown();
+  const stage = /архив/iu.test(statusText) ? known('archived', statusSelector) : /(?:при[её]м|подач[аи])\s+(?:заявок|предложений)/iu.test(statusText) ? known('accepting', statusSelector) : /отмен/iu.test(statusText) ? known('cancelled', statusSelector) : unknown();
   const items: unknown[] = [];
   const positionRows = $('.card-table__position').not('.card-table--dropdown-details');
   if (positionRows.length > 200) throw new Error('Card exceeds 200 positions; requires separate large-card processing');
@@ -142,8 +142,34 @@ export function normalizeHtml(raw: unknown): Observation {
     if (m && decimal(m[1])) items.push({ id: `${key}:summary`, title: text(titleSelector), description: unknown(), quantity: known(decimal(m[1]), quantitySelector), unit: known({ raw: m[2], code: null, system: null }, quantitySelector), classifications: unread(), prices: unread(), attributes: [] });
   }
   const methodSelector = aggregate ? '.card-item__tag-container .card-item__tag-item:last-child' : row('Способ закупки, согласно положению');
+  function orgParty(label: 'Заказчик' | 'Организатор') {
+    const titles = $('.card-item__organization-title');
+    const idx = titles.toArray().findIndex(e => clean($(e).text()).replace(/:$/u, '') === label);
+    if (idx < 0) return unknown();
+    const main = titles.eq(idx).next('.card-item__organization-main');
+    const target = main.find('.text--bold').first();
+    if (!target.length) return unknown();
+    const cloned = target.clone();
+    cloned.find('.show_statistic_organizer').remove();
+    const value = clean(cloned.text());
+    if (!value) return unknown();
+    const chain: string[] = [];
+    let node = target;
+    while (node.length && node[0]?.type === 'tag') {
+      const tag = node[0].name;
+      chain.unshift(`${tag}:nth-of-type(${node.prevAll(tag).length + 1})`);
+      node = node.parent();
+    }
+    return known(value, chain.join(' > '));
+  }
   const organizerSelector = aggregate ? prop('Организатор') : '#trade-info-organizer-name > td:nth-child(2)';
-  const organizer = text(organizerSelector);
+  const organizerFromOrgBlock = aggregate ? orgParty('Организатор') : unknown();
+  const organizer = organizerFromOrgBlock.state === 'known' ? organizerFromOrgBlock : text(organizerSelector);
+  const buyer = aggregate ? orgParty('Заказчик') : unknown();
+  const partiesEntries = [
+    ...(buyer.state === 'known' ? [{ role: 'buyer' as const, name: buyer, legalName: unknown(), identifiers: [], address: unknown() }] : []),
+    ...(organizer.state === 'known' ? [{ role: 'organizer' as const, name: organizer, legalName: unknown(), identifiers: [], address: text(row('Местонахождение заказчика')) }] : []),
+  ];
   const originLink = $('.card-item__tag-container a[href]').first();
   const originUrl = originLink.attr('href');
   let origin: string | null = aggregate ? null : 'b2b-center';
@@ -163,7 +189,7 @@ export function normalizeHtml(raw: unknown): Observation {
     schemaVersion: 1, observationId, observedVia: { platform: 'b2b-center', section: aggregate ? 'aggregator' : 'market', tenant: null }, sourceUrl: input.url, observedAt: input.observedAt, transport: 'http-html', provenance: input.provenance, parserVersion,
     rawArtifact: { uri: input.artifactUri, sha256: hash, mediaType: 'text/html' }, completeness: { listing: 'not-read', detail: 'partial', items: 'partial', attachments: 'partial' },
     records: [{ kind: 'procurement', identity: { sourceRecordKey: key, originPlatform: origin ? known(origin, aggregate ? '.card-item__tag-container' : 'h1') : unknown(), identifiers: [{ namespace: 'b2b-center:record', value: id, scope: 'procedure' }], canonicalUrl: known(input.url, 'head'), relatedRecords: [] }, data: {
-      title: text(titleSelector), description: unknown(), visibility: known('public', titleSelector), direction: unknown(), parties: { completeness: 'partial', entries: organizer.state === 'known' ? [{ role: 'organizer', name: organizer, legalName: unknown(), identifiers: [], address: text(row('Местонахождение заказчика')) }] : [] },
+      title: text(titleSelector), description: unknown(), visibility: known('public', titleSelector), direction: unknown(), parties: { completeness: 'partial', entries: partiesEntries },
       procedure: { method: text(methodSelector), legalRegime: aggregate ? text('.card-item__tag-container .card-item__tag-item:first-child') : unknown(), purpose: unknown() }, stage, rawStatus: statusText ? known(statusText, statusSelector) : unknown(),
       dates: { publishedAt: date(aggregate ? '.card-item__info-main time' : '#trade_info_date_begin > td:nth-child(2)'), sourceModifiedAt: date(row('Дата последнего редактирования')), submissionStartsAt: unknown(), submissionEndsAt: date(aggregate ? '.card-item__info-end-date time' : '#trade_info_date_end > td:nth-child(2)', aggregate ? undefined : $('#trade_info_date_end').attr('data-end-date')), evaluationAt: unknown(), awardAt: unknown(), roundId: unknown() },
       prices: { completeness: 'partial', entries: [price] }, lots: unread(), unassignedItems: { completeness: 'partial', entries: items }, terms: { payment: text(row('Условия оплаты')), delivery: text(row('Условия поставки')), contract: unknown(), quoteValidity: unknown() },

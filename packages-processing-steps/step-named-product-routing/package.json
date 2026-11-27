@@ -17,7 +17,7 @@
   },
   "dependencies": {
     "@forge/workflow-runtime": "workspace:*",
-    "@here.build/arrival": "link:../../../arrival/packages/arrival",
+    "@here.build/arrival": "0.11.0",
     "zod": "4.5.4"
   }
 }

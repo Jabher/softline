@@ -87,3 +87,31 @@ test('malformed anchor hrefs in HTML do not crash card normalization', async () 
  const record = normalizeHtml({ ...input, html: input.html + '<a href="http://[invalid">broken</a>' }).records[0];
  assert.ok(record?.kind === 'procurement');
 });
+
+test('aggregate status Подача заявок maps to accepting and organization blocks yield buyer and organizer without suffix noise', async () => {
+ const input = await fixture('aggregate');
+ const $ = load(input.html);
+ $('.card-item__properties-cell').each((_, el) => {
+  if ($(el).find('.card-item__properties-name').text().trim() === 'Статус') {
+   $(el).find('.card-item__properties-desc').text('Подача заявок');
+  }
+ });
+ const orgHtml = `
+  <div><div class="card-item__organization-title">Организатор:</div><div class="card-item__organization-main"><p><a class="text--bold" href="/org/1">ГАУЗ КО «Стоматологическая поликлиника» <span class="show_statistic_organizer">(все закупки)</span></a></p></div></div>
+  <div><div class="card-item__organization-title">Заказчик:</div><div class="card-item__organization-main"><p><span class="text--bold">ГАУЗ КО «Стоматологическая поликлиника»</span></p></div></div>
+ `;
+ $('body').append(orgHtml);
+ const fullHtml = $.html();
+ const record = normalizeHtml({ ...input, html: fullHtml }).records[0];
+ assert.ok(record?.kind === 'procurement');
+ assert.equal(record.data.stage.state === 'known' && record.data.stage.value, 'accepting');
+ const buyer = record.data.parties.entries.find(p => p.role === 'buyer');
+ const organizer = record.data.parties.entries.find(p => p.role === 'organizer');
+ assert.ok(buyer?.name.state === 'known' && organizer?.name.state === 'known');
+ assert.equal(buyer.name.value, 'ГАУЗ КО «Стоматологическая поликлиника»');
+ assert.equal(organizer.name.value, 'ГАУЗ КО «Стоматологическая поликлиника»');
+ const $check = load(fullHtml);
+ for (const ev of [...buyer.name.evidence, ...organizer.name.evidence]) {
+  assert.ok($check(ev.locator.value).length > 0);
+ }
+});

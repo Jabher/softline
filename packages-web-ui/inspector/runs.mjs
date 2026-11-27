@@ -4,6 +4,11 @@ import { mkdir, readFile, writeFile, rename, readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { scanPublicSources, identifyPublicSource } from "@forge/pipeline/public-sources";
 import { analyzeDocument, modelSnapshot } from "./run-model.mjs";
+import {
+  computeDealStatusSummary,
+  computeSoftwareSummary,
+  isCatalogLine,
+} from "./deal-status.mjs";
 export const models = [
   "qwen4-max",
   "GigaChat/GigaChat-4-708B-A41",
@@ -28,9 +33,6 @@ const positiveInt = (v, fallback = 1) => {
   const n = Number(v);
   return Number.isFinite(n) && n > 0 ? Math.max(1, Math.round(n)) : fallback;
 };
-
-export const MANAGER_STATUSES = ["new", "in-progress", "quoted", "dismissed"];
-export const ELIGIBILITY_OVERRIDES = ["eligible", "needs-review", "rejected"];
 
 export function computeEffectiveDeal(job, run, now = new Date()) {
   const baseProc = job.result?.procurementProjection ?? job.document ?? {};
@@ -92,7 +94,7 @@ export function computeEffectiveDeal(job, run, now = new Date()) {
           itemId: nonEmpty(ml.itemId) ?? orig?.itemId ?? `manual-${idx + 1}`,
           product: {
             id: orig?.product?.id ?? `manual:${nonEmpty(ml.sku) ?? idx + 1}`,
-            sku: nonEmpty(ml.sku) ?? orig?.product?.sku ?? `POS-${idx + 1}`,
+            sku: nonEmpty(ml.sku) ?? "",
             name: nonEmpty(ml.name) ?? orig?.product?.name ?? "Позиция ПО",
             url: orig?.product?.url ?? "",
             category: orig?.product?.category ?? "software",
@@ -176,22 +178,39 @@ export function computeEffectiveDeal(job, run, now = new Date()) {
       ? Math.round((revenueKopecks / nmcKopecks) * 1000) / 10
       : null;
 
+  const deadlineMs = procurement.deadline
+    ? Date.parse(procurement.deadline) - now.getTime()
+    : Number.NaN;
+  const isExpired = Number.isFinite(deadlineMs) && deadlineMs <= 0;
+  const isUrgent =
+    Number.isFinite(deadlineMs) && deadlineMs > 0 && deadlineMs <= 24 * 3600 * 1000;
+
+  if (isExpired) {
+    procurement.status = "closed";
+  }
+
   const origElig =
     job.result?.eligibility ??
     (job.result?.disposition === "excluded"
       ? { kind: "rejected", reasons: [job.result.reason ?? "Исключено"] }
       : null);
-  const eligibility = m?.eligibilityOverride
-    ? {
-        kind: m.eligibilityOverride,
-        reasons: nonEmpty(m.eligibilityComment)
-          ? [m.eligibilityComment.trim()]
-          : (origElig?.reasons ?? []),
-        overridden: true,
-        originalKind: origElig?.kind ?? null,
-      }
-    : origElig
-      ? { ...origElig, overridden: false, originalKind: origElig.kind }
+  const eligibility = origElig
+    ? isExpired && origElig.kind !== "rejected"
+      ? {
+          ...origElig,
+          kind: "rejected",
+          reasons: ["Срок подачи истёк"],
+          overridden: false,
+          originalKind: origElig.kind,
+        }
+      : { ...origElig, overridden: false, originalKind: origElig.kind }
+    : isExpired
+      ? {
+          kind: "rejected",
+          reasons: ["Срок подачи истёк"],
+          overridden: false,
+          originalKind: null,
+        }
       : null;
 
   const riskFlags = [];
@@ -218,19 +237,35 @@ export function computeEffectiveDeal(job, run, now = new Date()) {
   ) {
     riskFlags.push("over-nmc");
   }
-  if (procurement.deadline) {
-    const ms = Date.parse(procurement.deadline) - now.getTime();
-    if (Number.isFinite(ms)) {
-      if (ms <= 0) riskFlags.push("expired");
-      else if (ms <= 24 * 3600 * 1000) riskFlags.push("urgent");
-    }
+  if (isExpired) {
+    riskFlags.push("expired");
+  } else if (isUrgent) {
+    riskFlags.push("urgent");
   }
+
+  const softwareSummary = computeSoftwareSummary(job, {
+    procurement,
+    offer,
+    eligibility,
+  });
+  const statusSummary = computeDealStatusSummary(
+    job,
+    {
+      procurement,
+      offer,
+      eligibility,
+      riskFlags,
+    },
+    softwareSummary,
+  );
 
   return {
     procurement,
     offer,
     eligibility,
     riskFlags,
+    softwareSummary,
+    statusSummary,
     margin: {
       discountPercent,
       revenueKopecks,
@@ -318,9 +353,8 @@ export class RunStore {
     const now = new Date();
     const jobs = r.jobs.map((j) => {
       const eff = computeEffectiveDeal(j, r, now);
-      const managerStatus = MANAGER_STATUSES.includes(j.manager?.status)
-        ? j.manager.status
-        : "new";
+      const offerLines = eff.offer?.lines ?? [];
+      const catalogLinesCount = offerLines.filter(isCatalogLine).length;
       const managerEdited = Boolean(
         j.manager &&
           (j.manager.lines != null ||
@@ -329,10 +363,7 @@ export class RunStore {
             j.manager.contract != null ||
             j.manager.delivery != null ||
             j.manager.quoteValidUntil != null ||
-            j.manager.discountPercent != null ||
-            j.manager.eligibilityOverride != null ||
-            nonEmpty(j.manager.note) != null ||
-            managerStatus !== "new"),
+            j.manager.discountPercent != null),
       );
       return {
         ...j,
@@ -355,13 +386,14 @@ export class RunStore {
         eligibilityOriginalKind: eff.eligibility?.originalKind ?? null,
         eligibilityReasons: eff.eligibility?.reasons ?? [],
         offerStatus: eff.offer?.status ?? null,
-        offerLinesCount: eff.offer?.lines?.length ?? 0,
+        offerLinesCount: offerLines.length,
+        catalogLinesCount,
         offerTotalKopecks: eff.offer?.totalKopecks ?? null,
         margin: eff.margin,
-        managerStatus,
         managerEdited,
-        managerNote: j.manager?.note ?? "",
         riskFlags: eff.riskFlags,
+        softwareSummary: eff.softwareSummary,
+        statusSummary: eff.statusSummary,
         document: undefined,
         result: undefined,
         traces: undefined,
@@ -370,26 +402,33 @@ export class RunStore {
       };
     });
 
-    const activeJobs = jobs.filter((j) => j.managerStatus !== "dismissed");
+    const hasEffectiveOffer = (j) =>
+      (j.catalogLinesCount ?? 0) > 0 ||
+      ((j.offerLinesCount ?? 0) > 0 && j.offerTotalKopecks != null);
+
     const businessCounts = {
-      eligible: activeJobs.filter((j) => j.eligibilityKind === "eligible").length,
-      needsReview: activeJobs.filter((j) => j.eligibilityKind === "needs-review").length,
-      rejected: jobs.filter((j) => j.eligibilityKind === "rejected").length,
-      offerReady: activeJobs.filter(
-        (j) => (j.offerLinesCount ?? 0) > 0 && j.eligibilityKind !== "rejected",
+      eligible: jobs.filter((j) => j.eligibilityKind === "eligible").length,
+      needsReview: jobs.filter(
+        (j) =>
+          j.eligibilityKind === "needs-review" ||
+          (j.eligibilityKind == null && j.status === "done" && Boolean(j.needsReview)),
       ).length,
-      urgent: activeJobs.filter(
+      rejected: jobs.filter((j) => j.eligibilityKind === "rejected").length,
+      offerReady: jobs.filter(
+        (j) => j.eligibilityKind !== "rejected" && hasEffectiveOffer(j),
+      ).length,
+      urgent: jobs.filter(
         (j) =>
           j.eligibilityKind !== "rejected" &&
           j.riskFlags.includes("urgent"),
       ).length,
-      inWork: activeJobs.filter(
+      inWork: jobs.filter(
         (j) =>
-          j.eligibilityKind === "eligible" ||
-          ((j.offerLinesCount ?? 0) > 0 && j.eligibilityKind !== "rejected"),
+          j.eligibilityKind !== "rejected" &&
+          (j.eligibilityKind === "eligible" || hasEffectiveOffer(j)),
       ).length,
       errors: jobs.filter((j) => j.status === "error").length,
-      totalActiveAmountKopecks: activeJobs
+      totalActiveAmountKopecks: jobs
         .filter((j) => j.eligibilityKind !== "rejected" && typeof j.amountKopecks === "number")
         .reduce((sum, j) => sum + j.amountKopecks, 0),
     };
@@ -419,28 +458,6 @@ export class RunStore {
 
     const next = { ...(job.manager ?? {}) };
 
-    if ("status" in patch) {
-      if (!MANAGER_STATUSES.includes(patch.status))
-        throw Error("Недопустимый статус сделки");
-      next.status = patch.status;
-    }
-    if ("note" in patch) {
-      if (patch.note != null && typeof patch.note !== "string")
-        throw Error("Заметка должна быть строкой");
-      next.note = (patch.note ?? "").slice(0, 2000);
-    }
-    if ("eligibilityOverride" in patch) {
-      if (
-        patch.eligibilityOverride !== null &&
-        !ELIGIBILITY_OVERRIDES.includes(patch.eligibilityOverride)
-      ) {
-        throw Error("Недопустимый вердикт квалификации");
-      }
-      next.eligibilityOverride = patch.eligibilityOverride;
-    }
-    if ("eligibilityComment" in patch) {
-      next.eligibilityComment = nonEmpty(patch.eligibilityComment)?.slice(0, 500) ?? null;
-    }
     for (const key of ["customer", "payment", "contract", "delivery", "quoteValidUntil"]) {
       if (key in patch) {
         next[key] = nonEmpty(patch[key])?.slice(0, 500) ?? null;
@@ -472,7 +489,7 @@ export class RunStore {
             : "included";
           return {
             itemId: nonEmpty(l.itemId) ?? `manual-${idx + 1}`,
-            sku: nonEmpty(l.sku)?.slice(0, 80) ?? `POS-${idx + 1}`,
+            sku: nonEmpty(l.sku)?.slice(0, 80) ?? "",
             name: nonEmpty(l.name)?.slice(0, 300) ?? "Позиция ПО",
             unit: nonEmpty(l.unit)?.slice(0, 32) ?? "шт.",
             packSize: positiveNum(l.packSize, 1),

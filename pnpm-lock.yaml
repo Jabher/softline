@@ -64,8 +64,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages-pipeline/workflows
       '@here.build/arrival':
-        specifier: link:../../../arrival/packages/arrival
-        version: link:../../../arrival/packages/arrival
+        specifier: 0.11.0
+        version: 0.11.0(typescript@6.0.3)
       zod:
         specifier: 4.5.4
         version: 4.5.4
@@ -168,8 +168,8 @@ importers:
   packages-common/workflow-runtime:
     dependencies:
       '@here.build/arrival':
-        specifier: link:../../../arrival/packages/arrival
-        version: link:../../../arrival/packages/arrival
+        specifier: 0.11.0
+        version: 0.11.0(typescript@6.0.3)
       zod:
         specifier: 4.5.4
         version: 4.5.4
@@ -392,8 +392,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages-common/workflow-runtime
       '@here.build/arrival':
-        specifier: link:../../../arrival/packages/arrival
-        version: link:../../../arrival/packages/arrival
+        specifier: 0.11.0
+        version: 0.11.0(typescript@6.0.3)
       zod:
         specifier: 4.5.4
         version: 4.5.4
@@ -409,8 +409,8 @@ importers:
   packages-processing-steps/position-extraction:
     dependencies:
       '@here.build/arrival':
-        specifier: link:../../../arrival/packages/arrival
-        version: link:../../../arrival/packages/arrival
+        specifier: 0.11.0
+        version: 0.11.0(typescript@6.0.3)
       zod:
         specifier: 4.5.4
         version: 4.5.4
@@ -623,8 +623,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages-common/workflow-runtime
       '@here.build/arrival':
-        specifier: link:../../../arrival/packages/arrival
-        version: link:../../../arrival/packages/arrival
+        specifier: 0.11.0
+        version: 0.11.0(typescript@6.0.3)
       zod:
         specifier: 4.5.4
         version: 4.5.4
@@ -873,6 +873,17 @@ packages:
 
   '@fast-csv/parse@4.3.6':
     resolution: {integrity: sha512-uRsLYksqpbDmWaSmzvJcuApSEe38+6NQZBUsuAyMZKqHxH0g1wcJgsKUvN3WC8tewaqFjBMMGrkHmC+T7k8LvA==}
+
+  '@here.build/arrival-syntax@0.11.0':
+    resolution: {integrity: sha512-ggnk9YL5Xu3olLgcegx4BiVPv/Fm78H1obc1IoSmfCr8jHJe3Ou2B4rHoJJnhQWlhBTRKL69nO69PKlOljuIYw==}
+    engines: {node: '>=22'}
+
+  '@here.build/arrival@0.11.0':
+    resolution: {integrity: sha512-UaCV5d58mS1Pk0zUZZcGOxSAXuWIPUDkuoyv/V3yEVi9hns8t5cCP/qUZ3GesB80Ysq29l/1GSjWMAHuY7wMtA==}
+    engines: {node: '>=22'}
+
+  '@here.build/error-invariant@0.9.0':
+    resolution: {integrity: sha512-NeNBJvp2BLDFDQuSE14TdZGRcKLLQyPr5nhZYnJRfXYRdvdU0jST63nUbiQTGkxLWbq1j0YzKSHKFvGIffF6zA==}
 
   '@oxc-project/types@0.160.0':
     resolution: {integrity: sha512-gw4k9syEmnckbOgw2A2FU1TBDdX9hfwV9jEn/uio65pguPzwWiXQS3OIJDMEhv9m06tj9XiEe6RoD0YA+LgreA==}
@@ -1232,6 +1243,14 @@ packages:
   dayjs@1.11.23:
     resolution: {integrity: sha512-QDTCU0M0MxR3hQfnlDJfwekQiaanm1ubOD231u73WBckQ/fsamwRLiE2GBz6D3a/xF1NgfiDLJjXBa1hYOYTtQ==}
 
+  dedent@1.7.2:
+    resolution: {integrity: sha512-WzMx3mW98SN+zn3hgemf4OzdmyNhhhKz5Ay0pUfQiMQ3e1g+xmTJWp/pKdwKVXhdSkAEGIIzqeuWrL3mV/AXbA==}
+    peerDependencies:
+      babel-plugin-macros: ^3.1.0
+    peerDependenciesMeta:
+      babel-plugin-macros:
+        optional: true
+
   define-data-property@1.1.4:
     resolution: {integrity: sha512-rBMvIzlpA8v6E+SJZoo++HAYqsLrkg7MSfIinMPFhmkorw7X+dOXVJQs+QT69zGkzMyfDnIMN2Wid1+NbL3T+A==}
     engines: {node: '>= 0.4'}
@@ -1331,6 +1350,9 @@ packages:
     peerDependenciesMeta:
       picomatch:
         optional: true
+
+  fold-case@1.0.0:
+    resolution: {integrity: sha512-Lid3ZK8Cnbo1xl3vAwfvNvHlXHYGaGCWigE9RTkpk35Cr5FURZ6YcoQ2Kh0fywRA4IBN9SywnTqCGkxAgabqxQ==}
 
   for-each@0.3.5:
     resolution: {integrity: sha512-dKx12eRCVIzqCxFGplyFKJMPvLEWgmNtUrpTiJIR5u97zEhRG8ySrtboPHZXx7daLxQVrl643cTzbab2tkQjxg==}
@@ -1729,6 +1751,9 @@ packages:
     resolution: {integrity: sha512-19YVAg7T+WTrxggPukVq7DjTv6+PJ867TmhCvBsYwmbFCsZd344rq2Ld1p0wo8f8Qrrhgp82c6FJRqdXWtSEhg==}
     engines: {node: '>= 0.4'}
 
+  pako@0.2.9:
+    resolution: {integrity: sha512-NUcwaKxUxWrZLpDG+z/xZaCgQITkA/Dv4V/T6bw7VON6l1Xz/VnrBqrYjZQ12TamKHzITTfOEIYUj48y2KXImA==}
+
   pako@1.0.11:
     resolution: {integrity: sha512-4hLB8Py4zZce5s4yd9XzopqwVv/yGNhV1Bl8NTmCq1763HeK2+EwVTv+leGeL13Dnh2wfbqowVPXCIO0z4taYw==}
 
@@ -1956,6 +1981,12 @@ packages:
     resolution: {integrity: sha512-ujeqbceABgwMZxEJnk2HDY2DlnUZ+9oEcb1KzTVfYHio0UE6dG71n60d8D2I4qNvleWrrXpmjpt7vZeF1LnMZQ==}
     engines: {node: '>=6'}
 
+  tiny-inflate@1.0.3:
+    resolution: {integrity: sha512-pkY1fj1cKHb2seWDy0B16HeWyczlJA9/WW3u3c4z/NiWDsO3DOU5D7nhTLE9CF0yXv/QZFY7sEJmj24dK+Rrqw==}
+
+  tiny-invariant@1.3.3:
+    resolution: {integrity: sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg==}
+
   tinyglobby@0.2.17:
     resolution: {integrity: sha512-wXR/dYpcqKmfWpEdZjiKJOwCNFndD0DMnrW/cYjVGttEkBfVgcLFHoNrlj47mjOVic9yyNu65alsgF4NQyTa2g==}
     engines: {node: '>=12.0.0'}
@@ -1970,6 +2001,9 @@ packages:
 
   tslib@1.14.1:
     resolution: {integrity: sha512-Xni35NKzjgMrwevysHTCArtLDpPvye8zV/0E4EyYn43P7/7qvQwPh9BGkHewbMulVntbigmcT7rdX3BNo9wRJg==}
+
+  tslib@2.8.1:
+    resolution: {integrity: sha512-oJFu94HQb+KVduSUQL7wnpmqnfmLsOA/nAh6b6EH0wCEoK0/mPeXU6c3wKDV83MkOuHPRHtSXKKU99IBazS/2w==}
 
   tsx@4.23.15:
     resolution: {integrity: sha512-Yiex1Ovn8z2xPpOWckIiysV1SSyRMY9BkLF++q0yKiDxCqRhosKfMg3janKkiLBwZ5c/YryloKwGZcrEmtwxKw==}
@@ -2015,6 +2049,12 @@ packages:
   undici@7.30.2:
     resolution: {integrity: sha512-mLyPQnHwUxaM/rideoK/+KL8DaAJLRl4aBCfmX444aCSLnIaomqPLtNRe2jdCYcsk5wZzXrDIQC8ZeYNRAYyIA==}
     engines: {node: '>=20.18.1'}
+
+  unicode-properties@1.4.1:
+    resolution: {integrity: sha512-CLjCCLQ6UuMxWnbIylkisbRj31qxHPAurvena/0iwSVbQ2G1VY5/HjV0IRabOEbDHlzZlRdCrD4NhB0JtU40Pg==}
+
+  unicode-trie@2.0.0:
+    resolution: {integrity: sha512-x7bc76x0bm4prf1VLg79uhAzKw8DVboClSN5VxJuQ+LKDOVEW9CdH+VY7SP+vX7xCYQqzzgQpFqz15zeLvAtZQ==}
 
   unzipper@0.10.14:
     resolution: {integrity: sha512-ti4wZj+0bQTiX2KmKWuwj7lhV+2n//uXEotUmGuQqrbVZSEGFMbI68+c6JCQ8aAmUWYvtHEz2A8K6wXvueR/6g==}
@@ -2113,6 +2153,12 @@ packages:
   zip-stream@4.1.1:
     resolution: {integrity: sha512-9qv4rlDiopXg4E69k+vMHjNN63YFMe9sZMrdlvKnCjlCRWeCBswPPMPUfx+ipsAWq1LXHe70RcbaHdJJpS6hyQ==}
     engines: {node: '>= 10'}
+
+  zod-to-ts@2.1.0:
+    resolution: {integrity: sha512-jZP1GokTqR99FLmtGU+B9acjD9u/R++b++Vxe1sWpBQDd82/9/j5LyLZZ7/Oy3h2nxcz5NihikgX4D0hhdu3+g==}
+    peerDependencies:
+      typescript: ^5 || ^6
+      zod: ^3.25.0 || ^4.0.0
 
   zod@4.5.4:
     resolution: {integrity: sha512-sC95tT5iHHH9gtpj6A81kh+NEaRAUFN+qlUPDUbRfOMvNf5QCBqsb3WgvnpVtK5Y+4UfA6KqufotuTvMGiTlsA==}
@@ -2215,6 +2261,25 @@ snapshots:
       lodash.isnil: 4.0.0
       lodash.isundefined: 3.0.1
       lodash.uniq: 4.5.0
+
+  '@here.build/arrival-syntax@0.11.0': {}
+
+  '@here.build/arrival@0.11.0(typescript@6.0.3)':
+    dependencies:
+      '@here.build/arrival-syntax': 0.11.0
+      '@here.build/error-invariant': 0.9.0
+      dedent: 1.7.2
+      fold-case: 1.0.0
+      tiny-invariant: 1.3.3
+      tslib: 2.8.1
+      unicode-properties: 1.4.1
+      zod: 4.5.4
+      zod-to-ts: 2.1.0(typescript@6.0.3)(zod@4.5.4)
+    transitivePeerDependencies:
+      - babel-plugin-macros
+      - typescript
+
+  '@here.build/error-invariant@0.9.0': {}
 
   '@oxc-project/types@0.160.0': {}
 
@@ -2565,6 +2630,8 @@ snapshots:
 
   dayjs@1.11.23: {}
 
+  dedent@1.7.2: {}
+
   define-data-property@1.1.4:
     dependencies:
       es-define-property: 1.0.1
@@ -2759,6 +2826,8 @@ snapshots:
   fdir@6.5.0(picomatch@4.0.7):
     optionalDependencies:
       picomatch: 4.0.7
+
+  fold-case@1.0.0: {}
 
   for-each@0.3.5:
     dependencies:
@@ -3143,6 +3212,8 @@ snapshots:
       object-keys: 1.1.1
       safe-push-apply: 1.0.0
 
+  pako@0.2.9: {}
+
   pako@1.0.11: {}
 
   parse5-htmlparser2-tree-adapter@7.1.0:
@@ -3437,6 +3508,10 @@ snapshots:
       inherits: 2.0.4
       readable-stream: 3.6.2
 
+  tiny-inflate@1.0.3: {}
+
+  tiny-invariant@1.3.3: {}
+
   tinyglobby@0.2.17:
     dependencies:
       fdir: 6.5.0(picomatch@4.0.7)
@@ -3453,6 +3528,8 @@ snapshots:
       which-typed-array: 1.1.24
 
   tslib@1.14.1: {}
+
+  tslib@2.8.1: {}
 
   tsx@4.23.15:
     dependencies:
@@ -3524,6 +3601,16 @@ snapshots:
   undici-types@7.24.6: {}
 
   undici@7.30.2: {}
+
+  unicode-properties@1.4.1:
+    dependencies:
+      base64-js: 1.5.1
+      unicode-trie: 2.0.0
+
+  unicode-trie@2.0.0:
+    dependencies:
+      pako: 0.2.9
+      tiny-inflate: 1.0.3
 
   unzipper@0.10.14:
     dependencies:
@@ -3618,5 +3705,10 @@ snapshots:
       archiver-utils: 3.0.4
       compress-commons: 4.1.2
       readable-stream: 3.6.2
+
+  zod-to-ts@2.1.0(typescript@6.0.3)(zod@4.5.4):
+    dependencies:
+      typescript: 6.0.3
+      zod: 4.5.4
 
   zod@4.5.4: {}

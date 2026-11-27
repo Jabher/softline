@@ -177,6 +177,11 @@ test("HTTP launch, detail, exports and local mutation boundary", async (t) => {
     await fetch(base + `/api/runs/${r.id}/jobs/${store.get(r.id).jobs[0].id}`)
   ).json();
   assert.equal(detail.result.positions.length, 1);
+  assert.ok(detail.effective.statusSummary?.label);
+  assert.ok(detail.effective.softwareSummary?.tone);
+  const overviewResp = await (await fetch(base + `/api/runs/${r.id}`)).json();
+  assert.ok(overviewResp.jobs[0].statusSummary?.label);
+  assert.ok(overviewResp.jobs[0].softwareSummary?.tone);
   const json = await (
     await fetch(base + `/api/runs/${r.id}/export?format=json`)
   ).json();
@@ -315,10 +320,13 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
       procurements: [
         {
           ...doc("deal-1"),
+          customer: "ООО Ромашка",
           amountKopecks: 50_000_000,
           currency: "RUB",
           deadline: new Date(Date.now() + 3600_000).toISOString(),
-          payment: "Постоплата 30 дней",
+          payment: "Предоплата 100%",
+          delivery: "3 рабочих дня",
+          quoteValidUntil: "2026-12-31",
           items: [{ id: "item-1", name: "Astra Linux", quantity: 10, unit: "шт", requirements: [] }],
         },
       ],
@@ -332,7 +340,7 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
           identity: { matches: [], unresolved: [] },
         },
       ],
-      eligibility: { kind: "needs-review", reasons: ["Упрощённая подача КП: неизвестно"] },
+      eligibility: { kind: "eligible", reasons: [] },
       offer: {
         procurementId: "deal-1",
         status: "unmatched",
@@ -366,9 +374,7 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
 
   const overviewBefore = await (await fetch(base + `/api/runs/${created.id}`)).json();
   const jobSummary = overviewBefore.jobs[0];
-  assert.equal(jobSummary.eligibilityKind, "needs-review");
-  assert.equal(jobSummary.managerStatus, "new");
-  assert.ok(jobSummary.riskFlags.includes("postpay"));
+  assert.equal(jobSummary.eligibilityKind, "eligible");
   assert.ok(jobSummary.riskFlags.includes("urgent"));
   assert.equal(overviewBefore.businessCounts.urgent, 1);
 
@@ -384,20 +390,18 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
       await fetch(base + `/api/runs/${created.id}/jobs/${jobId}/manager`, {
         method: "PATCH",
         headers: { "content-type": "application/json", origin: "https://evil.invalid" },
-        body: JSON.stringify({ status: "in-progress" }),
+        body: JSON.stringify({ discountPercent: 10 }),
       })
     ).status,
     403,
   );
 
-  // Manager fills manual KP line + conditions + 20% partner discount
+  // Manager fills manual KP line (empty SKU stays empty, no POS fallback) + conditions -> ready PDF
   const patchRes = await fetch(base + `/api/runs/${created.id}/jobs/${jobId}/manager`, {
     method: "PATCH",
     headers: { "content-type": "application/json", origin: base },
     body: JSON.stringify({
-      status: "in-progress",
-      eligibilityOverride: "eligible",
-      customer: "ООО Ромашка",
+      customer: "ООО Ромашка ИТ",
       payment: "Предоплата 100%",
       delivery: "3 рабочих дня",
       quoteValidUntil: "2026-12-31",
@@ -405,7 +409,7 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
       lines: [
         {
           itemId: "item-1",
-          sku: "AL-SRV-1",
+          sku: "",
           name: "Astra Linux Special Edition",
           unit: "шт",
           packSize: 1,
@@ -422,6 +426,8 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
   });
   assert.equal(patchRes.status, 200);
   const patched = await patchRes.json();
+  assert.equal(patched.job.effective.offer.lines[0].product.sku, "");
+  assert.equal(patched.job.effective.procurement.customer, "ООО Ромашка ИТ");
   assert.equal(patched.job.effective.offer.totalKopecks, 40_000_000);
   assert.equal(patched.job.effective.margin.costKopecks, 32_000_000);
   assert.equal(patched.job.effective.margin.profitKopecks, 8_000_000);
@@ -435,7 +441,8 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
     snapshot,
     checkKeys: false,
   }).init();
-  assert.equal(reloaded.get(created.id).jobs[0].manager.customer, "ООО Ромашка");
+  assert.equal(reloaded.get(created.id).jobs[0].manager.customer, "ООО Ромашка ИТ");
+  assert.equal(reloaded.get(created.id).jobs[0].manager.discountPercent, 20);
 
   // Now PDF succeeds with manager's manual line
   const pdfRes = await fetch(
@@ -454,7 +461,7 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
   assert.equal(digestMailRes.status, 200);
   const digestMail = await digestMailRes.json();
   assert.equal(digestMail.receipt.status, "filed");
-  assert.match(digestMail.text, new RegExp(`run=${created.id}`));
+  assert.match(digestMail.text, new RegExp(`/searches/${created.id}`));
   const digestEml = await readFile(digestMail.receipt.location, "utf8");
   assert.match(digestEml, /sales@softline\.local/);
 
@@ -469,6 +476,9 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
   assert.equal(jobMailRes.status, 200);
   const jobMail = await jobMailRes.json();
   assert.equal(jobMail.receipt.status, "filed");
-  assert.match(jobMail.text, new RegExp(`job=${jobId}`));
+  assert.match(
+    jobMail.text,
+    new RegExp(`/searches/${created.id}/deals/${jobId}/kp`),
+  );
   assert.match(jobMail.text, /Расчётная маржа:/);
 });

@@ -70,7 +70,11 @@ type SourceDocumentLike = {
   hasSpecification?: boolean | null;
   text?: string | null;
   attachments?: Procurement['attachments'];
-  attachmentTexts?: Array<{ status?: string }>;
+  attachmentTexts?: Array<{
+    status?: string;
+    markdown?: string;
+    segments?: Array<{ text?: string }>;
+  }>;
   payment?: string | null;
   contract?: string | null;
   delivery?: string | null;
@@ -254,6 +258,56 @@ function deriveSimplifiedAndMsp(
   }
 
   return { simplified, mspOnly };
+}
+
+function cleanCustomerCandidate(raw: string): string | null {
+  const cut = raw.split(
+    /\s*(?:Адрес\s+заказчика|Место\s+нахождения|Почтовый\s+адрес|Контактное\s+лицо|Электронная\s+почта|Телефон|ИНН|КПП|ОГРН)\s*[:(]/iu,
+  )[0];
+  const cleaned = (cut ?? '').replace(/\s+/gu, ' ').trim();
+  return cleaned.length >= 3 && cleaned.length <= 240 ? cleaned : null;
+}
+
+function extractCustomerFallback(document: SourceDocumentLike): string | null {
+  if (typeof document.customer === 'string' && document.customer.trim()) {
+    return document.customer.trim();
+  }
+  const organizerFeat = (document.features ?? []).find(
+    (f) => f.featureId === 'party.organizer',
+  );
+  if (
+    organizerFeat?.status === 'known' &&
+    typeof organizerFeat.value === 'string' &&
+    organizerFeat.value.trim()
+  ) {
+    return organizerFeat.value.trim();
+  }
+  const docTexts: string[] = [];
+  for (const att of document.attachmentTexts ?? []) {
+    if (typeof att.markdown === 'string' && att.markdown.trim()) {
+      docTexts.push(att.markdown);
+    } else if (Array.isArray(att.segments)) {
+      const joined = att.segments
+        .map((s) => (typeof s.text === 'string' ? s.text : ''))
+        .filter(Boolean)
+        .join('\n');
+      if (joined.trim()) docTexts.push(joined);
+    }
+  }
+  if (typeof document.text === 'string' && document.text.trim()) {
+    docTexts.push(document.text);
+  }
+  for (const chunk of docTexts) {
+    const m =
+      /(?:^|\n|\|)\s*Заказчик(?:\s*\(Организатор\))?\s*:\s*([^\n|]+)/iu.exec(
+        chunk,
+      );
+    if (m?.[1]) {
+      const candidate = cleanCustomerCandidate(m[1]);
+      if (candidate) return candidate;
+    }
+  }
+  return null;
 }
 
 /**
@@ -458,7 +512,7 @@ export function buildProcurementProjection(
     sourceId: document.sourceId ?? 'unknown',
     url,
     title: document.title ?? 'Без названия',
-    customer: document.customer ?? null,
+    customer: extractCustomerFallback(document),
     observedAt,
     publishedAt: document.publishedAt ?? null,
     deadline: document.deadline ?? null,
