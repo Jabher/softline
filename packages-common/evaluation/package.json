@@ -1,0 +1,31 @@
+{
+  "name": "@forge/evaluation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js ../../packages-datasets/named-product-evals/contract.test.mjs scripts/custdev/*.test.mjs",
+    "eval:named-products": "node ../../packages-datasets/named-product-evals/run.mjs"
+  },
+  "dependencies": {
+    "@forge/domain": "workspace:*"
+  },
+  "devDependencies": {
+    "@forge/catalog": "workspace:*",
+    "@forge/dataset-real-annotated-evals": "workspace:*",
+    "@forge/matching": "workspace:*",
+    "@forge/quotations": "workspace:*",
+    "@forge/step-qualification": "workspace:*",
+    "@forge/workflows": "workspace:*",
+    "@here.build/arrival": "link:../../../arrival/packages/arrival",
+    "zod": "4.5.4"
+  }
+}

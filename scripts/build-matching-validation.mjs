@@ -1,6 +1,6 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { load } from '../packages/source-softline/node_modules/cheerio/dist/esm/index.js';
+import { load } from '../packages-processing-steps/source-softline/node_modules/cheerio/dist/esm/index.js';
 const hash = text => createHash('sha256').update(text).digest('hex');
 const procurementText = await readFile('outputs/b2b-live/dataset.json', 'utf8');
 const procurements = JSON.parse(procurementText).procurements;
@@ -38,5 +38,5 @@ const queries = specs.map(([id, external, itemIndex, expected, rationale]) => {
 });
 const pairs = queries.flatMap(q => catalog.map(c => ({ queryId: q.id, candidateId: c.id, label: q.expectedFamily === 'unknown' ? 'insufficient-evidence' : q.expectedFamily === c.id ? 'same-family' : 'different-family', rationale: q.rationale })));
 for (const q of queries) if (q.expectedFamily && q.expectedFamily !== 'unknown' && !catalog.some(c => c.id === q.expectedFamily)) throw new Error('Positive catalog family missing');
-await writeFile('examples/matching-validation/dataset.json', JSON.stringify({ version: 1, task: 'Named product family retrieval; not SKU substitution or procurement eligibility', annotation: { author: 'assistant', status: 'provisional-needs-human-review', source: 'manually selected explicit identities in saved public data', split: 'development-only' }, catalog, queries, pairs }, null, 2));
+await writeFile('packages-datasets/matching-validation/dataset.json', JSON.stringify({ version: 1, task: 'Named product family retrieval; not SKU substitution or procurement eligibility', annotation: { author: 'assistant', status: 'provisional-needs-human-review', source: 'manually selected explicit identities in saved public data', split: 'development-only' }, catalog, queries, pairs }, null, 2));
 console.log(JSON.stringify({ queries: queries.length, catalog: catalog.length, pairs: pairs.length, labels: Object.fromEntries(['same-family','different-family','insufficient-evidence'].map(k=>[k,pairs.filter(p=>p.label===k).length])) }));

@@ -21,138 +21,56 @@ importers:
         specifier: ^6.0.3
         version: 6.0.3
 
-  apps/api:
+  packages-common/artifacts:
     dependencies:
-      '@forge/data':
+      '@forge/domain':
         specifier: workspace:*
-        version: link:../../packages/data
-      '@forge/mail':
+        version: link:../domain
+
+  packages-common/catalog:
+    dependencies:
+      '@forge/domain':
         specifier: workspace:*
-        version: link:../../packages/mail
-      '@forge/pipeline':
-        specifier: workspace:*
-        version: link:../../packages/pipeline
-      '@forge/reactive-core':
-        specifier: workspace:*
-        version: link:../../packages/reactive-core
-      '@forge/reactive-pg':
-        specifier: workspace:*
-        version: link:../../packages/reactive-pg
-      pg:
-        specifier: ^8.16.0
-        version: 8.23.1
+        version: link:../domain
+
+  packages-common/domain:
+    dependencies:
       zod:
         specifier: ^4.0.0
-        version: 4.6.7
-    devDependencies:
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
+        version: 4.5.4
 
-  apps/cli:
+  packages-common/evaluation:
     dependencies:
-      '@forge/data':
+      '@forge/domain':
         specifier: workspace:*
-        version: link:../../packages/data
-      '@forge/mail':
-        specifier: workspace:*
-        version: link:../../packages/mail
-      '@forge/pipeline':
-        specifier: workspace:*
-        version: link:../../packages/pipeline
-      '@forge/reactive-core':
-        specifier: workspace:*
-        version: link:../../packages/reactive-core
-      '@forge/reactive-pg':
-        specifier: workspace:*
-        version: link:../../packages/reactive-pg
-      pg:
-        specifier: ^8.16.0
-        version: 8.23.1
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
+        version: link:../domain
     devDependencies:
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
-
-  apps/inspector:
-    dependencies:
-      '@forge/document-text':
+      '@forge/catalog':
         specifier: workspace:*
-        version: link:../../packages/document-text
-      '@forge/pipeline':
+        version: link:../catalog
+      '@forge/dataset-real-annotated-evals':
         specifier: workspace:*
-        version: link:../../packages/pipeline
+        version: link:../../packages-datasets/real-annotated-evals
+      '@forge/matching':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/matching
+      '@forge/quotations':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/quotations
+      '@forge/step-qualification':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-qualification
       '@forge/workflows':
         specifier: workspace:*
-        version: link:../../packages/workflows
-      exceljs:
-        specifier: ^4.4.0
-        version: 4.4.0
-
-  apps/worker:
-    dependencies:
-      '@forge/data':
-        specifier: workspace:*
-        version: link:../../packages/data
-      '@forge/mail':
-        specifier: workspace:*
-        version: link:../../packages/mail
-      '@forge/pipeline':
-        specifier: workspace:*
-        version: link:../../packages/pipeline
-      '@forge/reactive-core':
-        specifier: workspace:*
-        version: link:../../packages/reactive-core
-      '@forge/reactive-pg':
-        specifier: workspace:*
-        version: link:../../packages/reactive-pg
-      pg:
-        specifier: ^8.16.0
-        version: 8.23.1
-    devDependencies:
-      '@types/pg':
-        specifier: ^8.15.0
-        version: 8.23.1
-
-  packages/artifacts:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-
-  packages/catalog:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-
-  packages/data:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
+        version: link:../../packages-pipeline/workflows
+      '@here.build/arrival':
+        specifier: link:../../../arrival/packages/arrival
+        version: link:../../../arrival/packages/arrival
       zod:
-        specifier: ^4.0.0
-        version: 4.6.7
+        specifier: 4.5.4
+        version: 4.5.4
 
-  packages/document-text: {}
-
-  packages/domain:
-    dependencies:
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
-
-  packages/evaluation:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-
-  packages/mail:
+  packages-common/mail:
     dependencies:
       '@forge/domain':
         specifier: workspace:*
@@ -162,83 +80,19 @@ importers:
         version: 7.0.13
       zod:
         specifier: ^4.0.0
-        version: 4.6.7
+        version: 4.5.4
     devDependencies:
       '@types/nodemailer':
         specifier: ^7.0.0
         version: 7.0.12
 
-  packages/matching:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-
-  packages/pipeline:
-    dependencies:
-      '@forge/artifacts':
-        specifier: workspace:*
-        version: link:../artifacts
-      '@forge/catalog':
-        specifier: workspace:*
-        version: link:../catalog
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-      '@forge/mail':
-        specifier: workspace:*
-        version: link:../mail
-      '@forge/matching':
-        specifier: workspace:*
-        version: link:../matching
-      '@forge/quotations':
-        specifier: workspace:*
-        version: link:../quotations
-      '@forge/reactive-core':
-        specifier: workspace:*
-        version: link:../reactive-core
-      '@forge/reports':
-        specifier: workspace:*
-        version: link:../reports
-      '@forge/source-b2b-center':
-        specifier: workspace:*
-        version: link:../source-b2b-center
-      '@forge/source-bidzaar':
-        specifier: workspace:*
-        version: link:../source-bidzaar
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-      '@forge/source-roseltorg':
-        specifier: workspace:*
-        version: link:../source-roseltorg
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
-    devDependencies:
-      '@forge/data':
-        specifier: workspace:*
-        version: link:../data
-
-  packages/quotations:
-    dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-      '@pdf-lib/fontkit':
-        specifier: ^1.1.1
-        version: 1.1.1
-      pdf-lib:
-        specifier: ^1.17.1
-        version: 1.17.1
-
-  packages/reactive-core:
+  packages-common/reactive-core:
     dependencies:
       zod:
         specifier: ^4.0.0
-        version: 4.6.7
+        version: 4.5.4
 
-  packages/reactive-pg:
+  packages-common/reactive-pg:
     dependencies:
       '@forge/reactive-core':
         specifier: workspace:*
@@ -248,184 +102,67 @@ importers:
         version: 8.23.1
       zod:
         specifier: ^4.0.0
-        version: 4.6.7
+        version: 4.5.4
     devDependencies:
       '@types/pg':
         specifier: ^8.15.0
         version: 8.23.1
 
-  packages/reports:
+  packages-common/source-contract:
     dependencies:
-      '@forge/domain':
-        specifier: workspace:*
-        version: link:../domain
-      exceljs:
-        specifier: ^4.4.0
-        version: 4.4.0
-
-  packages/source-b2b-center:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-      cheerio:
-        specifier: ^1.2.0
-        version: 1.2.0
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
-
-  packages/source-bidzaar:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-      cheerio:
-        specifier: ^1.2.0
-        version: 1.2.0
       zod:
         specifier: ^4.0.0
         version: 4.5.4
 
-  packages/source-contract:
-    dependencies:
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
-
-  packages/source-cpp:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-etpgpb:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-fabrikant:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-industrial-market:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-maksmart:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-mosreg:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-registry:
+  packages-common/source-registry:
     dependencies:
       '@forge/source-b2b-center':
         specifier: workspace:*
-        version: link:../source-b2b-center
+        version: link:../../packages-processing-steps/source-b2b-center
       '@forge/source-bidzaar':
         specifier: workspace:*
-        version: link:../source-bidzaar
+        version: link:../../packages-processing-steps/source-bidzaar
       '@forge/source-contract':
         specifier: workspace:*
         version: link:../source-contract
       '@forge/source-cpp':
         specifier: workspace:*
-        version: link:../source-cpp
+        version: link:../../packages-processing-steps/source-cpp
       '@forge/source-etpgpb':
         specifier: workspace:*
-        version: link:../source-etpgpb
+        version: link:../../packages-processing-steps/source-etpgpb
       '@forge/source-fabrikant':
         specifier: workspace:*
-        version: link:../source-fabrikant
+        version: link:../../packages-processing-steps/source-fabrikant
       '@forge/source-industrial-market':
         specifier: workspace:*
-        version: link:../source-industrial-market
+        version: link:../../packages-processing-steps/source-industrial-market
       '@forge/source-maksmart':
         specifier: workspace:*
-        version: link:../source-maksmart
+        version: link:../../packages-processing-steps/source-maksmart
       '@forge/source-mosreg':
         specifier: workspace:*
-        version: link:../source-mosreg
+        version: link:../../packages-processing-steps/source-mosreg
       '@forge/source-roseltorg':
         specifier: workspace:*
-        version: link:../source-roseltorg
+        version: link:../../packages-processing-steps/source-roseltorg
       '@forge/source-rts':
         specifier: workspace:*
-        version: link:../source-rts
+        version: link:../../packages-processing-steps/source-rts
       '@forge/source-sberb2b':
         specifier: workspace:*
-        version: link:../source-sberb2b
+        version: link:../../packages-processing-steps/source-sberb2b
       '@forge/source-softline':
         specifier: workspace:*
-        version: link:../source-softline
+        version: link:../../packages-processing-steps/source-softline
       '@forge/source-uptrade':
         specifier: workspace:*
-        version: link:../source-uptrade
+        version: link:../../packages-processing-steps/source-uptrade
       '@forge/source-vesna':
         specifier: workspace:*
-        version: link:../source-vesna
+        version: link:../../packages-processing-steps/source-vesna
 
-  packages/source-roseltorg:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-      cheerio:
-        specifier: ^1.2.0
-        version: 1.2.0
-      zod:
-        specifier: ^4.0.0
-        version: 4.5.4
-
-  packages/source-rts:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-sberb2b:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-softline:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-      cheerio:
-        specifier: ^1.2.0
-        version: 1.2.0
-      zod:
-        specifier: ^4.0.0
-        version: 4.6.7
-
-  packages/source-uptrade:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/source-vesna:
-    dependencies:
-      '@forge/source-contract':
-        specifier: workspace:*
-        version: link:../source-contract
-
-  packages/workflows:
+  packages-common/workflow-runtime:
     dependencies:
       '@here.build/arrival':
         specifier: link:../../../arrival/packages/arrival
@@ -433,6 +170,442 @@ importers:
       zod:
         specifier: 4.5.4
         version: 4.5.4
+
+  packages-datasets/b2b-static: {}
+
+  packages-datasets/category-evals: {}
+
+  packages-datasets/data:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+
+  packages-datasets/matching-validation: {}
+
+  packages-datasets/named-product-evals: {}
+
+  packages-datasets/opportunity-evals: {}
+
+  packages-datasets/real-annotated-evals: {}
+
+  packages-datasets/real-public: {}
+
+  packages-datasets/synthetic-evals: {}
+
+  packages-pipeline/api:
+    dependencies:
+      '@forge/data':
+        specifier: workspace:*
+        version: link:../../packages-datasets/data
+      '@forge/mail':
+        specifier: workspace:*
+        version: link:../../packages-common/mail
+      '@forge/pipeline':
+        specifier: workspace:*
+        version: link:../pipeline
+      '@forge/reactive-core':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-core
+      '@forge/reactive-pg':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-pg
+      pg:
+        specifier: ^8.16.0
+        version: 8.23.1
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+    devDependencies:
+      '@types/pg':
+        specifier: ^8.15.0
+        version: 8.23.1
+
+  packages-pipeline/cli:
+    dependencies:
+      '@forge/data':
+        specifier: workspace:*
+        version: link:../../packages-datasets/data
+      '@forge/mail':
+        specifier: workspace:*
+        version: link:../../packages-common/mail
+      '@forge/pipeline':
+        specifier: workspace:*
+        version: link:../pipeline
+      '@forge/reactive-core':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-core
+      '@forge/reactive-pg':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-pg
+      pg:
+        specifier: ^8.16.0
+        version: 8.23.1
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+    devDependencies:
+      '@types/pg':
+        specifier: ^8.15.0
+        version: 8.23.1
+
+  packages-pipeline/pipeline:
+    dependencies:
+      '@forge/artifacts':
+        specifier: workspace:*
+        version: link:../../packages-common/artifacts
+      '@forge/catalog':
+        specifier: workspace:*
+        version: link:../../packages-common/catalog
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+      '@forge/mail':
+        specifier: workspace:*
+        version: link:../../packages-common/mail
+      '@forge/matching':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/matching
+      '@forge/quotations':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/quotations
+      '@forge/reactive-core':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-core
+      '@forge/reports':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/reports
+      '@forge/source-b2b-center':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/source-b2b-center
+      '@forge/source-bidzaar':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/source-bidzaar
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+      '@forge/source-roseltorg':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/source-roseltorg
+      '@forge/step-opportunity-assessment':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-opportunity-assessment
+      '@forge/step-qualification':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-qualification
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+    devDependencies:
+      '@forge/data':
+        specifier: workspace:*
+        version: link:../../packages-datasets/data
+
+  packages-pipeline/worker:
+    dependencies:
+      '@forge/data':
+        specifier: workspace:*
+        version: link:../../packages-datasets/data
+      '@forge/mail':
+        specifier: workspace:*
+        version: link:../../packages-common/mail
+      '@forge/pipeline':
+        specifier: workspace:*
+        version: link:../pipeline
+      '@forge/reactive-core':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-core
+      '@forge/reactive-pg':
+        specifier: workspace:*
+        version: link:../../packages-common/reactive-pg
+      pg:
+        specifier: ^8.16.0
+        version: 8.23.1
+    devDependencies:
+      '@types/pg':
+        specifier: ^8.15.0
+        version: 8.23.1
+
+  packages-pipeline/workflows:
+    dependencies:
+      '@forge/step-catalog-matching-choice':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-catalog-matching-choice
+      '@forge/step-catalog-matching-hybrid':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-catalog-matching-hybrid
+      '@forge/step-catalog-matching-tags':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-catalog-matching-tags
+      '@forge/step-catalog-product-extraction':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-catalog-product-extraction
+      '@forge/step-category-classification':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-category-classification
+      '@forge/step-named-product-routing':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-named-product-routing
+      '@forge/step-requirement-discovery':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-requirement-discovery
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+      '@here.build/arrival':
+        specifier: link:../../../arrival/packages/arrival
+        version: link:../../../arrival/packages/arrival
+      zod:
+        specifier: 4.5.4
+        version: 4.5.4
+
+  packages-processing-steps/document-text: {}
+
+  packages-processing-steps/matching:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+
+  packages-processing-steps/position-extraction:
+    dependencies:
+      '@here.build/arrival':
+        specifier: link:../../../arrival/packages/arrival
+        version: link:../../../arrival/packages/arrival
+      zod:
+        specifier: 4.5.4
+        version: 4.5.4
+    devDependencies:
+      '@forge/evaluation':
+        specifier: workspace:*
+        version: link:../../packages-common/evaluation
+
+  packages-processing-steps/quotations:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+      '@forge/step-qualification':
+        specifier: workspace:*
+        version: link:../step-qualification
+      '@pdf-lib/fontkit':
+        specifier: ^1.1.1
+        version: 1.1.1
+      pdf-lib:
+        specifier: ^1.17.1
+        version: 1.17.1
+
+  packages-processing-steps/reports:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+      exceljs:
+        specifier: ^4.4.0
+        version: 4.4.0
+    devDependencies:
+      '@forge/step-opportunity-assessment':
+        specifier: workspace:*
+        version: link:../step-opportunity-assessment
+
+  packages-processing-steps/source-b2b-center:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+
+  packages-processing-steps/source-bidzaar:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+
+  packages-processing-steps/source-cpp:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-etpgpb:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-fabrikant:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-industrial-market:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-maksmart:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-mosreg:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-roseltorg:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+
+  packages-processing-steps/source-rts:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-sberb2b:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-softline:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+      cheerio:
+        specifier: ^1.2.0
+        version: 1.2.0
+      zod:
+        specifier: ^4.0.0
+        version: 4.5.4
+
+  packages-processing-steps/source-uptrade:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/source-vesna:
+    dependencies:
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../../packages-common/source-contract
+
+  packages-processing-steps/step-catalog-matching-choice:
+    dependencies:
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+
+  packages-processing-steps/step-catalog-matching-hybrid:
+    dependencies:
+      '@forge/step-catalog-matching-tags':
+        specifier: workspace:*
+        version: link:../step-catalog-matching-tags
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+
+  packages-processing-steps/step-catalog-matching-tags:
+    dependencies:
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+
+  packages-processing-steps/step-catalog-product-extraction:
+    dependencies:
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+
+  packages-processing-steps/step-category-classification: {}
+
+  packages-processing-steps/step-named-product-routing:
+    dependencies:
+      '@forge/workflow-runtime':
+        specifier: workspace:*
+        version: link:../../packages-common/workflow-runtime
+      '@here.build/arrival':
+        specifier: link:../../../arrival/packages/arrival
+        version: link:../../../arrival/packages/arrival
+      zod:
+        specifier: 4.5.4
+        version: 4.5.4
+
+  packages-processing-steps/step-opportunity-assessment:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+
+  packages-processing-steps/step-qualification:
+    dependencies:
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+
+  packages-processing-steps/step-requirement-discovery: {}
+
+  packages-web-ui/inspector:
+    dependencies:
+      '@forge/catalog':
+        specifier: workspace:*
+        version: link:../../packages-common/catalog
+      '@forge/document-text':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/document-text
+      '@forge/domain':
+        specifier: workspace:*
+        version: link:../../packages-common/domain
+      '@forge/matching':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/matching
+      '@forge/pipeline':
+        specifier: workspace:*
+        version: link:../../packages-pipeline/pipeline
+      '@forge/quotations':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/quotations
+      '@forge/reports':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/reports
+      '@forge/step-qualification':
+        specifier: workspace:*
+        version: link:../../packages-processing-steps/step-qualification
+      '@forge/workflows':
+        specifier: workspace:*
+        version: link:../../packages-pipeline/workflows
+      exceljs:
+        specifier: ^4.4.0
+        version: 4.4.0
 
 packages:
 
@@ -1468,9 +1641,6 @@ packages:
 
   zod@4.5.4:
     resolution: {integrity: sha512-sC95tT5iHHH9gtpj6A81kh+NEaRAUFN+qlUPDUbRfOMvNf5QCBqsb3WgvnpVtK5Y+4UfA6KqufotuTvMGiTlsA==}
-
-  zod@4.6.7:
-    resolution: {integrity: sha512-g8W2D2kU6a8untc053fX1uVBKzM7yqAxW/3zwk83+6RyF2+SKOuV+c0wBDhUwzV1PaGapmZH+rmcUzPf+3CGwg==}
 
 snapshots:
 
@@ -2724,5 +2894,3 @@ snapshots:
       readable-stream: 3.6.2
 
   zod@4.5.4: {}
-
-  zod@4.6.7: {}

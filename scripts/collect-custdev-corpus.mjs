@@ -1,5 +1,5 @@
 import { resolve } from 'node:path';
-import { performScan } from '../packages/pipeline/dist/scan.js';
+import { performScan } from '../packages-pipeline/pipeline/dist/scan.js';
 const root = resolve(import.meta.dirname, '..');
 const result = await performScan({ config: {
  mode: 'static', sourceId: 'b2b-center', listingUrl: 'https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/',

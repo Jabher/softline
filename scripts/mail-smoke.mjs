@@ -1,14 +1,14 @@
 // Explicit live delivery smoke test; requires Postbox credentials in the root .env.
 import { mkdir, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
-import { Engine, MemoryStore } from "../packages/reactive-core/dist/index.js";
-import { demoDataset } from "../packages/data/dist/index.js";
+import { Engine, MemoryStore } from "../packages-common/reactive-core/dist/index.js";
+import { demoDataset } from "../packages-datasets/data/dist/index.js";
 import {
   registerPipeline,
   requestReport,
   reportArtifact,
-} from "../packages/pipeline/dist/index.js";
-import { createMailTransportFromEnv } from "../packages/mail/dist/index.js";
+} from "../packages-pipeline/pipeline/dist/index.js";
+import { createMailTransportFromEnv } from "../packages-common/mail/dist/index.js";
 const root = resolve(import.meta.dirname, "..");
 // A new attempt is explicit: retain earlier ambiguous delivery journals.
 const attempt = process.argv[2] ?? "v1";

@@ -1,0 +1,11 @@
+{
+  "name": "@forge/dataset-opportunity-evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "build": "node --check index.mjs && node --check build.mjs && node --check build-policies.mjs",
+    "typecheck": "node --check index.mjs && node --check build.mjs && node --check build-policies.mjs"
+  }
+}

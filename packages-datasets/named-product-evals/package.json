@@ -1,0 +1,12 @@
+{
+  "name": "@forge/dataset-named-product-evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "build": "node --check index.mjs && node --check build.mjs && node --check contract.mjs && node --check contract.test.mjs && node --check run.mjs",
+    "typecheck": "node --check index.mjs && node --check build.mjs && node --check contract.mjs && node --check contract.test.mjs && node --check run.mjs",
+    "test": "node --test contract.test.mjs"
+  }
+}

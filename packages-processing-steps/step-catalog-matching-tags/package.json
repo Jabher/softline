@@ -1,0 +1,21 @@
+{
+  "name": "@forge/step-catalog-matching-tags",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js",
+    "eval": "EVAL_IDENTITY_SEARCH=tags node --env-file=../../.env ../../packages-common/evaluation/scripts/custdev/catalog-choice-eval.mjs"
+  },
+  "dependencies": {
+    "@forge/workflow-runtime": "workspace:*"
+  }
+}

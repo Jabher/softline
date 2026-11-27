@@ -1,11 +1,11 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { loadScanInput, performScan } from '../packages/pipeline/dist/scan.js';
-import { loadDataset } from '../packages/data/dist/index.js';
-import { qualify } from '../packages/domain/dist/index.js';
-import { generateReport } from '../packages/reports/dist/index.js';
+import { loadScanInput, performScan } from '../packages-pipeline/pipeline/dist/scan.js';
+import { loadDataset } from '../packages-datasets/data/dist/index.js';
+import { qualify } from '../packages-processing-steps/step-qualification/dist/index.js';
+import { generateReport } from '../packages-processing-steps/reports/dist/index.js';
 const root = resolve(import.meta.dirname, '..');
-const input = await loadScanInput(resolve(root, 'examples/b2b-static/scan.json'));
+const input = await loadScanInput(resolve(root, 'packages-datasets/b2b-static/scan.json'));
 const at = new Date().toISOString();
 const scan = await performScan(input, at, {});
 const dataset = await loadDataset(scan.datasetPath);

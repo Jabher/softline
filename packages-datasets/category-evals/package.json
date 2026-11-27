@@ -1,0 +1,11 @@
+{
+  "name": "@forge/dataset-category-evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "build": "node --check index.mjs && node --check build.mjs && node --check v2/build.mjs",
+    "typecheck": "node --check index.mjs && node --check build.mjs && node --check v2/build.mjs"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "name": "@forge/dataset-b2b-static",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "build": "node --check index.mjs",
+    "typecheck": "node --check index.mjs"
+  }
+}

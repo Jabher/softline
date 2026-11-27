@@ -1,3 +1,6 @@
 packages:
-  - apps/*
-  - packages/*
+  - packages-common/*
+  - packages-processing-steps/*
+  - packages-datasets/*
+  - packages-pipeline/*
+  - packages-web-ui/*

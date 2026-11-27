@@ -1,0 +1,32 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {load} from '../../../../packages-processing-steps/source-b2b-center/node_modules/cheerio/dist/esm/index.js';
+import {decimal} from '../../../../packages-processing-steps/source-b2b-center/dist/normalize.js';
+import {completeStructuredModel} from '../../../../packages-pipeline/workflows/dist/structured-model.js';
+import {extractionSchema} from '../../../../packages-pipeline/workflows/dist/contracts.js';
+const root=new URL('../../../../',import.meta.url),dir=new URL('outputs/custdev-source-v2/',root);
+const read=async p=>JSON.parse(await readFile(new URL(p,root),'utf8'));
+const replay=await read('outputs/custdev-source-v2/replay.json');
+const state=await read('outputs/custdev-v1/source/state.json');
+const previous=(await readFile(new URL('outputs/custdev-v1/corpus.jsonl',root),'utf8')).trim().split('\n').map(JSON.parse);
+const cases=[];
+for(const row of replay.rows.filter(r=>r.items<=3&&r.oldItems!==r.items).slice(0,6)){
+ const observation=state.entries[row.sourceUrl].observation;
+ const $=load(await readFile(observation.rawArtifact.uri,'utf8'));
+ const sourceRows=$('.card-table__position').not('.card-table--dropdown-details');
+ const last=sourceRows.last(),headers=last.closest('table').children('tbody').children('tr').first().children('th').map((_,e)=>$(e).text().trim()).get();
+ const sumColumn=headers.indexOf('Сумма');if(sumColumn<0)throw new Error('Missing explicit sum header');
+ const moneyText=last.children('td').eq(sumColumn).text().replace(/\s+/g,' ').trim();
+ const amount=decimal(/^[\d\s.,]+/.exec(moneyText)?.[0]??'');if(amount===null||!moneyText.includes('₽'))throw new Error('Unrecognized RUB sum');
+ const old=previous.find(r=>r.id===row.id);if(!old?.selected)throw new Error('Not a development sample');
+ for(const type of ['integer','money'])cases.push({id:row.id,type,position:type==='integer'?0:sourceRows.length,question:type==='integer'?'Сколько отдельных товарных позиций в закупке? Считай позиции, а не единицы товара.':'Общая стоимость этой позиции, если указана',expected:type==='integer'?sourceRows.length:Number(amount),evidence:type==='integer'?'DOM item rows, excluding dropdown details':moneyText,oldText:old.text,newText:row.text});
+}
+await writeFile(new URL('boundary-cases.json',dir),JSON.stringify(cases,null,2));
+const jobs=cases.flatMap(c=>['qwen3.8-flash','qwen4-max'].flatMap(model=>(process.env.SOURCE_EVAL_NEW_ONLY==='true'?['new']:['old','new']).map(variant=>({c,model,variant}))));
+const rows=[];let cursor=0;
+await Promise.all(Array.from({length:3},async()=>{while(cursor<jobs.length){const {c,model,variant}=jobs[cursor++];const text=variant==='old'?c.oldText:c.newText;const row={id:c.id,model,variant,type:c.type,position:c.position,expected:c.expected};
+ try{const result=await completeStructuredModel({operation:'extraction',context:{text,position:c.position,revision:'source-boundary-v2',profile:'baseline-v1'},type:c.type,question:c.question},{apiKey:process.env.QWEN_TOKEN,endpoint:process.env.QWEN_ENDPOINT,model,enableThinking:false});
+ row.result=extractionSchema.parse(result.value);row.grounded=typeof row.result.quote==='string'&&text.includes(row.result.quote);row.correct=c.type==='integer'?row.result.value===c.expected:row.result.value?.amount===c.expected&&['RUB','₽','руб','руб.'].includes(row.result.value?.currency);row.pass=row.correct&&row.grounded;
+ }catch(error){row.error=error.message;row.pass=false;}rows.push(row);console.log(JSON.stringify({completed:rows.length,total:jobs.length,model,variant,type:c.type,pass:row.pass}));
+}}));
+const summary=Object.fromEntries(['qwen3.8-flash','qwen4-max'].map(model=>[model,Object.fromEntries(['old','new'].map(v=>{const r=rows.filter(r=>r.model===model&&r.variant===v);return[v,{total:r.length,passed:r.filter(r=>r.pass).length,count:r.filter(r=>r.type==='integer'&&r.pass).length,money:r.filter(r=>r.type==='money'&&r.pass).length,transport:r.filter(r=>r.error&&/HTTP|timeout|fetch failed|aborted/i.test(r.error)).length,validation:r.filter(r=>r.error&&!/HTTP|timeout|fetch failed|aborted/i.test(r.error)).length}]}))]));
+await writeFile(new URL('boundary-eval.json',dir),JSON.stringify({scope:'Six previously exposed development documents with explicit source rows and sum columns; no claim of general accuracy; input representation intervention',summary,rows},null,2));console.log(JSON.stringify(summary));

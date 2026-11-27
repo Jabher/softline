@@ -1,0 +1,21 @@
+{
+  "name": "@forge/workflow-runtime",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js"
+  },
+  "dependencies": {
+    "@here.build/arrival": "link:../../../arrival/packages/arrival",
+    "zod": "4.5.4"
+  }
+}

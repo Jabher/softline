@@ -1,0 +1,16 @@
+{
+  "label": "Post-hoc manual registry checks against saved source rows and titles; not held-out gold",
+  "checks": [
+    {"id":"real-01","count":2,"terms":["Дистрибутив","Лицензия"]},
+    {"id":"real-02","count":1,"terms":["Kaspersky"]},
+    {"id":"real-05","count":6,"terms":["Кати Зеленко","Никитская","Мирная","Курчатов","Железногорск","Щигры"]},
+    {"id":"real-06","count":3,"terms":["БИТ","1С:Предприятие","РАЗРАБОТКА"]},
+    {"id":"real-09","count":15,"terms":[]},
+    {"id":"real-10","count":1,"terms":["Astra"]},
+    {"id":"real-11","count":4,"terms":["UG-AT-200","UG-MS-200","UG-SA-200","UG-SU-200"]},
+    {"id":"real-13","count":1,"terms":["Dallas"]},
+    {"id":"real-15","count":1,"terms":["ГАРАНТ"]},
+    {"id":"real-16","count":2,"terms":["Secret Net Studio","КАРТРИДЖ"]},
+    {"id":"real-17","count":10,"terms":["ГРАНД"]}
+  ]
+}

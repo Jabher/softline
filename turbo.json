@@ -43,7 +43,7 @@
       ],
       "inputs": [
         "$TURBO_DEFAULT$",
-        "$TURBO_ROOT$/examples/named-product-evals/**"
+        "$TURBO_ROOT$/packages-datasets/named-product-evals/**"
       ],
       "outputs": []
     }

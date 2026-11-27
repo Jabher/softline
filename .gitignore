@@ -18,3 +18,5 @@ outputs/
 .data/
 outbox/
 mail-journal/
+.idea/
+.pnpm-store/

@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { createRequire } from 'node:module';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
-const require = createRequire(new URL('../packages/source-softline/package.json', import.meta.url));
+const require = createRequire(new URL('../packages-processing-steps/source-softline/package.json', import.meta.url));
 const { load } = require('cheerio');
 
 const ROOT = 'https://store.softline.ru';

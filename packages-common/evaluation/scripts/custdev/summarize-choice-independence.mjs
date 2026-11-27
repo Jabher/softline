@@ -1,0 +1,15 @@
+import { readFile, writeFile } from 'node:fs/promises';
+const root = new URL('../../../../', import.meta.url);
+const runs = await Promise.all(['v1','explicit'].map(async version => ({version, ...JSON.parse(await readFile(new URL(`outputs/choice-independence-${version}/results.json`,root),'utf8'))})));
+const f = n => n === null ? 'null' : n.toFixed(6);
+const lines = ['# Choice, yes/no и tags: контроль независимости', '', 'Дата: 27 ноября 2026. Четыре синтетических документа, три одинаковых утверждения в каждом. Две формулировки общей инструкции, по два повтора. В каждом повторе: один choice, три yes/no, один tags. API поля различаются по определению режимов; это проверка наблюдаемой эквивалентности, а не реконструкция реализации провайдера.', '', 'Гипотеза: `choice[i] = yesno[i] / sum(yesno)`. Эквивалентный критерий — одинаковое отношение `choice[i] / yesno[i]` для всех вариантов. Tags сравнивается с исходными yes/no без нормировки.', ''];
+for (const run of runs) {
+ lines.push(`## ${run.version}`, '', `Инструкция: ${run.instructions}`, '', '| Документ | normalized yes/no | choice | chosen | max abs difference |', '|---|---|---|---|---|');
+ for (const c of run.comparisons.filter(c=>c.repeat===0)) lines.push(`| ${c.case} | ${c.rows.map(r=>f(r.normalizedYesno)).join('; ')} | ${c.rows.map(r=>f(r.choice)).join('; ')} | ${c.chosen??'null'} | ${f(c.maxDifference)} |`);
+ const identical = run.comparisons.filter(c=>c.repeat===0).every(c=>JSON.stringify(c)===JSON.stringify({...run.comparisons.find(r=>r.case===c.case&&r.repeat===1),repeat:0}));
+ lines.push('',`Повторы совпали численно: ${identical}. Это может быть детерминизм или кэш провайдера; независимыми статистическими наблюдениями повторы не считаются.`, '', 'Tags:', '', '| Документ | yes/no | tags |', '|---|---|---|');
+ for(const c of run.comparisons.filter(c=>c.repeat===0)) lines.push(`| ${c.case} | ${c.rows.map(r=>r.yesno.toPrecision(6)).join('; ')} | ${c.rows.map(r=>r.tags.toPrecision(6)).join('; ')} |`);
+ lines.push('');
+}
+lines.push('## Вывод', '', 'В этих запросах choice не эквивалентен нормированным индивидуальным yes/no. Уточнение инструкции устраняет ошибочный выбор исключённого продукта в multiple, но не численные расхождения. Tags даёт близкие логические решения на явных положительных/отрицательных утверждениях, однако численно тоже не тождествен yes/no. Для unknown оба режима фактически отвергают неподтверждённые утверждения — это не доказывает отсутствие продукта.', '', 'Сохраняем отдельную проверку идентичности после choice. Значения choice не переносим в поле вероятности yes/no. Tags — кандидат для отдельного бенчмарка пакетных независимых признаков; эти четыре документа недостаточны для его продвижения в основной процесс.', '', 'Полные запросы и ответы: outputs/choice-independence-v1/results.json и outputs/choice-independence-explicit/results.json. Системные поля провайдера сохранены без нормализации; null chosen не заменён на argmax.', '');
+await writeFile(new URL('docs/research/choice-independence.md',root),lines.join('\n'));

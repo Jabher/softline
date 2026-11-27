@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "provenance": "real-annotated-provisional",
+  "annotationAuthor": "agent-adjudicated-provisional",
+  "needsHumanSpotCheck": true,
+  "procurements": 103,
+  "groups": 102,
+  "splits": {
+    "dev": 82,
+    "holdout": 21
+  },
+  "sources": {
+    "b2b-center": 100,
+    "bidzaar": 2,
+    "roseltorg": 1
+  },
+  "eligibilityCounts": {
+    "eligible": 7,
+    "rejected": 77,
+    "needs-review": 19
+  },
+  "positions": 456,
+  "routeCounts": {
+    "named-product": 263,
+    "capability-based": 24,
+    "mixed": 1,
+    "out-of-scope": 155,
+    "insufficient": 13
+  },
+  "ambiguousProcurements": 27,
+  "softlineCatalogCoverage": {
+    "procurementsMatched": 17,
+    "positionsMatched": 24,
+    "uniqueFamilyIdsMatched": 13,
+    "familyIds": [
+      "121231",
+      "128068",
+      "165644",
+      "167189",
+      "193420",
+      "22268",
+      "271197",
+      "28574",
+      "316177",
+      "3953",
+      "4069",
+      "4092",
+      "43606"
+    ]
+  },
+  "inputsSha256": "b63d93a82a1b4f535f42992995105861ada379568907bb35a7fc25d8f3bdb836",
+  "goldSha256": "18fcf8e4f7edf28995e077ba927f54bfc01663f045c88846f1d878b544ede11a"
+}

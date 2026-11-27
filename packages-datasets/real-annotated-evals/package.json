@@ -1,0 +1,12 @@
+{
+  "name": "@forge/dataset-real-annotated-evals",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": "./index.mjs",
+  "scripts": {
+    "build": "node --check index.mjs && node --check contract.test.mjs",
+    "typecheck": "node --check index.mjs && node --check contract.test.mjs",
+    "test": "node --test contract.test.mjs"
+  }
+}
