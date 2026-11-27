@@ -22,7 +22,12 @@ test('malformed files, XML entities, excessive expansion and images never succee
   const r=await extractDocument(bytes,{name}); assert.notEqual(r.status,'complete');assert.ok(r.issues.length);
  }
 });
-test('download rejects HTML and redirects outside the source host',async()=>{
+test('download allows integrated ETP hosts and rejects HTML and redirects outside allowed hosts',async()=>{
+ const ok = await downloadAttachment('https://etp.gpb.ru/file/get/t/LotDocuments/id/1/name/x',{fetchImpl:async(_url,init)=>{
+  assert.match(init.headers['user-agent'],/Mozilla\/5\.0/);
+  return new Response(Buffer.from('PDF-OK'),{headers:{'content-type':'application/pdf'}});
+ }});
+ assert.equal(ok.toString(),'PDF-OK');
  await assert.rejects(downloadAttachment('https://www.b2b-center.ru/download.html',{fetchImpl:async()=>new Response('<html>Нет доступа</html>',{headers:{'content-type':'text/html'}})}),/HTML/);
  let calls=0;await assert.rejects(downloadAttachment('https://www.b2b-center.ru/download.html',{fetchImpl:async()=>{calls++;return new Response(null,{status:302,headers:{location:'http://127.0.0.1/private'}})}}),/host/);assert.equal(calls,1);
 });

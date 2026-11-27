@@ -24,6 +24,7 @@
     "@forge/source-sberb2b": "workspace:*",
     "@forge/source-etpgpb": "workspace:*",
     "@forge/source-roseltorg": "workspace:*",
+    "@forge/source-tektorg": "workspace:*",
     "@forge/source-maksmart": "workspace:*",
     "@forge/source-uptrade": "workspace:*",
     "@forge/source-industrial-market": "workspace:*",

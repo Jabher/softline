@@ -144,6 +144,12 @@ test("HTTP launch, detail, exports and local mutation boundary", async (t) => {
   await once(server, "listening");
   t.after(() => new Promise((r) => server.close(r)));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const sourcesResp = await fetch(base + "/api/sources");
+  assert.equal(sourcesResp.status, 200);
+  const sourcesPayload = await sourcesResp.json();
+  assert.ok(Array.isArray(sourcesPayload.sources));
+  assert.ok(sourcesPayload.sources.filter((s) => s.status === "active").length >= 8);
+  assert.ok(sourcesPayload.sources.some((s) => s.id === "rts" && s.status === "antibot"));
   const post = (path, body, origin = base) =>
     fetch(base + path, {
       method: "POST",
@@ -263,6 +269,12 @@ test("GET /api/runs/:id/jobs/:jobId/quotation.pdf streams PDF when offer has lin
   await once(server, "listening");
   t.after(() => new Promise((r) => server.close(r)));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const sourcesResp = await fetch(base + "/api/sources");
+  assert.equal(sourcesResp.status, 200);
+  const sourcesPayload = await sourcesResp.json();
+  assert.ok(Array.isArray(sourcesPayload.sources));
+  assert.ok(sourcesPayload.sources.filter((s) => s.status === "active").length >= 8);
+  assert.ok(sourcesPayload.sources.some((s) => s.id === "rts" && s.status === "antibot"));
   const res = await fetch(base + "/api/runs", {
     method: "POST",
     headers: { "content-type": "application/json", origin: base },
@@ -336,6 +348,12 @@ test("manager overrides, margin calculation, overview business fields, PDF updat
   await once(server, "listening");
   t.after(() => new Promise((r) => server.close(r)));
   const base = `http://127.0.0.1:${server.address().port}`;
+  const sourcesResp = await fetch(base + "/api/sources");
+  assert.equal(sourcesResp.status, 200);
+  const sourcesPayload = await sourcesResp.json();
+  assert.ok(Array.isArray(sourcesPayload.sources));
+  assert.ok(sourcesPayload.sources.filter((s) => s.status === "active").length >= 8);
+  assert.ok(sourcesPayload.sources.some((s) => s.id === "rts" && s.status === "antibot"));
 
   const created = await (
     await fetch(base + "/api/runs", {

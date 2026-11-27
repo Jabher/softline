@@ -81,6 +81,19 @@ Arrival подключён локально и использован в исп�
 
 Для проектирования ключи не нужны. На этапе подключения понадобятся конфигурации Sage, Qwen и Cloud.ru через локальный `.env`; секреты не должны попадать в документы, снимки, логи и сборку клиента.
 
-## Обновление 27 ноября: рабочие дополнительные источники
+## Обновление 27 ноября (вечер): 8 публичных источников + классификация остальных
 
-Подключены публичный SSR Bidzaar с реальными файлами и реестр ПКО Ростелекома. Основные секции остальных площадок остаются неподтверждёнными по текущему транспорту. Результаты повторных проверок, прогоны моделей и ограничения: [новые публичные источники](../architecture/new-public-sources.md). Эта запись уточняет историческую таблицу выше.
+После проверки с российского IP реализованы и подключены в общий реестр (`sourceCatalog` в `packages-pipeline/pipeline/src/public-sources.ts`) и UI-дравер `/api/sources`:
+
+- **Активные публичные адаптеры (8 площадок / 9 пресетов):**
+  - `b2b-center` — поиск ПО/ИТ и карточки процедур + агрегированные процедуры ЕИС/РТС;
+  - `sberb2b` — JSON API `POST /request/get-public-requests` (ЗМО);
+  - `mosreg` — REST API `GetTradesForParticipantOrAnonymous` + карточка `ViewTrade/<id>` + `GetTradeDocuments`;
+  - `etpgpb` — SSR/Nuxt выдачи и карточки `/procedures/etp/...` + вложения `etp.gpb.ru/file/get/...`;
+  - `roseltorg` — основная выдача `/procedures/search`, карточки `/procedure/<id>/1` + вложения `zakupki.gov.ru`, плюс сохранён реестр ПКО `rostelecom.roseltorg.ru/reestr`;
+  - `tektorg` — Next `__NEXT_DATA__` (`procedureItem`) по 223-ФЗ и ТЭК-Маркет + вложения `api.tektorg.ru/open-api/documents/...`;
+  - `fabrikant` — поиск `/procedure/search` и карточки `44.fabrikant.ru` с вкладками `/items` и `/documentation` (`zakupki.gov.ru`);
+  - `bidzaar` — SSR `script#bidzaar-state` (страница 1) и скачивание публичных вложений.
+- **Ограничено Anti-DDoS (1):** `rts` (`market.rts-tender.ru` / `rts-tender.ru` отдаёт HTTP 503 «Anti-DDoS защита» даже с РФ-IP; часть процедур РТС приходит через агрегатор B2B-Center).
+- **Требуют учётной записи / API поставщика Softline (5):** `maksmart`, `uptrade`, `industrial-market`, `vesna`, `cpp` (`цпп.рус`).
+- **Сетевой доступ:** в продакшене в РФ все 8 публичных источников работают напрямую без прокси; при локальной отладке из-за пределов РФ можно использовать стандартный механизм Node 26 `NODE_USE_ENV_PROXY=1 HTTPS_PROXY=...`.

@@ -33,12 +33,37 @@ export async function extractDocument(bytes, { name, signal } = {}) {
   } finally { await rm(directory, { recursive: true, force: true }); }
 }
 
+export const DEFAULT_ALLOWED_ATTACHMENT_HOSTS = [
+  'www.b2b-center.ru',
+  'bidzaar.com',
+  'www.roseltorg.ru',
+  'zakupki.gov.ru',
+  'etpgpb.ru',
+  'etp.gpb.ru',
+  'cdn-open.etpgpb.ru',
+  'www.tektorg.ru',
+  'api.tektorg.ru',
+  'www.fabrikant.ru',
+  '44.fabrikant.ru',
+  'market.mosreg.ru',
+  'api.market.mosreg.ru',
+  'api.zakupki.mos.ru',
+  'sberb2b.ru',
+];
+
+const DEFAULT_BROWSER_UA =
+  'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0.0.0 Safari/537.36';
+
 /** Only allow source hosts we have explicitly integrated, including every redirect. */
-export async function downloadAttachment(url, { signal, fetchImpl = fetch, allowedHosts = ['www.b2b-center.ru', 'bidzaar.com'] } = {}) {
+export async function downloadAttachment(url, { signal, fetchImpl = fetch, allowedHosts = DEFAULT_ALLOWED_ATTACHMENT_HOSTS } = {}) {
   for (let redirects = 0; redirects < 5; redirects++) {
     const target = new URL(url);
     if (target.protocol !== 'https:' || target.port || target.username || target.password || !allowedHosts.includes(target.hostname)) throw Error('Attachment host is not allowed');
-    const response = await fetchImpl(target, { redirect: 'manual', signal: AbortSignal.any([signal ?? new AbortController().signal, AbortSignal.timeout(30000)]) });
+    const response = await fetchImpl(target, {
+      redirect: 'manual',
+      headers: { 'user-agent': DEFAULT_BROWSER_UA },
+      signal: AbortSignal.any([signal ?? new AbortController().signal, AbortSignal.timeout(30000)]),
+    });
     if ([301, 302, 303, 307, 308].includes(response.status)) {
       await response.body?.cancel();
       const location = response.headers.get('location');

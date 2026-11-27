@@ -13,4 +13,5 @@ import { plugin as p9 } from "@forge/source-uptrade";
 import { plugin as p10 } from "@forge/source-industrial-market";
 import { plugin as p11 } from "@forge/source-vesna";
 import { plugin as p12 } from "@forge/source-cpp";
-export const sourceRegistry = createSourceRegistry([softline, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12]);
+import { plugin as p13 } from "@forge/source-tektorg";
+export const sourceRegistry = createSourceRegistry([softline, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12, p13]);

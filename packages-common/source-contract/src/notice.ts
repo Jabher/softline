@@ -14,7 +14,27 @@ export type NoticeFacts = {
   title: string;
   description: string;
   locator: string;
-  buyer?: string;
+  buyer?: string | null;
+  organizer?: string | null;
+  method?: string | null;
+  stage?:
+    | "draft"
+    | "accepting"
+    | "evaluating"
+    | "contracting"
+    | "completed"
+    | "cancelled"
+    | "failed"
+    | "archived"
+    | "unknown";
+  rawStatus?: string | null;
+  amount?: string | null;
+  currency?: string | null;
+  priceKind?: "ceiling" | "initial" | "expected";
+  priceQuote?: string;
+  payment?: string | null;
+  delivery?: string | null;
+  contract?: string | null;
   publishedAt?: string | null;
   deadline?: string | null;
   purpose?: "price-research" | "prequalification";
@@ -28,6 +48,10 @@ export type NoticeFacts = {
   }[];
   attachments?: { id: string; name: string; url: string | null }[];
 };
+export type NoticeArtifactMeta = {
+  transport?: "http-html" | "api-json";
+  mediaType?: string;
+};
 /** Assemble only explicit adapter facts; absent commercial fields stay unknown. */
 export function publicNotices(
   raw: unknown,
@@ -35,6 +59,7 @@ export function publicNotices(
   version: string,
   section: string,
   facts: NoticeFacts[],
+  meta: NoticeArtifactMeta = {},
 ) {
   const input = publicHtmlSchema.parse(raw);
   const hash = createHash("sha256").update(input.html).digest("hex");
@@ -47,19 +72,27 @@ export function publicNotices(
     evidence: [],
   });
   const unread = () => ({ completeness: "not-read" as const, entries: [] });
+  const transport = meta.transport ?? "http-html";
+  const locatorKind =
+    transport === "api-json"
+      ? ("json-pointer" as const)
+      : ("html-selector" as const);
+  const mediaType =
+    meta.mediaType ??
+    (transport === "api-json" ? "application/json" : "text/html");
   return observationSchema.parse({
     schemaVersion: 1,
     observationId,
     observedVia: { platform: sourceId, section, tenant: null },
     sourceUrl: input.url,
     observedAt: input.observedAt,
-    transport: "http-html",
+    transport,
     provenance: input.provenance,
     parserVersion: version,
     rawArtifact: {
       uri: input.artifactUri,
       sha256: hash,
-      mediaType: "text/html",
+      mediaType,
     },
     completeness: {
       listing: "partial",
@@ -84,13 +117,13 @@ export function publicNotices(
           {
             observationId,
             artifactSha256: hash,
-            locator: { kind: "html-selector" as const, value: f.locator },
+            locator: { kind: locatorKind, value: f.locator },
             quote,
           },
         ] satisfies EvidenceRef[],
       });
       const text = (s: string | null | undefined) =>
-        s ? known(s, s) : unknown();
+        s && s.trim() ? known(s.trim(), s.trim()) : unknown();
       const time = (s: string | null | undefined) =>
         s && /(?:Z|[+-]\d\d:\d\d)$/.test(s) && Number.isFinite(Date.parse(s))
           ? known(
@@ -104,6 +137,36 @@ export function publicNotices(
               s,
             )
           : unknown();
+      const parties: {
+        role: "buyer" | "organizer";
+        name: ReturnType<typeof text>;
+        legalName: ReturnType<typeof unknown>;
+        identifiers: [];
+        address: ReturnType<typeof unknown>;
+      }[] = [];
+      if (f.buyer && f.buyer.trim()) {
+        parties.push({
+          role: "buyer",
+          name: text(f.buyer),
+          legalName: unknown(),
+          identifiers: [],
+          address: unknown(),
+        });
+      }
+      if (f.organizer && f.organizer.trim()) {
+        parties.push({
+          role: "organizer",
+          name: text(f.organizer),
+          legalName: unknown(),
+          identifiers: [],
+          address: unknown(),
+        });
+      }
+      const cleanAmount = f.amount?.trim() ?? null;
+      const cleanCurrency = f.currency?.trim().toUpperCase() ?? null;
+      const hasValidPrice =
+        Boolean(cleanAmount && /^(0|[1-9]\d*)(\.\d+)?$/.test(cleanAmount)) &&
+        Boolean(cleanCurrency && /^[A-Z]{3}$/.test(cleanCurrency));
       return {
         kind: "procurement",
         identity: {
@@ -126,20 +189,10 @@ export function publicNotices(
           direction: unknown(),
           parties: {
             completeness: "partial",
-            entries: f.buyer
-              ? [
-                  {
-                    role: "buyer",
-                    name: text(f.buyer),
-                    legalName: unknown(),
-                    identifiers: [],
-                    address: unknown(),
-                  },
-                ]
-              : [],
+            entries: parties,
           },
           procedure: {
-            method: unknown(),
+            method: text(f.method),
             legalRegime: unknown(),
             purpose: f.purpose
               ? {
@@ -150,7 +203,7 @@ export function publicNotices(
                       observationId,
                       artifactSha256: hash,
                       locator: {
-                        kind: "html-selector",
+                        kind: locatorKind,
                         value: f.purposeEvidence?.locator ?? f.locator,
                       },
                       quote: f.purposeEvidence?.quote ?? f.title,
@@ -159,8 +212,10 @@ export function publicNotices(
                 }
               : unknown(),
           },
-          stage: unknown(),
-          rawStatus: unknown(),
+          stage: f.stage
+            ? known(f.stage, (f.rawStatus ?? f.stage).trim() || f.stage)
+            : unknown(),
+          rawStatus: text(f.rawStatus),
           dates: {
             publishedAt: time(f.publishedAt),
             submissionEndsAt: time(f.deadline),
@@ -170,7 +225,24 @@ export function publicNotices(
             awardAt: unknown(),
             roundId: unknown(),
           },
-          prices: unread(),
+          prices: hasValidPrice
+            ? {
+                completeness: "partial" as const,
+                entries: [
+                  {
+                    kind: f.priceKind ?? ("initial" as const),
+                    scope: { kind: "procedure" as const, id: key },
+                    amount: known(
+                      cleanAmount!,
+                      (f.priceQuote ?? cleanAmount!).trim(),
+                    ),
+                    currency: known(cleanCurrency!, cleanCurrency!),
+                    tax: unknown(),
+                    quantityBasis: unknown(),
+                  },
+                ],
+              }
+            : unread(),
           lots: unread(),
           unassignedItems: {
             completeness: "partial",
@@ -191,9 +263,9 @@ export function publicNotices(
             })),
           },
           terms: {
-            payment: unknown(),
-            delivery: unknown(),
-            contract: unknown(),
+            payment: text(f.payment),
+            delivery: text(f.delivery),
+            contract: text(f.contract),
             quoteValidity: unknown(),
           },
           submission: {

@@ -4,6 +4,7 @@ import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { procurementSourceText } from "@forge/workflows";
+import { sourceCatalog } from "@forge/pipeline/public-sources";
 
 const root = new URL("../../", import.meta.url);
 const modelIds = ["qwen4-max", "qwen3.8-flash"];
@@ -32,10 +33,7 @@ async function jsonFile(path, fallback) {
 const prefix = (model) =>
   `outputs/arrival-evals-${model}-nothink-source-v2-routing/`;
 const staticFiles = new Map([
-  ["/", ["workbench.html", "text/html"]],
   ["/benchmarks", ["index.html", "text/html"]],
-  ["/workbench.js", ["workbench.js", "text/javascript"]],
-  ["/workbench.css", ["workbench.css", "text/css"]],
   ["/app.js", ["app.js", "text/javascript"]],
   ["/style.css", ["style.css", "text/css"]],
   ["/kley-tokens.css", ["kley-tokens.css", "text/css"]],
@@ -44,6 +42,17 @@ const staticFiles = new Map([
     ["fonts/SourceSans3VF-Upright.ttf.woff2", "font/woff2"],
   ],
 ]);
+const assetMime = new Map([
+  [".js", "text/javascript; charset=utf-8"],
+  [".css", "text/css; charset=utf-8"],
+  [".woff2", "font/woff2"],
+  [".svg", "image/svg+xml"],
+  [".map", "application/json; charset=utf-8"],
+]);
+const isSpaRoute = (pathname) =>
+  pathname === "/" ||
+  pathname === "/searches" ||
+  pathname.startsWith("/searches/");
 export function createInspectorServer({ runStore } = {}) {
   const ready = runStore
     ? Promise.resolve(runStore)
@@ -72,9 +81,51 @@ export function createInspectorServer({ runStore } = {}) {
         "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
       );
       const url = new URL(req.url, `http://${host}`);
+      if (req.method === "GET" && url.pathname === "/api/sources") {
+        return send(200, { sources: sourceCatalog });
+      }
       if (await handleRuns(req, res, url, await ready, send)) return;
       if (req.method !== "GET")
         return send(405, { error: "Read-only benchmark inspector" });
+      if (isSpaRoute(url.pathname)) {
+        try {
+          const data = await readFile(
+            new URL("dist/public/index.html", import.meta.url),
+          );
+          res.writeHead(200, {
+            "content-type": "text/html; charset=utf-8",
+            "cache-control": "no-cache",
+          });
+          return res.end(data);
+        } catch (error) {
+          if (error.code === "ENOENT")
+            return send(503, {
+              error:
+                "Соберите веб-интерфейс: pnpm --filter @forge/inspector build",
+            });
+          throw error;
+        }
+      }
+      if (url.pathname.startsWith("/assets/")) {
+        const name = url.pathname.slice("/assets/".length);
+        const dot = name.lastIndexOf(".");
+        const mime = dot >= 0 ? assetMime.get(name.slice(dot)) : null;
+        if (!/^[a-zA-Z0-9._-]+$/u.test(name) || !mime)
+          return send(404, { error: "Not found" });
+        try {
+          const data = await readFile(
+            new URL(`dist/public/assets/${name}`, import.meta.url),
+          );
+          res.writeHead(200, {
+            "content-type": mime,
+            "cache-control": "public, max-age=31536000, immutable",
+          });
+          return res.end(data);
+        } catch (error) {
+          if (error.code === "ENOENT") return send(404, { error: "Not found" });
+          throw error;
+        }
+      }
       const asset = staticFiles.get(url.pathname);
       if (asset) {
         const data = await readFile(

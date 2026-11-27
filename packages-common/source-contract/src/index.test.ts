@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { z } from 'zod';
-import { createSourceRegistry, fieldSchema, decimalSchema, sourceTimeSchema, collectionSchema, SourceCapabilityError } from './index.js';
+import { createSourceRegistry, fieldSchema, decimalSchema, sourceTimeSchema, collectionSchema, SourceCapabilityError, publicNotices } from './index.js';
 const evidence = [{ observationId: 'obs', artifactSha256: 'a'.repeat(64), locator: { kind: 'json-pointer', value: '/price' } }];
 test('facts preserve unknown vs zero, require evidence and reject floating money', () => {
   const price = fieldSchema(decimalSchema);
@@ -37,4 +37,61 @@ test('normalization validates complete envelopes and rejects forged plugin ident
   assert.equal(registry.normalize('test-source', observation).records[0]?.identity.identifiers[0]?.value, '001');
   assert.throws(() => registry.normalize('test-source', { ...observation, observedVia: { platform: 'other-source', section: null, tenant: null } }), /identity/);
   assert.throws(() => registry.normalize('test-source', { ...observation, schemaVersion: 2 }), z.ZodError);
+});
+
+test('publicNotices maps optional price, method, stage, organizer and api-json metadata while preserving minimal defaults', () => {
+  const minimal = publicNotices({
+    url: 'https://example.test/list',
+    html: '<html>ok</html>',
+    observedAt: '2026-11-27T12:00:00Z',
+    provenance: 'replay',
+    artifactUri: 'fixtures/min.html',
+  }, 'example', '0.1.0', 'public', [{
+    id: '101',
+    url: 'https://example.test/101',
+    title: 'Поставка ПО',
+    description: 'Описание',
+    locator: 'h1',
+  }]);
+  assert.equal(minimal.transport, 'http-html');
+  assert.equal(minimal.records[0]?.kind, 'procurement');
+  if (minimal.records[0]?.kind === 'procurement') {
+    assert.equal(minimal.records[0].data.prices.completeness, 'not-read');
+    assert.equal(minimal.records[0].data.procedure.method.state, 'unknown');
+    assert.equal(minimal.records[0].data.stage.state, 'unknown');
+  }
+
+  const rich = publicNotices({
+    url: 'https://api.example.test/items',
+    html: '{"ok":true}',
+    observedAt: '2026-11-27T12:00:00Z',
+    provenance: 'live',
+    artifactUri: 'fixtures/rich.json',
+  }, 'example', '0.2.0', 'api', [{
+    id: '202',
+    url: 'https://api.example.test/items?id=202',
+    title: 'Лицензии Kaspersky',
+    description: 'Запрос КП',
+    locator: '/list/0',
+    buyer: 'ООО Покупатель',
+    organizer: 'ООО Организатор',
+    method: 'Запрос КП',
+    stage: 'accepting',
+    rawStatus: 'Приём заявок',
+    amount: '177800.00',
+    currency: 'RUB',
+    priceKind: 'initial',
+    priceQuote: '177 800,00 ₽',
+    delivery: 'г. Москва',
+  }], { transport: 'api-json', mediaType: 'application/json' });
+  assert.equal(rich.transport, 'api-json');
+  assert.equal(rich.rawArtifact.mediaType, 'application/json');
+  const rec = rich.records[0];
+  assert.ok(rec?.kind === 'procurement');
+  assert.equal(rec.data.parties.entries.length, 2);
+  assert.equal(rec.data.procedure.method.state === 'known' && rec.data.procedure.method.value, 'Запрос КП');
+  assert.equal(rec.data.stage.state === 'known' && rec.data.stage.value, 'accepting');
+  assert.equal(rec.data.prices.completeness, 'partial');
+  assert.equal(rec.data.prices.entries[0]?.amount.state === 'known' && rec.data.prices.entries[0].amount.value, '177800.00');
+  assert.equal(rec.data.terms.delivery.state === 'known' && rec.data.terms.delivery.value, 'г. Москва');
 });

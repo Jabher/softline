@@ -37,7 +37,18 @@
     "@forge/source-b2b-center": "workspace:*",
     "@forge/source-contract": "workspace:*",
     "@forge/source-bidzaar": "workspace:*",
-    "@forge/source-roseltorg": "workspace:*"
+    "@forge/source-roseltorg": "workspace:*",
+    "@forge/source-sberb2b": "workspace:*",
+    "@forge/source-mosreg": "workspace:*",
+    "@forge/source-etpgpb": "workspace:*",
+    "@forge/source-tektorg": "workspace:*",
+    "@forge/source-fabrikant": "workspace:*",
+    "@forge/source-rts": "workspace:*",
+    "@forge/source-maksmart": "workspace:*",
+    "@forge/source-uptrade": "workspace:*",
+    "@forge/source-industrial-market": "workspace:*",
+    "@forge/source-vesna": "workspace:*",
+    "@forge/source-cpp": "workspace:*"
   },
   "devDependencies": {
     "@forge/data": "workspace:*"
