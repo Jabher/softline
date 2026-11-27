@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { load } from 'cheerio';
 import { z } from 'zod';
 import { observationSchema, type Observation, type EvidenceRef, type SourceTime } from '@forge/source-contract';
-export const parserVersion = '0.3.0';
+export const parserVersion = '0.4.0';
 export const htmlSnapshotSchema = z.strictObject({ url: z.url(), html: z.string().min(1), observedAt: z.iso.datetime(), provenance: z.enum(['live', 'replay', 'mock']), artifactUri: z.string().min(1) });
 const clean = (value: string) => value.replace(/\s+/gu, ' ').trim();
 export function decimal(value: string): string | null {
@@ -150,6 +150,15 @@ export function normalizeHtml(raw: unknown): Observation {
   if (originUrl) { try { const host = new URL(originUrl).hostname; if (host.endsWith('.rts-tender.ru')) origin = 'rts'; else if (host === 'sberb2b.ru' || host.endsWith('.sberb2b.ru')) origin = 'sberb2b'; } catch { /* Unknown source URL remains unknown. */ } }
   const attachments: unknown[] = [];
   $('a[href]').each((_, el) => { const href = $(el).attr('href'); if (!href) return; const url = new URL(href, input.url); if (url.hostname !== 'www.b2b-center.ru' || url.pathname !== '/download.html') return; const selector = `a[href=${JSON.stringify(href)}]`; attachments.push({ id: createHash('sha256').update(url.href).digest('hex'), url: known(url.href, selector), name: text(selector), role: unknown(), scope: { kind: 'procedure', id: key }, readState: 'not-read', artifactSha256: null }); });
+  $('.button-helpers > noindex > a[id], .attachment-container > noindex > a[id]').each((_, el) => {
+    const anchor = $(el); const fileId = anchor.attr('id');
+    if (!fileId || !/^\d+$/.test(fileId)) return;
+    const url = new URL('/search/documentLink', input.url);
+    url.searchParams.set('purchaseId', new URL(input.url).pathname.split('/').filter(Boolean).at(-1) ?? '');
+    url.searchParams.set(anchor.find('.attachment-preview').length ? 'fileId' : 'documentId', fileId);
+    const selector = `a[id="${fileId}"]`;
+    attachments.push({ id: createHash('sha256').update(url.href).digest('hex'), url: known(url.href, selector), name: text(selector), role: unknown(), scope: { kind: 'procedure', id: key }, readState: 'not-read', artifactSha256: null });
+  });
   return observationSchema.parse({
     schemaVersion: 1, observationId, observedVia: { platform: 'b2b-center', section: aggregate ? 'aggregator' : 'market', tenant: null }, sourceUrl: input.url, observedAt: input.observedAt, transport: 'http-html', provenance: input.provenance, parserVersion,
     rawArtifact: { uri: input.artifactUri, sha256: hash, mediaType: 'text/html' }, completeness: { listing: 'not-read', detail: 'partial', items: 'partial', attachments: 'partial' },

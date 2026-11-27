@@ -21,13 +21,14 @@
         <div>
           <h1>От площадки — к разобранной заявке</h1>
           <p class="muted">
-            Заберите публичные закупки B2B-Center и проследите каждый шаг
+            Заберите данные публичных площадок и проследите каждый шаг
             анализа.
           </p>
         </div>
         <form id="launch-form">
+          <label>Площадка<select id="source-picker"><option value="https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/">B2B-Center</option><option value="https://bidzaar.com/app/requests/public/buy">Bidzaar</option><option value="https://rostelecom.roseltorg.ru/reestr">Росэлторг · ПКО Ростелекома</option></select></label>
           <label class="wide"
-            >Страница поиска B2B-Center<input
+            >Страница площадки<input
               name="listingUrl"
               type="url"
               required

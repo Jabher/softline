@@ -70,3 +70,14 @@ test('item money follows explicit column labels, preserves unit versus total, an
   assert.equal(total.scope.kind, 'item'); assert.equal(total.tax.state, 'unknown');
   assert.ok(total.amount.evidence[0]?.quote?.includes('24 000'));
 });
+
+test('aggregate script-based attachments preserve documentId and fileId download routes', async () => {
+ const input = await fixture('aggregate');
+ const html = (input.html + '<div class="button-helpers"><noindex><a id="123" href="javascript:void(0);">ТЗ.docx</a></noindex></div><div class="attachment-container"><noindex><a id="456" href="javascript:void(0);">Цена.xlsx<i class="attachment-preview"></i></a></noindex></div>');
+ const record = normalizeHtml({...input, html}).records[0]; assert.ok(record?.kind === 'procurement');
+ const files = record.data.attachments.entries;
+ const urls = files.flatMap(file => file.url.state === 'known' ? [file.url.value] : []);
+ assert.ok(urls.some(url => url.includes('documentId=123')));
+ assert.ok(urls.some(url => url.includes('fileId=456')));
+ assert.ok(urls.every(url => !url.startsWith('javascript:')));
+});

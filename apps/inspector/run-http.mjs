@@ -85,6 +85,8 @@ export async function handleRuns(req, res, url, store, send) {
           "Маршруты",
           "Ошибка",
           "Позиций разобрано",
+          "Решение",
+          "Объяснение",
         ].map((name) => ({ name, filterButton: true })),
         rows: run.jobs.map((j) => [
           j.title,
@@ -95,6 +97,8 @@ export async function handleRuns(req, res, url, store, send) {
           (j.routes ?? []).join("; "),
           j.error ?? "",
           j.result?.positions?.length ?? null,
+          j.result?.disposition ?? "",
+          j.result?.reason ?? "",
         ]),
       });
       sheet.views = [{ state: "frozen", ySplit: 1 }];
@@ -121,6 +125,15 @@ export async function handleRuns(req, res, url, store, send) {
       positions.views = [{ state: "frozen", ySplit: 1 }];
       positions.columns.forEach((c) => (c.width = 30));
       positions.getColumn(5).width = 80;
+      const terms = wb.addWorksheet("Условия и вложения");
+      terms.addRow(["Заявка", "Тип", "Файл / область", "Условие / состояние", "Цитата / проблема"]);
+      for (const j of run.jobs) {
+        for (const r of j.result?.requirements ?? []) terms.addRow([j.title, "Условие", r.scope, r.text, r.quote]);
+        for (const f of j.document.attachmentTexts ?? []) terms.addRow([j.title, "Вложение", f.name, f.status, jsonCell(f.issues)]);
+      }
+      terms.views = [{ state: "frozen", ySplit: 1 }];
+      terms.autoFilter = { from: "A1", to: `E${Math.max(1, terms.rowCount)}` };
+      terms.columns.forEach(c => c.width = 45);
       const info = wb.addWorksheet("О запуске");
       info.addRows([
         ["Создан", run.createdAt],

@@ -55,7 +55,7 @@ test('failed known checks skip residual and metrics; uncovered policy skips LLM'
   };
   const result = await run(procurement, executeModel, undefined, { ...job, extractUncovered: false });
   assert.match(JSON.stringify(result), /fail/);
-  assert.ok(!calls.some(request => request.operation === 'discover' || request.operation === 'position' || (request.operation === 'extraction' && request.type !== 'integer')));
+  assert.ok(!calls.some(request => request.operation === 'discover' || (request.operation === 'position' && request.context.position !== 0) || (request.operation === 'extraction' && request.type !== 'integer')));
 });
 
 test('unknown count and fabricated evidence fail rather than silently producing an empty procurement', async () => {
@@ -125,7 +125,7 @@ test('procurement routes named and functional positions independently', async ()
   assert.match(JSON.stringify(result), /named-product/);
   assert.match(JSON.stringify(result), /shield/);
   assert.match(JSON.stringify(result), /outside-catalog/);
-  assert.ok(!calls.some(r => r.context.position === 1 && (r.operation === 'discover' || r.operation === 'position' || (r.operation === 'yesno' && r.question.startsWith('Относится ли')))));
+  assert.ok(!calls.some(r => r.context.position === 1 && (r.operation === 'position' || (r.operation === 'yesno' && r.question.startsWith('Относится ли')))));
   assert.ok(calls.some(r => r.context.position === 2 && r.operation === 'position'));
 });
 
@@ -136,8 +136,8 @@ test('uncertain routing preserves position and skips both downstream branches', 
     if (request.operation === 'yesno') return { answer: 'unknown', probability: null };
     return fake(request);
   });
-  assert.deepEqual(result, { revision: 'doc-1', positions: [1, 2].map(number => ({ number, route: 'unknown', status: 'needs-review', identity: { route: 'unknown' } })) });
-  assert.equal(calls.length, 3);
+  assert.deepEqual(result, { revision: 'doc-1', requirements: fake({ operation: 'position', context: job.context }), positions: [1, 2].map(number => ({ number, route: 'unknown', status: 'needs-review', identity: { route: 'unknown' } })) });
+  assert.equal(calls.length, 4);
 });
 
 test('named requests with an empty catalog remain named and replay reuses decisions', async () => {
@@ -164,9 +164,10 @@ test('parallel documents keep their contexts isolated in the exported workflow',
   const inputs = ['Первый', 'Второй', 'Третий'].map(text => ({ ...job, context: { ...job.context, text, revision: text } }));
   await withWorkflow(procurement, { capabilities: [procurementCapability], config: { workflowInput: job, executeModel: async (request: ModelRequest) => {
     if (request.operation === 'extraction') return { value: 1, quote: request.context.text };
+    if (request.operation === 'position') return [];
     return { answer: 'unknown', probability: null };
   } } }, async fn => {
     const outputs = await Promise.all(inputs.map(input => fn(input)));
-    assert.deepEqual(outputs, inputs.map(input => ({ revision: input.context.revision, positions: [{ number: 1, route: 'unknown', status: 'needs-review', identity: { route: 'unknown' } }] })));
+    assert.deepEqual(outputs, inputs.map(input => ({ revision: input.context.revision, requirements: [], positions: [{ number: 1, route: 'unknown', status: 'needs-review', identity: { route: 'unknown' } }] })));
   });
 });

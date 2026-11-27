@@ -70,13 +70,18 @@
          (route (:route identity)))
     (if (equal? route "capability-based")
         (parse-functional-position job number)
-        (dict :number number :route route
-              :status "needs-review" :identity identity))))
+        (if (equal? route "named-product")
+          (dict :number number :route route
+              :status "needs-review" :identity identity
+              :extras (discover-extras (position/context (:context job) number) (list) (list) (:discoveryLimit job))
+              :metrics (position-metrics (position/context (:context job) number)))
+          (dict :number number :route route :status "needs-review" :identity identity)))))
 
 (define (parse-procurement job)
   (let ((count (model/extraction (:context job) :integer
-                 "Сколько отдельных товарных позиций в закупке? Считай позиции, а не единицы товара.")))
+                 "Сколько отдельных товарных позиций в закупке? Считай позиции, а не единицы товара. Карточка и приложения могут описывать одни и те же позиции: объединяй повторные упоминания, не считай их дважды. Не считай примеры и инструкции новыми товарами.")))
     (dict :revision (:revision (:context job))
+      :requirements (agent/position (:context job))
       :positions
         (map (lambda (number) (parse-position job number))
              (positions/numbers count (:maxPositions job))))))

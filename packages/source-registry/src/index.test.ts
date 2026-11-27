@@ -7,7 +7,7 @@ test('B2B aggregate identities stay distinct and prepared sources cannot pretend
   const found = sourceRegistry.discover('b2b-center', listing);
   assert.deepEqual(found.links.map(x => x.externalId), ['aggregate:l123-1', '123']);
   assert.equal(found.coverage.status, 'partial');
-  assert.throws(() => sourceRegistry.discover('bidzaar', listing), SourceCapabilityError);
+  assert.throws(() => sourceRegistry.discover('rts', listing), SourceCapabilityError);
 });
 test('new source is injectable without editing a central source enum', () => {
   const registry = createSourceRegistry([{ id: 'custom-market', label: 'Custom', version: '1', adapter: { kind: 'listing', discover: input => discoverHtmlLinks('custom-market', input, url => url.hostname === 'example.test' ? '1' : null) } }]);

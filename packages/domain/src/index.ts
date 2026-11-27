@@ -62,6 +62,7 @@ export const procurementSchema = z.object({
   simplified: z.boolean().nullable(),
   mspOnly: z.boolean().nullable(),
   hasSpecification: z.boolean().nullable(),
+  attachments: z.array(z.object({ id: z.string(), name: z.string(), url: z.string().nullable() })).default([]),
   payment: z.string().nullable(),
   contract: z.string().nullable(),
   delivery: z.string().nullable(),

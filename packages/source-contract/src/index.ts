@@ -81,3 +81,5 @@ export function discoverHtmlLinks(sourceId: string, listing: ListingSnapshot, id
   }
   return { links: [...links.values()], coverage: { sourceId, url: listing.url, checkedAt: listing.observedAt, status: links.size ? 'partial' : 'failed', discovered: links.size, read: 0, detail: links.size ? 'Recognized links on one page only; pagination is unverified' : 'No recognized links; empty listing cannot be distinguished from changed markup', provenance: listing.provenance } };
 }
+
+export * from "./notice.js";

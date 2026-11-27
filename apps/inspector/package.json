@@ -12,6 +12,7 @@
   "dependencies": {
     "@forge/workflows": "workspace:*",
     "@forge/pipeline": "workspace:*",
-    "exceljs": "^4.4.0"
+    "exceljs": "^4.4.0",
+    "@forge/document-text": "workspace:*"
   }
 }

@@ -209,6 +209,9 @@ function renderDetail() {
           .join("")
       : '<p class="muted">Результат появится после завершения разбора. Текущие вызовы доступны в трассе.</p>';
   }
+  if (tab === "result" && d.result?.reason) content += `<p class="warning">${esc(d.result.reason)}</p>`;
+  if (tab === "result" && d.result) content += `<section class="position"><h3>Общие условия закупки</h3>${pretty(d.result.requirements ?? [])}</section>`;
+  if (tab === "attachments") content = (d.document.attachmentTexts ?? []).map(file => `<section class="position"><h3>${esc(file.name)}</h3>${badge(file.status)}${pretty(file.issues ?? [])}${file.segments.map(segment => `<details><summary>${esc(segment.location)}</summary><pre>${esc(segment.text)}</pre></details>`).join('')}</section>`).join('') || '<p>Вложения не обнаружены в публичной карточке. Это не подтверждает отсутствие ТЗ.</p>';
   if (tab === "source") content = '<div id="source"></div>';
   if (tab === "raw")
     content = pretty({ document: d.document, result: d.result });
@@ -243,6 +246,7 @@ function renderDetail() {
     `<h2>${esc(d.title)}</h2><a class="source-link" href="${esc(d.url)}" target="_blank" rel="noopener noreferrer">Открыть на площадке ↗</a><div>${badge(d.status)} · ${esc(d.stage ?? "")}</div>${d.error ? `<p class="warning">${esc(d.error)}</p>` : ""}${["error", "cancelled", "interrupted"].includes(d.status) && !busy ? '<button id="retry-job">Продолжить с кэшем</button>' : ""}${!busy ? '<button id="fresh-job">Разобрать заново</button>' : ""}<div class="tabs" role="tablist">${[
       ["result", "Результат"],
       ["source", "Исходник"],
+      ["attachments", "Вложения"],
       ["calls", `Трасса (${d.traces.length})`],
       ["raw", "JSON"],
     ]
@@ -382,3 +386,5 @@ $("#theme").onclick = () => {
 };
 await refresh();
 setInterval(refresh, 2500);
+
+$("#source-picker").onchange = event => { document.querySelector("[name=listingUrl]").value = event.target.value; document.querySelector("[name=maxPages]").value = 1; };

@@ -42,6 +42,8 @@ test('default Arrival procurement uses tags through the exported callable',async
   if(r.operation==='tags')return{tags:r.tags.map(t=>({id:t.id,applies:true,probability:0.9}))};
   if(r.operation==='yesno')return yes;
   if(r.operation==='extraction')return{value:r.type==='integer'?1:r.type==='text'?'Щит':null,quote:r.type==='integer'||r.type==='text'?'Щит':null};
+  if(r.operation==='position')return [];
+  if(r.operation==='discover')return {kind:'done',signal:'agent__void'};
   throw Error(`Unexpected ${r.operation}`);
  };
  await withWorkflow(await loadProcurementProgram(),{capabilities:[procurementCapability],config:{workflowInput:input,executeModel:execute}},async fn=>{

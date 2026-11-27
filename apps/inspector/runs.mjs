@@ -1,8 +1,8 @@
+import { enrichAttachments } from './run-attachments.mjs';
 import { randomUUID } from "node:crypto";
 import { mkdir, readFile, writeFile, rename, readdir } from "node:fs/promises";
 import { join } from "node:path";
-import { scanB2bStatic } from "../../packages/pipeline/dist/b2b-static.js";
-import { assertB2bUrl } from "../../packages/pipeline/dist/static-http.js";
+import { scanPublicSources, identifyPublicSource } from "../../packages/pipeline/dist/public-sources.js";
 import { analyzeDocument, modelSnapshot } from "./run-model.mjs";
 export const models = [
   "qwen3.8-flash",
@@ -17,7 +17,7 @@ export class RunStore {
   constructor(
     directory,
     {
-      scan = scanB2bStatic,
+      scan = scanPublicSources,
       analyze = analyzeDocument,
       snapshot = modelSnapshot,
       checkKeys = true,
@@ -110,14 +110,7 @@ export class RunStore {
     if (!raw || typeof raw !== "object" || !models.includes(raw.model))
       throw Error("Выберите поддерживаемую модель");
     const listingUrl = raw.listingUrl || defaultListing;
-    assertB2bUrl(listingUrl);
-    const parsed = new URL(listingUrl);
-    if (
-      !parsed.pathname.startsWith("/search/") ||
-      parsed.username ||
-      parsed.password
-    )
-      throw Error("Нужна публичная страница поиска B2B-Center /search/");
+    const sourceId = identifyPublicSource(listingUrl);
     const maxLinks = Number(raw.maxLinks),
       maxPages = Number(raw.maxPages);
     if (
@@ -129,6 +122,7 @@ export class RunStore {
       maxPages > 20
     )
       throw Error("Укажите 1–200 заявок и 1–20 страниц");
+    if (sourceId !== "b2b-center" && maxPages !== 1) throw Error("Для этой площадки пока поддержана только первая страница: укажите 1.");
     if (this.checkKeys) {
       if (!process.env.LEVANTO_API_KEY)
         throw Error("Добавьте LEVANTO_API_KEY в корневой .env");
@@ -158,7 +152,7 @@ export class RunStore {
       id: randomUUID(),
       createdAt: new Date().toISOString(),
       status: "collecting",
-      config: { listingUrl, maxLinks, maxPages, model: raw.model },
+      config: { sourceId, listingUrl, maxLinks, maxPages, model: raw.model },
       snapshot,
       jobs: [],
       scanProgress: null,
@@ -239,6 +233,7 @@ export class RunStore {
         job.error = null;
         await this.save(run);
         try {
+          await enrichAttachments(job.document, { signal, artifactDir: join(this.directory, run.id, "attachments"), onProgress: async stage => { job.stage = stage; await this.save(run); } });
           const result = await this.analyze(job.document, run.snapshot, {
             signal,
             cacheDir: join(
@@ -270,7 +265,7 @@ export class RunStore {
           job.matches = (result.positions ?? [])
             .flatMap((p) => p.identity?.matches ?? [])
             .map((m) => m.name);
-          job.needsReview = (result.positions ?? []).some(
+          job.needsReview = job.document.features?.some(f => f.featureId === 'source.partial') || job.document.attachmentTexts.some(file => file.status !== 'complete') || (result.positions ?? []).some(
             (p) =>
               p.status === "needs-review" ||
               p.status === "outside-catalog" ||
@@ -324,8 +319,9 @@ export class RunStore {
           j.cacheVersion = randomUUID();
           j.previousResults = [
             ...(j.previousResults ?? []),
-            { result: j.result, finishedAt: j.finishedAt },
+            { result: j.result, attachmentTexts: j.document.attachmentTexts, finishedAt: j.finishedAt },
           ];
+          j.document.attachmentTexts = [];
           j.result = null;
           j.matches = [];
           j.routes = [];

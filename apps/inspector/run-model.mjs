@@ -21,11 +21,14 @@ export async function analyzeDocument(
   { signal, cacheDir, onTrace },
 ) {
   const text = procurementSourceText(document);
+  if (document.features?.some(f => f.featureId === 'procedure.purpose' && f.value === 'prequalification')) {
+    return { revision: hash(text), disposition: 'excluded', reason: 'Предквалификация: включение в реестр, а не закупка с упрощённой подачей КП', positions: [], requirements: [], evidenceSources: [], attachmentCoverage: [] };
+  }
   const input = inputSchema.parse({
     context: {
       text,
       revision: hash(text),
-      profile: "web-tags-v1",
+      profile: "web-nonempty-output-v4",
       position: 0,
     },
     software: snapshot.software,
@@ -121,8 +124,10 @@ export async function analyzeDocument(
           }),
           signal: AbortSignal.timeout(120000),
         });
-        if (!response.ok) throw Error(`Sage HTTP ${response.status}`);
         const raw = await response.json();
+        if (!response.ok) throw Error(raw?.detail === 'Extended context is not available on your plan. Upgrade or contact team@levanto.ai'
+          ? 'Sage: комплект документов превышает доступный контекст тарифа. Нужен разбор по фрагментам; текст не обрезан.'
+          : `Sage HTTP ${response.status}`);
         value = decisionSchema.parse({
           answer: raw.result.answer ?? "unknown",
           probability: raw.result.probability,
@@ -141,6 +146,7 @@ export async function analyzeDocument(
             endpoint: process.env.QWEN_ENDPOINT,
             model: snapshot.model,
             enableThinking: false,
+            promptProfile: "literal-evidence-v2",
             fetchImpl,
           })
         ).value;
@@ -190,7 +196,15 @@ export async function analyzeDocument(
       result = await fn(input);
     },
   );
-  return result;
+  const evidenceSources = [];
+  const collect = value => {
+    if (!value || typeof value !== 'object') return;
+    if (typeof value.quote === 'string' && value.quote) evidenceSources.push({ quote: value.quote,
+      sources: (document.attachmentTexts ?? []).flatMap(file => file.segments.filter(segment => segment.text.includes(value.quote)).map(segment => ({ attachmentId: file.attachmentId, segmentId: segment.id, location: segment.location, url: file.url }))) });
+    for (const child of Object.values(value)) collect(child);
+  };
+  collect(result);
+  return { ...result, evidenceSources, attachmentCoverage: (document.attachmentTexts ?? []).map(file => ({ id: file.attachmentId, name: file.name, status: file.status, issues: file.issues })) };
 }
 export async function modelSnapshot(root, model) {
   const catalog = JSON.parse(

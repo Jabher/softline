@@ -5,17 +5,23 @@ export function assertB2bUrl(raw: string): URL {
   if (url.protocol !== 'https:' || url.hostname !== 'www.b2b-center.ru' || url.port || url.username || url.password) throw new Error('Static scanner only accepts public HTTPS B2B-Center URLs');
   return url;
 }
-export async function fetchB2bHtml(url: string, cache: HttpCache | null, options: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown>; timeoutMs?: number } = {}): Promise<HttpCache> {
+export async function fetchB2bHtml(url: string, cache: HttpCache | null, options: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown>; timeoutMs?: number; userAgent?: string; allowedHosts?: readonly string[] } = {}): Promise<HttpCache> {
   const fetchImpl = options.fetchImpl ?? fetch;
   const wait = options.wait ?? sleep;
-  assertB2bUrl(url);
+  const assertUrl = (raw:string) => {
+    if (!options.allowedHosts) return assertB2bUrl(raw);
+    const parsed = new URL(raw);
+    if (parsed.protocol !== 'https:' || parsed.username || parsed.password || parsed.port || !options.allowedHosts.includes(parsed.hostname)) throw Error('Source URL host is not allowed');
+    return parsed;
+  };
+  assertUrl(url);
   for (let attempt = 0; attempt < 3; attempt++) {
     try {
       let target = url;
       let response: Response | undefined;
       const signal = AbortSignal.timeout(options.timeoutMs ?? 20_000);
       for (let redirect = 0; redirect < 4; redirect++) {
-        const headers: Record<string, string> = { accept: 'text/html', 'user-agent': 'SoftlineForge/0.1 (public procurement research)' };
+        const headers: Record<string, string> = { accept: 'text/html', 'user-agent': options.userAgent ?? 'SoftlineForge/0.1 (public procurement research)' };
         if (cache?.etag) headers['if-none-match'] = cache.etag;
         if (cache?.lastModified) headers['if-modified-since'] = cache.lastModified;
         response = await fetchImpl(target, { headers, redirect: 'manual', signal });
@@ -23,7 +29,7 @@ export async function fetchB2bHtml(url: string, cache: HttpCache | null, options
         const location = response.headers.get('location');
         await response.body?.cancel();
         if (!location) throw new Error('Redirect without location');
-        target = assertB2bUrl(new URL(location, target).href).href;
+        target = assertUrl(new URL(location, target).href).href;
       }
       if (!response) throw new Error('No HTTP response');
       if (response.status === 304 && cache) { await response.body?.cancel(); return cache; }
