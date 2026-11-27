@@ -1,0 +1,3 @@
+creation_rules:
+  - path_regex: ^deploy/secrets\.enc\.json$
+    age: age1hw5mnz6vdhsenm60mdxe008mykjndxhkxm84m2pr9adv7vrl654q6yrecj

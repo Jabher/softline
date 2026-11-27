@@ -130,7 +130,7 @@ Sage остаётся только на `sage/yesno`. Discovery и катало�
 `Authorization: Bearer`, модель строго `GigaChat/GigaChat-4-708B-A41`.
 Ключ: `CLOUD_RU_MODELS_KEY`; старое имя проекта `CLOUD_RU_MODELS_KEY_SECRET`
 поддержано как fallback имени переменной, не как смена провайдера.
-`GIGACHAT_AUTHORIZATION_KEY` не используется. Прямой Sber OAuth-адаптер удалён.
+Прямой Sber OAuth-адаптер удалён.
 Подмена на GigaChat-2-Max и автоматический fallback модели запрещены.
 
 Structured output: `response_format: json_schema`, strict=true, затем Zod validation.

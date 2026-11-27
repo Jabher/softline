@@ -1,7 +1,8 @@
 import { useQuery } from "@tanstack/react-query";
-import { Link, Navigate, useSearch } from "@tanstack/react-router";
+import { Navigate, useSearch } from "@tanstack/react-router";
 import { runsListQueryOptions } from "../api";
 import type { RootSearch } from "../search-params";
+import { Welcome } from "./Welcome";
 
 export function IndexRoute() {
   const search = useSearch({ strict: false }) as RootSearch;
@@ -58,23 +59,5 @@ export function IndexRoute() {
     );
   }
 
-  return (
-    <div className="empty-state">
-      <span className="empty-mark" aria-hidden="true">
-        ↗
-      </span>
-      <h2>Выпусков пока нет</h2>
-      <p className="muted prose-limit">
-        Запустите первый сбор с B2B-Center или Bidzaar — подходящие закупки и
-        черновики КП появятся здесь.
-      </p>
-      <Link
-        to="."
-        search={(prev) => ({ ...(prev as RootSearch), collect: true })}
-        className="btn btn-sm btn-secondary"
-      >
-        Запустить сбор
-      </Link>
-    </div>
-  );
+  return <Welcome />;
 }

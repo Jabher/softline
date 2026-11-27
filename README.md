@@ -1,5 +1,7 @@
 # Softline Forge
 
+[Деплой в cloud.ru и шифрованные секреты SOPS + age](deploy/README.md).
+
 Самостоятельный прототип команды Клея: обзор закупок в XLSX на почту и отдельные письма с черновиками КП. Клей не является runtime приложения.
 
 [Карта документации и sole homes](docs/README.md) · [Единый план, модули и критерии приёмки](docs/product/implementation-plan.md) · [Контракт реактивного runtime](packages-common/reactive-core/README.md).
@@ -55,7 +57,7 @@ pnpm --filter @forge/api start
 
 ## Доставка
 
-По умолчанию `MAIL_MODE=file`. Для Postbox: `MAIL_MODE=postbox`, `POSTBOX_ACCESS_KEY_ID`, `POSTBOX_SECRET_ACCESS_KEY`, `POSTBOX_FROM`. Тестовый отправитель — `for-softline@kleyapp.ru`, получатель — `v@kleyapp.ru`. `MAIL_TOKEN` Клея относится к входящей почте и для отправки не подходит.
+По умолчанию `MAIL_MODE=file`. Для Postbox: `MAIL_MODE=postbox`, `POSTBOX_ACCESS_KEY_ID`, `POSTBOX_SECRET_ACCESS_KEY`, `POSTBOX_FROM`. Тестовый отправитель — `for-softline@kleyapp.ru`, получатель — `v@kleyapp.ru`.
 
 Идемпотентность хранится в файловом журнале. Для нескольких процессов нужен общий каталог артефактов и журнала. Принятие письма провайдером не доказывает доставку в inbox. Неизвестный исход запроса не повторяется автоматически; требуется сверка журнала с провайдером.
 

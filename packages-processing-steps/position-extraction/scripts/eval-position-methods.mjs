@@ -106,17 +106,16 @@ const methodAFixtures = goldCases.map((c) => {
   return { id: c.id, split: c.split, actualPositions: baseline.positions.length, score };
 });
 
-// 3. Method (b): extractPositionDescriptions via OpenRouter or local endpoint (if configured)
-const openRouterKey = process.env.OPENROUTER_API_KEY?.trim();
+// 3. Method (b): extractPositionDescriptions via local or configured endpoint
 const schematronEndpoint = process.env.SCHEMATRON_ENDPOINT?.trim();
 const schematronApiKey = process.env.SCHEMATRON_API_KEY?.trim();
-const liveConfigured = Boolean(openRouterKey || schematronEndpoint || schematronApiKey);
+const liveConfigured = Boolean(schematronEndpoint || schematronApiKey);
 
 let methodB;
 if (!liveConfigured) {
   methodB = {
     status: 'skipped',
-    reason: 'Neither OPENROUTER_API_KEY, SCHEMATRON_API_KEY, nor SCHEMATRON_ENDPOINT is configured; skipped live model calls.',
+    reason: 'Neither SCHEMATRON_API_KEY nor SCHEMATRON_ENDPOINT is configured; skipped live model calls.',
     provider: null,
     endpoint: null,
     model: null,
@@ -124,9 +123,9 @@ if (!liveConfigured) {
     procurementResults: [],
   };
 } else {
-  const useOpenRouter = process.env.POSITION_EVAL_PROVIDER === 'openrouter' || (!schematronEndpoint && Boolean(openRouterKey));
+  const useOpenRouter = process.env.POSITION_EVAL_PROVIDER === 'openrouter';
   const endpoint = schematronEndpoint ?? (useOpenRouter ? (process.env.OPENROUTER_ENDPOINT ?? 'https://openrouter.ai/api/v1') : 'http://127.0.0.1:1234/v1');
-  const apiKey = schematronApiKey ?? (useOpenRouter ? openRouterKey : undefined);
+  const apiKey = schematronApiKey;
   const model = process.env.SCHEMATRON_MODEL ?? process.env.OPENROUTER_MODEL ?? (useOpenRouter ? 'inference-net/schematron-v2-turbo' : 'schematron-8b');
   const liveLimit = Number(process.env.POSITION_EVAL_LIVE_LIMIT ?? (limit || 10));
   const usdToRub = Number(process.env.USD_TO_RUB ?? 100);

@@ -14,11 +14,9 @@ const endpoint = useOpenRouter
   ? (process.env.OPENROUTER_ENDPOINT ?? 'https://openrouter.ai/api/v1')
   : (process.env.SCHEMATRON_ENDPOINT ??
     (hasExplicitKey ? (process.env.OPENROUTER_ENDPOINT ?? 'https://openrouter.ai/api/v1') : 'http://127.0.0.1:1234/v1'));
-const apiKey = useOpenRouter
-  ? (process.env.OPENROUTER_API_KEY ?? process.env.SCHEMATRON_API_KEY)
-  : (process.env.SCHEMATRON_API_KEY ?? (endpoint.includes('openrouter.ai') ? process.env.OPENROUTER_API_KEY : undefined));
+const apiKey = process.env.SCHEMATRON_API_KEY;
 if ((useOpenRouter || endpoint.includes('openrouter.ai')) && !apiKey?.trim()) {
-  throw new Error('OPENROUTER_API_KEY or SCHEMATRON_API_KEY is required when using OpenRouter');
+  throw new Error('SCHEMATRON_API_KEY is required when using OpenRouter');
 }
 const model = process.env.SCHEMATRON_MODEL ?? process.env.OPENROUTER_MODEL ?? 'schematron-8b';
 const directory = resolve(process.env.POSITION_EVAL_OUTPUT ?? new URL(`../../../outputs/position-extraction/${new Date().toISOString().replaceAll(':', '-')}/`, import.meta.url).pathname);

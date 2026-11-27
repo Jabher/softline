@@ -931,6 +931,215 @@ a.kpi-inline-btn {
   font-weight: 600;
 }
 
+/* ---------- Первый экран: питч для пустого проекта ---------- */
+
+.welcome {
+  max-width: 1040px;
+  padding: 56px 40px 40px;
+  overflow-y: auto;
+}
+
+.welcome-hero .caps {
+  margin: 0 0 12px;
+}
+
+.welcome-title {
+  margin: 0;
+  max-width: 22ch;
+  font-size: 34px;
+  line-height: 40px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.welcome-lede {
+  margin: 16px 0 0;
+  max-width: 60ch;
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--muted-foreground);
+}
+
+.welcome-actions {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 24px;
+}
+
+.welcome-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin-top: 48px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.welcome-metric {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 20px 20px 20px 0;
+}
+
+.welcome-metric + .welcome-metric {
+  padding-left: 20px;
+  border-left: 1px solid var(--border);
+}
+
+.welcome-metric-value {
+  font-size: 32px;
+  line-height: 36px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.welcome-metric-label {
+  font-size: 13px;
+  line-height: 18px;
+  color: var(--muted-foreground);
+  max-width: 24ch;
+}
+
+.welcome-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 48px;
+  margin-top: 40px;
+}
+
+.welcome-section h2 {
+  margin: 0 0 16px;
+}
+
+.welcome-funnel,
+.welcome-cases {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.welcome-funnel-row {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.welcome-funnel-row + .welcome-funnel-row {
+  margin-top: 14px;
+}
+
+.welcome-funnel-count {
+  font-size: 20px;
+  line-height: 24px;
+  font-weight: 650;
+  text-align: right;
+}
+
+.welcome-funnel-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.welcome-funnel-track {
+  height: 6px;
+  margin: 9px 0 6px;
+  background: var(--muted);
+}
+
+.welcome-funnel-bar {
+  display: block;
+  height: 100%;
+  background: var(--border-strong);
+}
+
+.welcome-funnel-bar.is-final {
+  background: var(--mark);
+}
+
+.welcome-funnel-label {
+  font-weight: 500;
+}
+
+.welcome-case {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 12px;
+  padding: 14px 0;
+  border-top: 1px solid var(--border);
+}
+
+.welcome-case:last-child {
+  border-bottom: 1px solid var(--border);
+}
+
+.welcome-case-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.welcome-case.tone-ok .welcome-case-icon {
+  background: var(--success-soft);
+  color: var(--success);
+}
+
+.welcome-case.tone-no .welcome-case-icon {
+  background: var(--destructive-soft);
+  color: var(--destructive);
+}
+
+.welcome-case.tone-warn .welcome-case-icon {
+  background: var(--warning-soft);
+  color: var(--warning);
+}
+
+.welcome-case-title,
+.welcome-case-text {
+  margin: 0;
+}
+
+.welcome-case-title {
+  font-weight: 600;
+}
+
+.welcome-case-text {
+  margin-top: 2px;
+  font-size: 13px;
+  line-height: 18px;
+}
+
+.welcome-footnote {
+  margin-top: 40px;
+  color: var(--faint);
+  max-width: 80ch;
+}
+
+@media (max-width: 860px) {
+  .welcome {
+    padding: 32px 20px;
+  }
+
+  .welcome-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .welcome-metric:nth-child(3) {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  .welcome-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
 /* Компактная фиксированная шапка досье */
 .dossier-head {
   flex-shrink: 0;

@@ -20,3 +20,6 @@ outbox/
 mail-journal/
 .idea/
 .pnpm-store/
+.evo/
+deploy/.env
+deploy/Caddyfile.rendered
