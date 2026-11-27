@@ -1,0 +1,23 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { performance } from 'node:perf_hooks';
+const dataset = JSON.parse(await readFile('examples/matching-validation/dataset.json', 'utf8'));
+const normalize = s => s.normalize('NFKC').toLocaleLowerCase('ru').replace(/ё/gu, 'е').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+const entries = dataset.catalog.map(c => ({ id: c.id, name: normalize(c.name) }));
+const started = performance.now();
+const results = dataset.queries.map(q => {
+  const text = ` ${normalize(q.text)} `;
+  const candidates = entries.filter(c => text.includes(` ${c.name} `)).sort((a,b) => b.name.length-a.name.length).map(c => c.id);
+  const features = [];
+  const renewal = /продлен[\p{L}]*/iu.exec(q.text);
+  if (renewal) features.push({ id: 'license.kind', value: 'renewal', sourceQuote: renewal[0], span: [renewal.index, renewal.index + renewal[0].length], method: 'explicit-text-rule' });
+  return { queryId: q.id, candidates, status: candidates.length ? 'family-candidates-only' : 'abstain', features, skuCompatibility: 'unknown', readyForQuote: false };
+});
+const elapsedMs = performance.now() - started;
+const positives = dataset.pairs.filter(p => p.label === 'same-family');
+const recovered = positives.filter(p => results.find(r=>r.queryId===p.queryId).candidates.includes(p.candidateId));
+const falseFamilyCandidates = dataset.pairs.filter(p => p.label === 'different-family' && results.find(r=>r.queryId===p.queryId).candidates.includes(p.candidateId));
+const unresolvedCandidates = dataset.pairs.filter(p => p.label === 'insufficient-evidence' && results.find(r=>r.queryId===p.queryId).candidates.includes(p.candidateId));
+const report = { method: 'Normalized exact family phrase baseline; no synonym, fuzzy, embedding or model calls', developmentOnly: true, metrics: { positiveFamilyPairs: positives.length, recovered: recovered.length, recallAt5: positives.filter(p=>results.find(r=>r.queryId===p.queryId).candidates.slice(0,5).includes(p.candidateId)).length / positives.length, falseFamilyCandidates: falseFamilyCandidates.length, unresolvedCandidates: unresolvedCandidates.length, abstainedQueries: results.filter(r=>!r.candidates.length).length, llmCalls: 0, sageCalls: 0, elapsedMs, confirmedSkuMatches: 0 }, results };
+await writeFile('examples/matching-validation/baseline-result.json', JSON.stringify(report,null,2));
+console.log(JSON.stringify(report.metrics,null,2));
+if (recovered.length !== positives.length || falseFamilyCandidates.length) process.exitCode = 1;

@@ -69,7 +69,6 @@ export interface PipelineOptions {
   outboxDir: string;
   mail?: MailTransport;
   scan?: (config: JsonValue, observedAt: string) => Promise<unknown>;
-  extract?: (procurement: Procurement) => Promise<Procurement>;
 }
 
 /** The product graph: registrations contain dependency reads, not completion callbacks. */
@@ -131,8 +130,7 @@ export function registerPipeline(
       })),
     );
   });
-  engine.resource("features", {
-    prepare: (ctx, args) => {
+  engine.computed("procurement", (ctx, args) => {
       const a = itemArgsSchema.parse(args);
       const request = requestSchema.parse(
         ctx.read("resolved-request", a.requestId),
@@ -140,13 +138,6 @@ export function registerPipeline(
       const p = request.procurements.find((p) => p.id === a.procurementId);
       if (!p) throw new Error("Закупка отсутствует в зафиксированном выпуске");
       return json(p);
-    },
-    perform: async (input) =>
-      json(
-        options.extract
-          ? await options.extract(procurementSchema.parse(input))
-          : procurementSchema.parse(input),
-      ),
   });
   engine.computed("eligibility", (ctx, args) => {
     const a = itemArgsSchema.parse(args);
@@ -155,7 +146,7 @@ export function registerPipeline(
     );
     return json(
       qualify(
-        procurementSchema.parse(ctx.read("features", args)),
+        procurementSchema.parse(ctx.read("procurement", args)),
         new Date(request.createdAt),
       ),
     );
@@ -169,7 +160,7 @@ export function registerPipeline(
     );
     return json(
       matchOffer(
-        procurementSchema.parse(ctx.read("features", args)),
+        procurementSchema.parse(ctx.read("procurement", args)),
         request.products,
       ),
     );
@@ -183,7 +174,7 @@ export function registerPipeline(
       const rows = request.procurements.map((p) => {
         const key = json({ requestId: a.requestId, procurementId: p.id });
         return {
-          procurement: procurementSchema.parse(ctx.read("features", key)),
+          procurement: procurementSchema.parse(ctx.read("procurement", key)),
           eligibility: eligibilitySchema.parse(ctx.read("eligibility", key)),
           offer: offerSchema.nullable().parse(ctx.read("offer", key)),
         };
@@ -237,7 +228,7 @@ export function registerPipeline(
       )
         return null;
       return json({
-        procurement: procurementSchema.parse(ctx.read("features", args)),
+        procurement: procurementSchema.parse(ctx.read("procurement", args)),
         offer,
       });
     },
@@ -295,7 +286,7 @@ export function registerPipeline(
       if (!artifact) return null;
       return json({
         to: request.to,
-        procurement: ctx.read("features", args),
+        procurement: ctx.read("procurement", args),
         offer: ctx.read("offer", args),
         artifact,
       });
@@ -386,3 +377,5 @@ export async function reportArtifact(
     ? artifactSchema.parse(outcome.value)
     : null;
 }
+
+export { registerOpportunityAssessment } from "./opportunity.js";

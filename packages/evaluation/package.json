@@ -1,1 +1,21 @@
-{"name":"@forge/evaluation","version":"0.0.0","private":true,"type":"module","exports":{".":{"types":"./dist/index.d.ts","import":"./dist/index.js"}},"scripts":{"build":"tsc -p tsconfig.json","typecheck":"tsc -p tsconfig.json --noEmit","test":"node --test dist/*.test.js"},"dependencies":{"@forge/domain":"workspace:*"}}
+{
+  "name": "@forge/evaluation",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "node --test dist/*.test.js ../../examples/named-product-evals/contract.test.mjs scripts/custdev/*.test.mjs",
+    "eval:named-products": "node ../../examples/named-product-evals/run.mjs"
+  },
+  "dependencies": {
+    "@forge/domain": "workspace:*"
+  }
+}

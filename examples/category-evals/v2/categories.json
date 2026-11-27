@@ -1,0 +1,50 @@
+[
+  {
+    "id": "endpoint-security",
+    "name": "Защита конечных устройств",
+    "definition": "Антивирус, EDR и защита рабочих станций от несанкционированного доступа.",
+    "aliases": "Kaspersky, Щит, Secret Net Studio, Dallas Lock"
+  },
+  {
+    "id": "operating-system",
+    "name": "Операционная система",
+    "definition": "Базовая операционная система для компьютеров и серверов.",
+    "aliases": "Astra Linux, Орбита ОС, РЕД ОС, Альт"
+  },
+  {
+    "id": "database",
+    "name": "Система управления базами данных",
+    "definition": "Хранение данных и выполнение запросов в СУБД.",
+    "aliases": "Вектор DB, PostgreSQL, Postgres Pro"
+  },
+  {
+    "id": "backup",
+    "name": "Резервное копирование",
+    "definition": "Создание резервных копий и восстановление данных.",
+    "aliases": "Архив, Кибер Бэкап"
+  },
+  {
+    "id": "network-security",
+    "name": "Межсетевой экран",
+    "definition": "Фильтрация сетевого трафика, VPN и защита периметра сети.",
+    "aliases": "UserGate, Рубеж Gateway"
+  },
+  {
+    "id": "dlp",
+    "name": "Защита от утечек данных",
+    "definition": "DLP: предотвращение утечек конфиденциальной информации.",
+    "aliases": "Рубеж DLP, InfoWatch Traffic Monitor"
+  },
+  {
+    "id": "cryptography",
+    "name": "Криптографическое ПО",
+    "definition": "СКЗИ, электронная подпись и криптографические операции.",
+    "aliases": "КриптоПро CSP"
+  },
+  {
+    "id": "document-recognition",
+    "name": "Распознавание документов",
+    "definition": "OCR: распознавание текста сканов и извлечение данных из документов.",
+    "aliases": "ContentAI FineReader"
+  }
+]

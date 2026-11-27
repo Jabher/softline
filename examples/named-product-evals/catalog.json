@@ -1,0 +1,369 @@
+{
+  "id": "named-product-fixture-v1",
+  "provenance": "synthetic",
+  "products": [
+    {
+      "id": "shield",
+      "name": "Щит-Тест",
+      "aliases": [
+        "Shield Test"
+      ],
+      "category": "endpoint-security",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "console",
+      "name": "Щит-Тест Центр управления",
+      "aliases": [],
+      "category": "management",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "os",
+      "name": "Орбита-Тест ОС",
+      "aliases": [],
+      "category": "operating-system",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "db",
+      "name": "Вектор-Тест DB",
+      "aliases": [],
+      "category": "database",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "backup",
+      "name": "Архив-Тест",
+      "aliases": [],
+      "category": "backup",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "ocr",
+      "name": "Читатель-Тест",
+      "aliases": [
+        "Reader Test",
+        "Читатель-Тест Classic"
+      ],
+      "category": "document-processing",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "old-ocr",
+      "name": "Сканер-Тест Legacy",
+      "aliases": [],
+      "category": "document-processing",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "crypto",
+      "name": "Крипто-Тест",
+      "aliases": [],
+      "category": "cryptography",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "firewall",
+      "name": "Шлюз-Тест",
+      "aliases": [],
+      "category": "network-security",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "suite",
+      "name": "Офис-Тест Комплект",
+      "aliases": [],
+      "category": "bundle",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "shield-other",
+      "name": "Щит-Тест Облако",
+      "aliases": [],
+      "category": "endpoint-security",
+      "vendor": "Тестовый производитель",
+      "provenance": "synthetic"
+    }
+  ],
+  "offers": [
+    {
+      "id": "S-NEW",
+      "manufacturerSku": "TEST-S-NEW",
+      "storeId": "STORE-S-NEW",
+      "productId": "shield",
+      "operation": "new",
+      "metric": "device",
+      "termMonths": 12,
+      "edition": "basic",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-PRO",
+      "manufacturerSku": "TEST-S-PRO",
+      "storeId": "STORE-S-PRO",
+      "productId": "shield",
+      "operation": "new",
+      "metric": "device",
+      "termMonths": 12,
+      "edition": "pro",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-SERVER",
+      "manufacturerSku": "TEST-S-SERVER",
+      "storeId": "STORE-S-SERVER",
+      "productId": "shield",
+      "operation": "new",
+      "metric": "server",
+      "termMonths": 12,
+      "edition": "basic",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-REN",
+      "manufacturerSku": "TEST-S-REN",
+      "storeId": "STORE-S-REN",
+      "productId": "shield",
+      "operation": "renewal",
+      "metric": "device",
+      "termMonths": 12,
+      "edition": "basic",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-EXT",
+      "manufacturerSku": "TEST-S-EXT",
+      "storeId": "STORE-S-EXT",
+      "productId": "shield",
+      "operation": "extension",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "basic",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-SUPPORT",
+      "manufacturerSku": "TEST-S-SUPPORT",
+      "storeId": "STORE-S-SUPPORT",
+      "productId": "shield",
+      "operation": "support",
+      "metric": "device",
+      "termMonths": 12,
+      "edition": "basic",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-UPGRADE",
+      "manufacturerSku": "TEST-S-UPGRADE",
+      "storeId": "STORE-S-UPGRADE",
+      "productId": "shield",
+      "operation": "upgrade",
+      "metric": "device",
+      "termMonths": 12,
+      "edition": "pro",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-CONSOLE",
+      "manufacturerSku": "TEST-S-CONSOLE",
+      "storeId": "STORE-S-CONSOLE",
+      "productId": "console",
+      "operation": "new",
+      "metric": "server",
+      "termMonths": 12,
+      "edition": "standard",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "S-CLOUD",
+      "manufacturerSku": "TEST-S-CLOUD",
+      "storeId": "STORE-S-CLOUD",
+      "productId": "shield-other",
+      "operation": "new",
+      "metric": "user",
+      "termMonths": 12,
+      "edition": "standard",
+      "platform": "cloud",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "O-NEW",
+      "manufacturerSku": "TEST-O-NEW",
+      "storeId": "STORE-O-NEW",
+      "productId": "os",
+      "operation": "new",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "DB-CORE",
+      "manufacturerSku": "TEST-DB-CORE",
+      "storeId": "STORE-DB-CORE",
+      "productId": "db",
+      "operation": "new",
+      "metric": "core",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "DB-USER",
+      "manufacturerSku": "TEST-DB-USER",
+      "storeId": "STORE-DB-USER",
+      "productId": "db",
+      "operation": "new",
+      "metric": "named-user",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "B-NEW",
+      "manufacturerSku": "TEST-B-NEW",
+      "storeId": "STORE-B-NEW",
+      "productId": "backup",
+      "operation": "new",
+      "metric": "server",
+      "termMonths": 12,
+      "edition": "standard",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "R-SEAT",
+      "manufacturerSku": "TEST-R-SEAT",
+      "storeId": "STORE-R-SEAT",
+      "productId": "ocr",
+      "operation": "new",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "R-CONCURRENT",
+      "manufacturerSku": "TEST-R-CONCURRENT",
+      "storeId": "STORE-R-CONCURRENT",
+      "productId": "ocr",
+      "operation": "new",
+      "metric": "concurrent-user",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "terminal-server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "R-NAMED",
+      "manufacturerSku": "TEST-R-NAMED",
+      "storeId": "STORE-R-NAMED",
+      "productId": "ocr",
+      "operation": "new",
+      "metric": "named-user",
+      "termMonths": null,
+      "edition": "standard",
+      "platform": "terminal-server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C-NEW",
+      "manufacturerSku": "TEST-C-NEW",
+      "storeId": "STORE-C-NEW",
+      "productId": "crypto",
+      "operation": "new",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "v5",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C-UPGRADE",
+      "manufacturerSku": "TEST-C-UPGRADE",
+      "storeId": "STORE-C-UPGRADE",
+      "productId": "crypto",
+      "operation": "upgrade",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "v5",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "C-INSTALL",
+      "manufacturerSku": "TEST-C-INSTALL",
+      "storeId": "STORE-C-INSTALL",
+      "productId": "crypto",
+      "operation": "service",
+      "metric": "device",
+      "termMonths": null,
+      "edition": "v5",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "FW-NEW",
+      "manufacturerSku": "TEST-FW-NEW",
+      "storeId": "STORE-FW-NEW",
+      "productId": "firewall",
+      "operation": "new",
+      "metric": "connection",
+      "termMonths": 12,
+      "edition": "standard",
+      "platform": "server",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "SUITE",
+      "manufacturerSku": "TEST-SUITE",
+      "storeId": "STORE-SUITE",
+      "productId": "suite",
+      "operation": "new",
+      "metric": "user",
+      "termMonths": 12,
+      "edition": "standard",
+      "platform": "workstation",
+      "provenance": "synthetic"
+    }
+  ],
+  "relations": [
+    {
+      "from": "old-ocr",
+      "to": "ocr",
+      "kind": "successor-not-alias"
+    }
+  ],
+  "capabilities": {
+    "S-NEW": {
+      "edr": false
+    },
+    "S-PRO": {
+      "edr": true
+    }
+  },
+  "note": "All identities, alias relations, SKUs and licensing facts are fabricated for eval; no real vendor terms are asserted."
+}

@@ -26,12 +26,9 @@
     "@forge/quotations": "workspace:*",
     "@forge/artifacts": "workspace:*",
     "@forge/mail": "workspace:*",
-    "@forge/extraction": "workspace:*",
     "@forge/catalog": "workspace:*",
-    "@forge/marketplaces": "workspace:*",
-    "@forge/models": "workspace:*",
-    "@forge/page-reader": "workspace:*",
-    "zod": "^4.0.0"
+    "zod": "^4.0.0",
+    "@forge/source-b2b-center": "workspace:*"
   },
   "devDependencies": {
     "@forge/data": "workspace:*"

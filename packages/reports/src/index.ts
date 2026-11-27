@@ -1,3 +1,6 @@
+import { appendOpportunityReview } from './opportunity-review.js';
+import type { OpportunityAssessment } from '@forge/domain';
+export * from './opportunity-review.js';
 import ExcelJS from "exceljs";
 import type {
   FeatureDefinition,
@@ -157,6 +160,10 @@ function finishSheet(worksheet: ExcelJS.Worksheet, context: string): void {
       const width = Math.max(8, (worksheet.getColumn(column).width ?? 22) - 3);
       // ExcelJS has no font-metric autofit; reserve space for wrapped Cyrillic and long URLs.
       const text = cell.value instanceof Date ? "26.11.2026 15:00" : cell.text;
+      if (worksheet.getCell(HEADER_ROW, column).text.startsWith('Требования JSON') && !header) {
+        cell.alignment = { ...cell.alignment, wrapText: false };
+        return;
+      }
       lines = Math.max(
         lines,
         ...text
@@ -283,7 +290,7 @@ function styleDate(worksheet: ExcelJS.Worksheet, columns: number[]): void {
     worksheet.getColumn(column).numFmt = 'dd"."mm"."yyyy hh:mm';
 }
 
-export async function generateReport(input: ReportInput): Promise<Uint8Array> {
+export async function generateReport(input: ReportInput, assessments: readonly OpportunityAssessment[] = []): Promise<Uint8Array> {
   const definitions = [...input.schema].sort((a, b) =>
     a.id.localeCompare(b.id),
   );
@@ -662,6 +669,7 @@ export async function generateReport(input: ReportInput): Promise<Uint8Array> {
     main.getColumn(column).hidden = true;
   }
   workbook.calcProperties.fullCalcOnLoad = true;
+  if (assessments.length) appendOpportunityReview(workbook, assessments);
   const bytes = await workbook.xlsx.writeBuffer();
   return new Uint8Array(bytes);
 }

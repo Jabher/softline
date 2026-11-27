@@ -1,0 +1,17 @@
+{
+  "cases": 69,
+  "groups": 33,
+  "dev": 57,
+  "holdout": 12,
+  "routeCounts": {
+    "named-product": 45,
+    "capability-based": 16,
+    "mixed": 2,
+    "insufficient": 1,
+    "out-of-scope": 5
+  },
+  "version": 1,
+  "provenance": "synthetic",
+  "inputsSha256": "7b0f16d6277b11f8ba0f86dbbd98fd2c2169d5565708b73647846b4819df65e6",
+  "goldSha256": "891f0b20c72685d389629f0a64bf057b1ec0378eea6cbdc01e37d2ebd00f9823"
+}

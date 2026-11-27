@@ -105,7 +105,7 @@ test("scan is a demand-driven resource and reveals dynamic opportunities", async
       outboxDir: join(dir, "mail"),
       scan: async (config, observedAt) => {
         scans++;
-        assert.deepEqual(config, { mode: "replay" });
+        assert.deepEqual(config, { mode: "static" });
         assert.equal(observedAt, now.toISOString());
         return demoDataset(now);
       },
@@ -118,7 +118,7 @@ test("scan is a demand-driven resource and reveals dynamic opportunities", async
       procurements: [],
       products: [],
       coverage: [],
-      scan: { mode: "replay" },
+      scan: { mode: "static" },
     });
     assert.equal(scans, 0);
     await engine.drain("scan", 100);

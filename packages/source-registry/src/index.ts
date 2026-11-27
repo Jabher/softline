@@ -1,0 +1,16 @@
+import { plugin as softline } from '@forge/source-softline';
+import { createSourceRegistry } from "@forge/source-contract";
+import { plugin as p0 } from "@forge/source-b2b-center";
+import { plugin as p1 } from "@forge/source-fabrikant";
+import { plugin as p2 } from "@forge/source-bidzaar";
+import { plugin as p3 } from "@forge/source-rts";
+import { plugin as p4 } from "@forge/source-mosreg";
+import { plugin as p5 } from "@forge/source-sberb2b";
+import { plugin as p6 } from "@forge/source-etpgpb";
+import { plugin as p7 } from "@forge/source-roseltorg";
+import { plugin as p8 } from "@forge/source-maksmart";
+import { plugin as p9 } from "@forge/source-uptrade";
+import { plugin as p10 } from "@forge/source-industrial-market";
+import { plugin as p11 } from "@forge/source-vesna";
+import { plugin as p12 } from "@forge/source-cpp";
+export const sourceRegistry = createSourceRegistry([softline, p0, p1, p2, p3, p4, p5, p6, p7, p8, p9, p10, p11, p12]);

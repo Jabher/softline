@@ -1,0 +1,127 @@
+{
+  "method": "Normalized exact family phrase baseline; no synonym, fuzzy, embedding or model calls",
+  "developmentOnly": true,
+  "metrics": {
+    "positiveFamilyPairs": 2,
+    "recovered": 2,
+    "recallAt5": 1,
+    "falseFamilyCandidates": 0,
+    "unresolvedCandidates": 0,
+    "abstainedQueries": 7,
+    "llmCalls": 0,
+    "sageCalls": 0,
+    "elapsedMs": 0.6250830000000018,
+    "confirmedSkuMatches": 0
+  },
+  "results": [
+    {
+      "queryId": "astra",
+      "candidates": [
+        "softline:astra-se"
+      ],
+      "status": "family-candidates-only",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "standard",
+      "candidates": [
+        "softline:341252"
+      ],
+      "status": "family-candidates-only",
+      "features": [
+        {
+          "id": "license.kind",
+          "value": "renewal",
+          "sourceQuote": "продлению",
+          "span": [
+            18,
+            27
+          ],
+          "method": "explicit-text-rule"
+        }
+      ],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "cryptopro",
+      "candidates": [],
+      "status": "abstain",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "usergate",
+      "candidates": [],
+      "status": "abstain",
+      "features": [
+        {
+          "id": "license.kind",
+          "value": "renewal",
+          "sourceQuote": "Продление",
+          "span": [
+            0,
+            9
+          ],
+          "method": "explicit-text-rule"
+        }
+      ],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "dallas",
+      "candidates": [],
+      "status": "abstain",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "secret-net",
+      "candidates": [],
+      "status": "abstain",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "toner",
+      "candidates": [],
+      "status": "abstain",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidates": [],
+      "status": "abstain",
+      "features": [
+        {
+          "id": "license.kind",
+          "value": "renewal",
+          "sourceQuote": "продление",
+          "span": [
+            141,
+            150
+          ],
+          "method": "explicit-text-rule"
+        }
+      ],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidates": [],
+      "status": "abstain",
+      "features": [],
+      "skuCompatibility": "unknown",
+      "readyForQuote": false
+    }
+  ]
+}

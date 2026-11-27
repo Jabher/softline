@@ -1,0 +1,31 @@
+{
+  "version": 2,
+  "annotationStatus": "provisional-author-labels",
+  "cases": 223,
+  "documents": 201,
+  "groups": 136,
+  "categories": 8,
+  "splitCounts": {
+    "dev": 183,
+    "holdout": 40
+  },
+  "provenanceCounts": {
+    "synthetic": 202,
+    "public-excerpt": 9,
+    "public-title": 12
+  },
+  "labelCounts": {
+    "endpoint-security": 22,
+    "operating-system": 18,
+    "database": 18,
+    "backup": 17,
+    "network-security": 17,
+    "dlp": 17,
+    "cryptography": 18,
+    "document-recognition": 17,
+    "none": 70,
+    "multi-label": 9
+  },
+  "goldSha256": "d3fcea2140150cb7ea89b1b58bbe9417b4d09cbbcc16db757cb039ed112bb199",
+  "inputsSha256": "022dba6eba8db96b2904ca368f53a77bd20a7f1980d969731f8175e0524cf5a4"
+}

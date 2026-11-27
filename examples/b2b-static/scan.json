@@ -1,0 +1,9 @@
+{
+  "mode": "static",
+  "sourceId": "b2b-center",
+  "listingUrl": "https://www.b2b-center.ru/search/industry/programmnoe-obespechenie-it/",
+  "catalogPath": "catalog.json",
+  "stateDir": "../../outputs/b2b-live",
+  "maxPages": 2,
+  "maxLinks": 20
+}

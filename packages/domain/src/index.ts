@@ -186,3 +186,5 @@ export function qualify(p: Procurement, now: Date): Eligibility {
           reasons: ["Обязательные критерии закупки подтверждены"],
         };
 }
+
+export * from "./opportunity.js";

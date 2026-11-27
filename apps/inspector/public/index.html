@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Разбор закупок · Клей / Softline</title>
+    <link rel="stylesheet" href="/kley-tokens.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <header>
+      <a class="wordmark" href="/">клей<span class="mark">/</span></a
+      ><span class="divider"></span><span>Softline Forge</span
+      ><span class="caption">Лаборатория обработки</span
+      ><button id="theme" class="quiet" aria-label="Переключить тему">
+        Тема
+      </button>
+    </header>
+    <main>
+      <section class="heading">
+        <div>
+          <p class="eyebrow">Исследование / source-v2</p>
+          <h1>Разбор закупок</h1>
+          <p class="subtitle">
+            От исходной карточки до решения. Два прогона на одних данных.
+          </p>
+        </div>
+        <div class="sync">
+          <span id="updated" role="status">Подключение…</span
+          ><button id="refresh">Обновить</button
+          ><label
+            ><input id="auto" type="checkbox" checked /> Авто · 10 с</label
+          >
+        </div>
+      </section>
+      <section id="metrics" aria-label="Состояние прогонов"></section>
+      <p class="notice">
+        «Разобрано» означает исполнение без ошибки. Соответствие каталогу и
+        полнота требований ещё не подтверждены разметкой.
+      </p>
+      <section class="workspace">
+        <div class="registry">
+          <div class="toolbar">
+            <label class="search"
+              ><span class="sr-only">Поиск закупки</span
+              ><input
+                id="search"
+                type="search"
+                placeholder="Найти по названию или номеру…" /></label
+            ><label
+              ><span class="sr-only">Фильтр состояния</span
+              ><select id="filter">
+                <option value="all">Все состояния</option>
+                <option value="error">Есть ошибка</option>
+                <option value="different">Разные статусы</option>
+                <option value="pending">Ожидают результата</option>
+                <option value="ok">Оба разобраны</option>
+              </select></label
+            ><span id="count" class="caption"></span>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Закупка</th>
+                  <th class="num">Поз.</th>
+                  <th>Flash</th>
+                  <th>Max</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+            <p id="empty" hidden>
+              Ничего не найдено. Измените поиск или фильтр.
+            </p>
+          </div>
+          <footer class="table-footer">
+            100 реальных карточек · B2B-Center <span>Только просмотр</span>
+          </footer>
+        </div>
+        <aside id="inspector" aria-label="Разбор выбранной закупки">
+          <div class="placeholder">
+            <span class="placeholder-symbol">↗</span>
+            <h2>Выберите закупку</h2>
+            <p>
+              Здесь появятся исходный текст, результат обработки и ответы
+              моделей по отдельным операциям.
+            </p>
+          </div>
+        </aside>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

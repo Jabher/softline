@@ -1,0 +1,412 @@
+/* Copied from ../kley/client/ui/src/theme.css, 2026-11-27. Bureau and marker palette. */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("./fonts/SourceSans3VF-Upright.ttf.woff2") format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  color-scheme: light dark;
+
+  /*
+   * Палитра «Бюро и маркер» (Notion «02 — Visual identity v0.3»). Светлая — бумага и чернила, тёмная —
+   * зелёно-графитовая, откалибрована целиком: каждая пара измерена, а не перенесена из светлой.
+   * Слои: paper (страница и сайдбар) < card (сетка, шапка) < popover (всплывающий слой, в тёмной светлее).
+   */
+  --background: light-dark(#f4f5f0, #101918);
+  --sidebar: light-dark(#f4f5f0, #101918);
+  --card: light-dark(#ffffff, #172321);
+  --popover: light-dark(#ffffff, #283933);
+  /* Наведение внутри всплывающего слоя: на ступень выше самого слоя, не цвет страницы. */
+  --popover-accent: light-dark(#e9ede5, #33463f);
+  --secondary: light-dark(#edf0ea, #21302c);
+  --muted: light-dark(#edf0ea, #21302c);
+  --accent: light-dark(#e4e9e1, #2b3c37);
+  --row-hover: light-dark(#f8f9f5, #1c2a27);
+
+  /*
+   * Текст: основной ≥ 7:1, вторичный ≥ 5:1 на любом слое, включая всплывающий и его наведение.
+   * faint — только знаки и украшение (шеврон, иконка, ручка, плейсхолдер): ≥ 4.5:1 к странице, card и плите muted (приглушённые строки, архивные карточки),
+   * но подписи, заголовки колонок, даты и подсказки панелей — muted-foreground.
+   */
+  --foreground: light-dark(#1e2929, #edf3ec);
+  --muted-foreground: light-dark(#52615c, #b4c4bb);
+  --faint: light-dark(#5f6e69, #90a198);
+  /* Невыбранное слово тихого переключателя: 7:1 до чернил выбранного соседа (AAA между соседями), к фону ≈ 2:1 — читается с трудом, так и задумано. */
+  --quiet-off: light-dark(#afb6b1, #47524f);
+
+  /*
+   * Линии 1px держат иерархию. border — тихий край, border-strong — длинные линии сетки и панелей,
+   * outline — контур объекта (≥ 3:1 к card), input — край поля (≥ 3:1).
+   */
+  --border: light-dark(#cad2cc, #354943);
+  --border-strong: light-dark(#9fa9a3, #4a5f58);
+  --outline: light-dark(#1e2929, #6f867c);
+  --input: light-dark(#899690, #5a7067);
+  --shadow-ink: light-dark(oklch(0.2 0.012 190 / 0.16), oklch(0 0 0 / 0.5));
+
+  /* Главное действие — заливка чернилами, без тени и сдвига. Фокус — кольцо чернилами. */
+  --primary: light-dark(#1e2929, #edf3ec);
+  --primary-foreground: light-dark(#f4f5f0, #101918);
+  --ring: var(--foreground);
+
+  /*
+   * Маркер: цитрон, сведённый к заливке. Текст на нём — on-mark (чернила). Цитрон не годится ни для
+   * текста, ни для кольца (1,16:1 на бумаге): только заливка. Подложки — доля цитрона над слоем.
+   */
+  --mark: #d9ef66;
+  --on-mark: #1e2929;
+  --mark-soft: light-dark(
+    color-mix(in oklab, #d9ef66 42%, var(--card)),
+    color-mix(in oklab, #d9ef66 20%, var(--card))
+  );
+  /*
+   * Полоса долей. Успех — сам маркер. Остальные доли держат его светлоту, насколько оттенок
+   * влезает в sRGB: красный и синий на L маркера (0.91) несут хрому около 0.05 и сереют,
+   * поэтому они на 0.82–0.85, у края гамута. Чернила статуса (--success, --destructive) тут не заливка.
+   * «Нет данных» — тот же цитрон, тише. Одинаково в обеих темах, как маркер.
+   */
+  --bar-void: oklch(0.909 0.08 117);
+  --bar-fail: oklch(0.82 0.098 25);
+  --bar-run: oklch(0.82 0.088 255);
+  --bar-stop: oklch(0.85 0.12 75);
+  --nav-current: light-dark(
+    color-mix(in oklab, #d9ef66 42%, var(--background)),
+    color-mix(in oklab, #d9ef66 20%, var(--background))
+  );
+  --row-selected: light-dark(
+    color-mix(in oklab, #d9ef66 22%, var(--card)),
+    color-mix(in oklab, #d9ef66 16%, var(--card))
+  );
+  /*
+   * Перекрестье: строка и колонка выбранной ячейки сетки. Половина accent над card — темнее наведения строки,
+   * без цитрона: не путается с выделенными строками и уступает им.
+   */
+  --crosshair: light-dark(
+    color-mix(in oklab, #e4e9e1 50%, var(--card)),
+    color-mix(in oklab, #2b3c37 50%, var(--card))
+  );
+  /* Ссылка: сланец, всегда подчёркнута. Расход клея за кредиты (знак Sparkles) — тон violet, ниже. */
+  --link: light-dark(#3f6479, #9cc3d6);
+
+  /*
+   * Тона. Оттенок — угол OKLCH и запечённый множитель Гельмгольца–Кольрауша f(h): ряд Фурье по форме Nayatani-1997
+   * (here.build, design-science/helmholtz-kohlrausch-models.md). Цветное кажется светлее серого той же светлоты,
+   * поэтому L тона = L уровня − 0.14 · C · f(h): тона одного уровня читаются одинаково светлыми.
+   * Насыщенность одна на все оттенки уровня, её и светлоту уровня задаёт тема. Насыщенность уровня — чуть ниже
+   * предела sRGB самого тесного оттенка на этой светлоте. Проверка гамута и контраста — client/ui/src/__tests__/tones.test.ts.
+   */
+  --hue-red: 25;
+  --hk-red: 0.861;
+  --hue-orange: 55;
+  --hk-orange: 0.7119;
+  --hue-amber: 75;
+  --hk-amber: 0.5993;
+  --hue-yellow: 95;
+  --hk-yellow: 0.5399;
+  --hue-green: 145;
+  --hk-green: 0.6885;
+  --hue-teal: 185;
+  --hk-teal: 0.7757;
+  --hue-blue: 255;
+  --hk-blue: 0.8478;
+  --hue-violet: 295;
+  --hk-violet: 0.9218;
+  --hue-pink: 350;
+  --hk-pink: 0.9128;
+
+  /* Уровни темы: fill — пастель меток (чернила на ней тёмные), ink — слово тона на card, soft — подложка под словом, solid — заливка под светлым текстом. */
+  --tone-fill-l: 0.875;
+  --tone-fill-c: 0.064;
+  --tone-fill-l-dark: 0.8;
+  --tone-fill-c-dark: 0.09;
+  --tone-ink-l: 0.5;
+  --tone-ink-c: 0.084;
+  --tone-ink-l-dark: 0.83;
+  --tone-ink-c-dark: 0.085;
+  --tone-soft-l: 0.955;
+  --tone-soft-c: 0.022;
+  --tone-soft-l-dark: 0.3;
+  --tone-soft-c-dark: 0.045;
+  --tone-solid-l: 0.5;
+  --tone-solid-c: 0.084;
+  --tone-solid-l-dark: 0.5;
+  --tone-solid-c-dark: 0.085;
+
+  /*
+   * Семантика абсолютна: красный — ошибка, зелёный — успех, янтарь — предупреждение, синий — информация и бренд
+   * (выбор, фокус). Слово — уровень ink, подложка — soft, заливка опасной кнопки — solid. Расход — violet.
+   */
+  --destructive: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-red))
+        var(--tone-ink-c) var(--hue-red)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) * var(--hk-red)
+        )
+        var(--tone-ink-c-dark) var(--hue-red)
+    )
+  );
+  --destructive-soft: light-dark(
+    oklch(
+      calc(var(--tone-soft-l) - 0.14 * var(--tone-soft-c) * var(--hk-red))
+        var(--tone-soft-c) var(--hue-red)
+    ),
+    oklch(
+      calc(
+          var(--tone-soft-l-dark) - 0.14 * var(--tone-soft-c-dark) *
+            var(--hk-red)
+        )
+        var(--tone-soft-c-dark) var(--hue-red)
+    )
+  );
+  --success: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-green))
+        var(--tone-ink-c) var(--hue-green)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) *
+            var(--hk-green)
+        )
+        var(--tone-ink-c-dark) var(--hue-green)
+    )
+  );
+  --success-soft: light-dark(
+    oklch(
+      calc(var(--tone-soft-l) - 0.14 * var(--tone-soft-c) * var(--hk-green))
+        var(--tone-soft-c) var(--hue-green)
+    ),
+    oklch(
+      calc(
+          var(--tone-soft-l-dark) - 0.14 * var(--tone-soft-c-dark) *
+            var(--hk-green)
+        )
+        var(--tone-soft-c-dark) var(--hue-green)
+    )
+  );
+  --warning: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-amber))
+        var(--tone-ink-c) var(--hue-amber)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) *
+            var(--hk-amber)
+        )
+        var(--tone-ink-c-dark) var(--hue-amber)
+    )
+  );
+  --warning-soft: light-dark(
+    oklch(
+      calc(var(--tone-soft-l) - 0.14 * var(--tone-soft-c) * var(--hk-amber))
+        var(--tone-soft-c) var(--hue-amber)
+    ),
+    oklch(
+      calc(
+          var(--tone-soft-l-dark) - 0.14 * var(--tone-soft-c-dark) *
+            var(--hk-amber)
+        )
+        var(--tone-soft-c-dark) var(--hue-amber)
+    )
+  );
+  --info: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-blue))
+        var(--tone-ink-c) var(--hue-blue)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) *
+            var(--hk-blue)
+        )
+        var(--tone-ink-c-dark) var(--hue-blue)
+    )
+  );
+  --info-soft: light-dark(
+    oklch(
+      calc(var(--tone-soft-l) - 0.14 * var(--tone-soft-c) * var(--hk-blue))
+        var(--tone-soft-c) var(--hue-blue)
+    ),
+    oklch(
+      calc(
+          var(--tone-soft-l-dark) - 0.14 * var(--tone-soft-c-dark) *
+            var(--hk-blue)
+        )
+        var(--tone-soft-c-dark) var(--hue-blue)
+    )
+  );
+  --brand: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-blue))
+        var(--tone-ink-c) var(--hue-blue)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) *
+            var(--hk-blue)
+        )
+        var(--tone-ink-c-dark) var(--hue-blue)
+    )
+  );
+  --brand-soft: light-dark(
+    oklch(
+      calc(var(--tone-soft-l) - 0.14 * var(--tone-soft-c) * var(--hk-blue))
+        var(--tone-soft-c) var(--hue-blue)
+    ),
+    oklch(
+      calc(
+          var(--tone-soft-l-dark) - 0.14 * var(--tone-soft-c-dark) *
+            var(--hk-blue)
+        )
+        var(--tone-soft-c-dark) var(--hue-blue)
+    )
+  );
+  --destructive-fill: light-dark(
+    oklch(
+      calc(var(--tone-solid-l) - 0.14 * var(--tone-solid-c) * var(--hk-red))
+        var(--tone-solid-c) var(--hue-red)
+    ),
+    oklch(
+      calc(
+          var(--tone-solid-l-dark) - 0.14 * var(--tone-solid-c-dark) *
+            var(--hk-red)
+        )
+        var(--tone-solid-c-dark) var(--hue-red)
+    )
+  );
+  --spend: light-dark(
+    oklch(
+      calc(var(--tone-ink-l) - 0.14 * var(--tone-ink-c) * var(--hk-violet))
+        var(--tone-ink-c) var(--hue-violet)
+    ),
+    oklch(
+      calc(
+          var(--tone-ink-l-dark) - 0.14 * var(--tone-ink-c-dark) *
+            var(--hk-violet)
+        )
+        var(--tone-ink-c-dark) var(--hue-violet)
+    )
+  );
+
+  /* Цвета раскладки: пастель уровня fill, чернила на ней тёмные. */
+  --tag-red: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-red))
+        var(--tone-fill-c) var(--hue-red)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-red)
+        )
+        var(--tone-fill-c-dark) var(--hue-red)
+    )
+  );
+  --tag-orange: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-orange))
+        var(--tone-fill-c) var(--hue-orange)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-orange)
+        )
+        var(--tone-fill-c-dark) var(--hue-orange)
+    )
+  );
+  --tag-yellow: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-yellow))
+        var(--tone-fill-c) var(--hue-yellow)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-yellow)
+        )
+        var(--tone-fill-c-dark) var(--hue-yellow)
+    )
+  );
+  --tag-green: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-green))
+        var(--tone-fill-c) var(--hue-green)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-green)
+        )
+        var(--tone-fill-c-dark) var(--hue-green)
+    )
+  );
+  --tag-teal: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-teal))
+        var(--tone-fill-c) var(--hue-teal)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-teal)
+        )
+        var(--tone-fill-c-dark) var(--hue-teal)
+    )
+  );
+  --tag-blue: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-blue))
+        var(--tone-fill-c) var(--hue-blue)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-blue)
+        )
+        var(--tone-fill-c-dark) var(--hue-blue)
+    )
+  );
+  --tag-violet: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-violet))
+        var(--tone-fill-c) var(--hue-violet)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-violet)
+        )
+        var(--tone-fill-c-dark) var(--hue-violet)
+    )
+  );
+  --tag-pink: light-dark(
+    oklch(
+      calc(var(--tone-fill-l) - 0.14 * var(--tone-fill-c) * var(--hk-pink))
+        var(--tone-fill-c) var(--hue-pink)
+    ),
+    oklch(
+      calc(
+          var(--tone-fill-l-dark) - 0.14 * var(--tone-fill-c-dark) *
+            var(--hk-pink)
+        )
+        var(--tone-fill-c-dark) var(--hue-pink)
+    )
+  );
+
+  /* Текст на насыщенной заливке: опасная кнопка, знак провайдера. Одинаков в обеих темах. */
+  --on-fill: #f4f5f0;
+
+  /* Чернила буквы на пастели: тёмные для всех тонов, ≥ 4.5:1. */
+  --tag-ink: #1e2929;
+
+  /* Знаки чужих провайдеров входа. Цвет задаёт провайдер, тема его не меняет. */
+  --yandex: #fc3f1d;
+  --google: #4285f4;
+  --vk: #0077ff;
+}

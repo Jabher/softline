@@ -1,0 +1,1823 @@
+{
+  "version": 1,
+  "task": "Named product family retrieval; not SKU substitution or procurement eligibility",
+  "annotation": {
+    "author": "assistant",
+    "status": "provisional-needs-human-review",
+    "source": "manually selected explicit identities in saved public data",
+    "split": "development-only"
+  },
+  "catalog": [
+    {
+      "id": "softline:3935",
+      "kind": "family",
+      "name": "Kaspersky Endpoint Security для бизнеса Расширенный",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-rasshirennyiy/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3935\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3953",
+      "kind": "family",
+      "name": "Kaspersky Endpoint Security для бизнеса Стандартный",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-standartnyiy/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3953\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:341263",
+      "kind": "family",
+      "name": "Kaspersky Plus + Who Calls",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-plus/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"341263\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:4052",
+      "kind": "family",
+      "name": "Kaspersky Endpoint Security Cloud",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-cloud/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"4052\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3707",
+      "kind": "family",
+      "name": "Kaspersky Security для почтовых серверов",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-security-dlya-pochtovyih-serverov/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3707\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3761",
+      "kind": "family",
+      "name": "Kaspersky Small Office Security",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-small-office-security/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3761\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:341252",
+      "kind": "family",
+      "name": "Kaspersky Standard",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-standard/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"341252\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:341274",
+      "kind": "family",
+      "name": "Kaspersky Premium + Who Calls",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-premium/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"341274\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:217420",
+      "kind": "family",
+      "name": "Kaspersky Password Manager",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-password-manager/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"217420\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3971",
+      "kind": "family",
+      "name": "Kaspersky Total Security для бизнеса",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-total-security-dlya-biznesa/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3971\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:420044",
+      "kind": "family",
+      "name": "Kaspersky EDR для бизнеса Оптимальный",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-edr-dlya-biznesa-optimalnyy/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"420044\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3872",
+      "kind": "family",
+      "name": "Kaspersky Security для виртуальных и облачных сред",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-security-for-virtualization/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3872\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:4059",
+      "kind": "family",
+      "name": "Kaspersky Safe Kids",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-safe-kids-1/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"4059\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:443394",
+      "kind": "family",
+      "name": "Kaspersky Secure Mobility Management",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-secure-mobility-management/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"443394\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:291081",
+      "kind": "family",
+      "name": "Kaspersky Express Course",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-express-course/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"291081\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3723",
+      "kind": "family",
+      "name": "Kaspersky Security для интернет-шлюзов",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-security-dlya-internet-shlyuzov/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3723\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3804",
+      "kind": "family",
+      "name": "Kaspersky Security для систем хранения данных",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-anti-virus-for-storage/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3804\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:4022",
+      "kind": "family",
+      "name": "Расширенная техническая поддержка",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-maintenance-service-agreement/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"4022\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:4033",
+      "kind": "family",
+      "name": "Kaspersky Embedded Systems Security",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-embedded-systems-security/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"4033\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:3667",
+      "kind": "family",
+      "name": "Kaspersky Anti-Virus for xSP",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-anti-virus-for-xsp/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"3667\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:186417",
+      "kind": "family",
+      "name": "Kaspersky Automated Security Awareness Platform",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-automated-security-awareness-platform/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"186417\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:124091",
+      "kind": "family",
+      "name": "Kaspersky Security для Microsoft Office 365",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-security-dlya-microsoft-office/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"124091\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:419620",
+      "kind": "family",
+      "name": "Kaspersky Endpoint Security для бизнеса Расширенный Плюс",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-endpoint-security-dlya-biznesa-rasshirennyy-plyus/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"419620\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:428850",
+      "kind": "family",
+      "name": "Kaspersky Softline Expert Services",
+      "url": "https://store.softline.ru/kaspersky/kaspersky-softline-expert-services/",
+      "evidence": {
+        "artifactSha256": "8ff96461ddd66caaed8fc9304513bea1c92e6475dc4b296f0a7bcf053c1d7264",
+        "locator": ".b-product-item__title a[data-family_id=\"428850\"]",
+        "sourceUrl": "https://store.softline.ru/kaspersky/"
+      },
+      "variants": "not-read"
+    },
+    {
+      "id": "softline:astra-se",
+      "kind": "family",
+      "name": "Astra Linux Special Edition",
+      "url": "https://store.softline.ru/astralinux/astra-linux-special-edition/",
+      "evidence": {
+        "observationId": "dc0c96985c6940551d5b4603aa63d704e0964f8752e88d3acbea6240bd131040",
+        "artifactSha256": "68a42958ff39fc223e4a41f67da24a44c3de05bff60d6234322a4dca8a249d8b",
+        "locator": {
+          "kind": "html-selector",
+          "value": "html:nth-of-type(1) > body:nth-of-type(1) > div:nth-of-type(2) > main:nth-of-type(1) > div:nth-of-type(1) > div:nth-of-type(1) > script:nth-of-type(1)"
+        },
+        "quote": "Astra Linux Special Edition"
+      },
+      "variants": "not-read"
+    }
+  ],
+  "queries": [
+    {
+      "id": "astra",
+      "procurementId": "b2b-center:aggregate:l0373100122126000077-1",
+      "itemId": null,
+      "text": "Предоставление неисключительных прав на доступ и использование операционной системы специального назначения «Astra Linux Special Edition»",
+      "context": "Предоставление неисключительных прав на доступ и использование операционной системы специального назначения «Astra Linux Special Edition»",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l0373100122126000077-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l0373100122126000077-1].title"
+      },
+      "expectedFamily": "softline:astra-se",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "standard",
+      "procurementId": "b2b-center:aggregate:l15466905-3-9-1",
+      "itemId": null,
+      "text": "Оказание услуг по продлению лицензии неисключительных прав на использование программного обеспечения «Антивирус Касперского» (Kaspersky Standard)",
+      "context": "Оказание услуг по продлению лицензии неисключительных прав на использование программного обеспечения «Антивирус Касперского» (Kaspersky Standard)",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l15466905-3-9-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l15466905-3-9-1].title"
+      },
+      "expectedFamily": "softline:341252",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "cryptopro",
+      "procurementId": "b2b-center:aggregate:l15466919-3-9-1",
+      "itemId": "b2b-center:aggregate:l15466919-3-9-1:position:2",
+      "text": "Лицензия СКЗИ «КриптоПро CSP 5.0» на одно рабочее место",
+      "context": "Оказание услуг по предоставлению (передаче) неисключительных (пользовательских) лицензионных прав на использование программного обеспечения «Средство криптографической защиты информации «КриптоПро CSP» версии 5.0», его дистрибутива и формуляра",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l15466919-3-9-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l15466919-3-9-1].items[id=b2b-center:aggregate:l15466919-3-9-1:position:2].name"
+      },
+      "expectedFamily": null,
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "usergate",
+      "procurementId": "b2b-center:aggregate:l0318300554426000319-1",
+      "itemId": null,
+      "text": "Продление простой (неисключительной) лицензии на право пользования программным обеспечением (UserGate)",
+      "context": "Продление простой (неисключительной) лицензии на право пользования программным обеспечением (UserGate)",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l0318300554426000319-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l0318300554426000319-1].title"
+      },
+      "expectedFamily": null,
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "dallas",
+      "procurementId": "b2b-center:aggregate:l0335200007526000141-1",
+      "itemId": null,
+      "text": "Поставка неисключительных прав на расширение программного обеспечения Dallas Lock ЕЦУ",
+      "context": "Поставка неисключительных прав на расширение программного обеспечения Dallas Lock ЕЦУ",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l0335200007526000141-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l0335200007526000141-1].title"
+      },
+      "expectedFamily": null,
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "secret-net",
+      "procurementId": "b2b-center:aggregate:l15466595-3-9-1",
+      "itemId": "b2b-center:aggregate:l15466595-3-9-1:position:1",
+      "text": "ПРИОБРЕТЕНИЕ ПРАВ НА ИСПОЛЬЗОВАНИЕ ПРОГРАММНОГО ОБЕСПЕЧЕНИЯ.Право на использование ПО \"Средство защиты информации Secret Net Studio\" - 2 шт. Постоянная защита SNS-8.x-BL3-NS-SP1Y. Реестровая запись: 3855",
+      "context": "Поставка программного обеспечения и черный тонер-картридж. Закупка в сфере ИКТ",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l15466595-3-9-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l15466595-3-9-1].items[id=b2b-center:aggregate:l15466595-3-9-1:position:1].name"
+      },
+      "expectedFamily": null,
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "toner",
+      "procurementId": "b2b-center:aggregate:l15466595-3-9-1",
+      "itemId": "b2b-center:aggregate:l15466595-3-9-1:position:2",
+      "text": "КАРТРИДЖИ.Оригинальный черный тонер-картридж для принтера Катюша Р130 и МФУ Катюша М130.",
+      "context": "Поставка программного обеспечения и черный тонер-картридж. Закупка в сфере ИКТ",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l15466595-3-9-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l15466595-3-9-1].items[id=b2b-center:aggregate:l15466595-3-9-1:position:2].name"
+      },
+      "expectedFamily": null,
+      "rationale": "Hardware consumable line, not a software family",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "ambiguous-kaspersky",
+      "procurementId": "b2b-center:aggregate:l2131242-2-15-1",
+      "itemId": null,
+      "text": "Оказание услуг по предоставлению неисключительных (пользовательских) лицензионных прав на антивирусное программное обеспечение \"Касперский\" (продление лицензии)",
+      "context": "Оказание услуг по предоставлению неисключительных (пользовательских) лицензионных прав на антивирусное программное обеспечение \"Касперский\" (продление лицензии)",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l2131242-2-15-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l2131242-2-15-1].title"
+      },
+      "expectedFamily": "unknown",
+      "rationale": "Vendor and renewal alone do not identify a product family",
+      "skuCompatibility": "unknown"
+    },
+    {
+      "id": "unspecified-software",
+      "procurementId": "b2b-center:aggregate:l32616630892-1",
+      "itemId": null,
+      "text": "Предоставление простой (неисключительной) лицензии на право использования программного обеспечения",
+      "context": "Предоставление простой (неисключительной) лицензии на право использования программного обеспечения",
+      "sourceUrl": "https://www.b2b-center.ru/search/number/l32616630892-1/",
+      "observedAt": "2026-11-26T14:25:01.702Z",
+      "evidence": {
+        "artifactSha256": "3e113aa81c329f7202b12d0fbe169596d4b064f9ebc64323f62c26afa7b831a7",
+        "artifact": "outputs/b2b-live/dataset.json",
+        "locator": "procurements[id=b2b-center:aggregate:l32616630892-1].title"
+      },
+      "expectedFamily": "unknown",
+      "rationale": "No product identity; requires specification",
+      "skuCompatibility": "unknown"
+    }
+  ],
+  "pairs": [
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "astra",
+      "candidateId": "softline:astra-se",
+      "label": "same-family",
+      "rationale": "Explicit Astra Linux Special Edition; license variant is unknown"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:341252",
+      "label": "same-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "standard",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Explicit Kaspersky Standard renewal; not business Endpoint Security Standard"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "cryptopro",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Explicit CryptoPro CSP license; no CryptoPro families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "usergate",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Explicit UserGate; no UserGate families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "dallas",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Explicit Dallas Lock; no Dallas Lock families in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "secret-net",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Explicit Secret Net Studio; no such family in this candidate pool"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3935",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3953",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:341263",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:4052",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3707",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3761",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:341252",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:341274",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:217420",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3971",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:420044",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3872",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:4059",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:443394",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:291081",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3723",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3804",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:4022",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:4033",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:3667",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:186417",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:124091",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:419620",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:428850",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "toner",
+      "candidateId": "softline:astra-se",
+      "label": "different-family",
+      "rationale": "Hardware consumable line, not a software family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3935",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3953",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:341263",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:4052",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3707",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3761",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:341252",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:341274",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:217420",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3971",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:420044",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3872",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:4059",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:443394",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:291081",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3723",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3804",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:4022",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:4033",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:3667",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:186417",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:124091",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:419620",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:428850",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "ambiguous-kaspersky",
+      "candidateId": "softline:astra-se",
+      "label": "insufficient-evidence",
+      "rationale": "Vendor and renewal alone do not identify a product family"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3935",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3953",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:341263",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:4052",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3707",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3761",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:341252",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:341274",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:217420",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3971",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:420044",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3872",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:4059",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:443394",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:291081",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3723",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3804",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:4022",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:4033",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:3667",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:186417",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:124091",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:419620",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:428850",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    },
+    {
+      "queryId": "unspecified-software",
+      "candidateId": "softline:astra-se",
+      "label": "insufficient-evidence",
+      "rationale": "No product identity; requires specification"
+    }
+  ]
+}

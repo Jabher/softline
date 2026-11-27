@@ -1,0 +1,9 @@
+{
+  "cases": 180,
+  "baseScenarios": 60,
+  "ruleFamilies": 10,
+  "dev": 144,
+  "holdout": 36,
+  "provenance": "synthetic",
+  "note": "Six product contexts per rule family are related parametrizations, not independent real purchases."
+}

@@ -9,7 +9,8 @@
     "typecheck": "turbo run typecheck",
     "test": "turbo run test",
     "demo": "pnpm --filter @forge/cli start demo",
-    "db:migrate": "pnpm --filter @forge/cli start migrate"
+    "db:migrate": "pnpm --filter @forge/cli start migrate",
+    "inspector": "pnpm --filter @forge/inspector start"
   },
   "devDependencies": {
     "typescript": "^6.0.3",

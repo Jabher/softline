@@ -12,7 +12,7 @@ import {loadScanInput,performScan} from '@forge/pipeline/scan';
 const root=resolve(import.meta.dirname,'../../..');
 const command=process.argv[2]??'help';
 if(command==='help'){
- console.log('forge demo | report <dataset.json> | scan <config.json> | migrate\nDemo uses mock data. scan supports explicit replay or live Cloud.ru + Samosbor configuration.');
+ console.log('forge demo | report <dataset.json> | scan <config.json> | migrate\nDemo uses mock data. scan supports bounded public B2B-Center HTML collection.');
 }else{
  const pool=process.env.DATABASE_URL?new Pool({connectionString:process.env.DATABASE_URL}):null;
  try{

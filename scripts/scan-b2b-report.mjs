@@ -1,0 +1,15 @@
+import { readFile, writeFile } from 'node:fs/promises';
+import { resolve } from 'node:path';
+import { loadScanInput, performScan } from '../packages/pipeline/dist/scan.js';
+import { loadDataset } from '../packages/data/dist/index.js';
+import { qualify } from '../packages/domain/dist/index.js';
+import { generateReport } from '../packages/reports/dist/index.js';
+const root = resolve(import.meta.dirname, '..');
+const input = await loadScanInput(resolve(root, 'examples/b2b-static/scan.json'));
+const at = new Date().toISOString();
+const scan = await performScan(input, at, {});
+const dataset = await loadDataset(scan.datasetPath);
+const run = JSON.parse(await readFile(scan.snapshotPath, 'utf8'));
+const output = resolve(root, 'outputs/b2b-live/marketplace.xlsx');
+await writeFile(output, await generateReport({ id: `b2b-static-${at}`, createdAt: at, schema: dataset.schema, rows: dataset.procurements.map(procurement => ({ procurement, eligibility: qualify(procurement, new Date(at)), offer: null })), coverage: dataset.coverage, changes: run.events.map(event => ({ procurementId: event.key, description: event.kind === 'created' ? 'Впервые прочитано этим сборщиком' : 'Изменились нормализованные данные' })) }));
+console.log(JSON.stringify({ output, rows: dataset.procurements.length, events: run.events.length, errors: scan.errors, snapshotPath: scan.snapshotPath }, null, 2));

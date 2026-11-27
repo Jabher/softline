@@ -1,0 +1,129 @@
+{
+  "provenance": "synthetic",
+  "warning": "Fictional products, vendor terms and certificates; no claims about Softline or real vendors.",
+  "knownFeatures": [
+    "product.identity",
+    "product.class",
+    "platform.os",
+    "platform.architecture",
+    "security.edr",
+    "security.encryption",
+    "security.immutable",
+    "security.secure_boot",
+    "license.operation",
+    "license.metric",
+    "license.quantity",
+    "license.pack_size",
+    "license.term",
+    "support.term",
+    "license.prerequisite",
+    "network.concurrent_connections",
+    "deliverable.kind",
+    "submission.partial_allowed",
+    "backup.combined_capabilities",
+    "bundle.dependencies",
+    "server.available",
+    "payment.delay_days",
+    "quote.validity_days"
+  ],
+  "products": [
+    {
+      "id": "shield-basic",
+      "name": "Щит Basic",
+      "softwareClass": "endpoint-security",
+      "text": "Защита рабочих станций Windows; EDR отсутствует. Новая лицензия на 10 устройств, 12 месяцев.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "shield-pro",
+      "name": "Щит Pro",
+      "softwareClass": "endpoint-security",
+      "text": "Защита рабочих станций Windows и Linux; EDR включён. Новая лицензия на 10 устройств, 12 месяцев.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "shield-renew",
+      "name": "Щит Pro Renewal",
+      "softwareClass": "endpoint-security",
+      "text": "Продление Щит Pro на 10 устройств, 12 месяцев. Требуется действующая лицензия Щит Pro; смена редакции не включена.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "shield-support",
+      "name": "Поддержка Щит Pro",
+      "softwareClass": "support",
+      "text": "Техническая поддержка Щит Pro на 12 месяцев. Не предоставляет лицензию на ПО.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "shield-36",
+      "name": "Щит Pro 36",
+      "softwareClass": "endpoint-security",
+      "text": "Щит Pro с EDR для Windows и Linux. Новая лицензия на 10 устройств, 36 месяцев; поддержка включена на первые 12 месяцев.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "os-base",
+      "name": "Орбита ОС Base",
+      "softwareClass": "operating-system",
+      "text": "ОС для рабочих станций x86-64. Secure Boot поддерживается. Сертификата F-TEST-17 нет.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "os-cert",
+      "name": "Орбита ОС Certified",
+      "softwareClass": "operating-system",
+      "text": "ОС для рабочих станций x86-64. Secure Boot поддерживается. Исполнение сертифицировано по F-TEST-17; сертификат действителен до 2027-12-31.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "db-core",
+      "name": "Вектор DB Core",
+      "softwareClass": "database",
+      "text": "СУБД с SQL. Лицензия на 2 физических ядра, без ограничения срока. Все физические ядра сервера должны быть лицензированы; минимум 8 ядер на сервер.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "db-user",
+      "name": "Вектор DB User",
+      "softwareClass": "database",
+      "text": "СУБД с SQL. Лицензия на 10 именованных пользователей, без ограничения срока. Не заменяет лицензию на физические ядра.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "backup-base",
+      "name": "Архив Base",
+      "softwareClass": "backup",
+      "text": "Резервное копирование Windows. Шифрование отсутствует, неизменяемое хранение отсутствует.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "backup-secure",
+      "name": "Архив Secure",
+      "softwareClass": "backup",
+      "text": "Резервное копирование Windows. Шифрование есть, неизменяемое хранение отсутствует.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "backup-immutable",
+      "name": "Архив Immutable",
+      "softwareClass": "backup",
+      "text": "Резервное копирование Windows. Неизменяемое хранение есть, шифрования нет. Редакции Secure и Immutable нельзя объединить для одного задания резервного копирования.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "gateway",
+      "name": "Рубеж Gateway",
+      "softwareClass": "network-security",
+      "text": "Межсетевой экран. VPN до 100 одновременных подключений. Для модуля DLP нужен отдельный сервер.",
+      "provenance": "synthetic"
+    },
+    {
+      "id": "dlp",
+      "name": "Рубеж DLP",
+      "softwareClass": "dlp",
+      "text": "Модуль предотвращения утечек. Требуется Рубеж Gateway и отдельный сервер; сервер в поставку не входит.",
+      "provenance": "synthetic"
+    }
+  ]
+}
