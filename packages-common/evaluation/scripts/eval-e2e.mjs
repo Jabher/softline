@@ -2,7 +2,14 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { z } from 'zod';
-import { buildSoftlineFamilyEntries, curateSoftlineCatalog, loadSoftlineRawHtmlMap } from '@forge/catalog';
+import {
+  buildSoftlineFamilyEntries,
+  buildSoftlineFamilyPlaceholders,
+  buildSoftlineVendorPlaceholders,
+  curateSoftlineCatalog,
+  loadSoftlineRawHtmlMap,
+  matchSoftlineVendorKey,
+} from '@forge/catalog';
 import { loadRealAnnotatedEval } from '@forge/dataset-real-annotated-evals';
 import {
   CostLedger,
@@ -11,7 +18,11 @@ import {
   formatSuitabilityCostMarkdown,
   summarizeCostBySuitability,
 } from '../dist/index.js';
-import { matchOffer } from '@forge/matching';
+import {
+  buildCandidateIdsByItem,
+  buildProcurementProjection,
+  matchOffer,
+} from '@forge/matching';
 import { quotationReadiness } from '@forge/quotations';
 import { preFilterProcurement, qualify } from '@forge/step-qualification';
 import {
@@ -39,6 +50,7 @@ function parseArgs(argv) {
     usdToRub: Number(process.env.USD_TO_RUB ?? DEFAULT_USD_TO_RUB),
     armSlug: null,
     prefilter: false,
+    replayOnly: false,
   };
   for (const arg of argv) {
     if (arg.startsWith('--model=')) opts.model = arg.slice('--model='.length);
@@ -49,6 +61,7 @@ function parseArgs(argv) {
     else if (arg.startsWith('--usd-to-rub=')) opts.usdToRub = Number(arg.slice('--usd-to-rub='.length));
     else if (arg.startsWith('--arm-slug=')) opts.armSlug = arg.slice('--arm-slug='.length);
     else if (arg === '--prefilter') opts.prefilter = true;
+    else if (arg === '--replay-only') opts.replayOnly = true;
     else throw new Error(`Unknown CLI option: ${arg}`);
   }
   if (!['qwen4-max', 'GigaChat/GigaChat-4-708B-A41', 'qwen3.8-flash', 'LongCat-2.5', 'LongCat-2.5-Preview', 'LongCat-2.0'].includes(opts.model)) {
@@ -168,144 +181,6 @@ function classifyError(message) {
   return 'other';
 }
 
-function buildProcurementProjection(document, result) {
-  const nowIso = document.observedAt ?? new Date().toISOString();
-  const docId = document.id ?? document.documentId ?? 'unknown';
-  const url = document.url ?? '';
-  const positions = result?.positions ?? [];
-  const hasMatchedSoftware = positions.some(
-    (p) =>
-      (p.identity?.matches?.length ?? 0) > 0 ||
-      (typeof p.category === 'string' && p.category.length > 0),
-  );
-  const hasUnresolved = positions.some(
-    (p) =>
-      p.status === 'outside-catalog' ||
-      (p.identity?.unresolved?.length ?? 0) > 0 ||
-      p.route === 'unknown',
-  );
-  const extractionComplete = positions.length > 0 && !hasUnresolved;
-
-  const features = [...(document.features ?? [])];
-  if (!features.some((f) => f.featureId === 'extraction.complete')) {
-    features.push({
-      featureId: 'extraction.complete',
-      status: 'known',
-      value: extractionComplete,
-      evidence: [],
-    });
-  }
-
-  const sourceItems = document.items ?? [];
-  const items = positions.length
-    ? positions.map((pos, index) => {
-        const sourceItem =
-          sourceItems[Math.max(0, (pos.number ?? index + 1) - 1)] ??
-          sourceItems[index] ??
-          null;
-        const itemId = sourceItem?.id ?? `${docId}:position:${pos.number ?? index + 1}`;
-        const rawQty = pos.metrics?.quantity?.value;
-        const quantity =
-          typeof rawQty === 'number' && Number.isFinite(rawQty) && rawQty > 0
-            ? rawQty
-            : (sourceItem?.quantity ?? null);
-        const rawUnit = pos.metrics?.unit?.value;
-        const unit =
-          typeof rawUnit === 'string' && rawUnit.trim()
-            ? rawUnit.trim()
-            : (sourceItem?.unit ?? null);
-        const name =
-          sourceItem?.name && sourceItem.name !== 'Неизвестно'
-            ? sourceItem.name
-            : (pos.identity?.matches?.[0]?.name ??
-              (typeof pos.category === 'string' ? pos.category : null) ??
-              `Позиция ${pos.number ?? index + 1}`);
-        const workflowReqs = [
-          ...(pos.extras?.requirements ?? []),
-          ...(pos.details?.requirements ?? []),
-        ].map((req, reqIndex) => ({
-          id: `${itemId}:req:${reqIndex + 1}`,
-          featureId: `workflow.${req.scope ?? 'product'}`,
-          itemId,
-          importance: 'unknown',
-          operator: 'contains',
-          value: req.text,
-          evidence: req.quote
-            ? [
-                {
-                  sourceUrl: url,
-                  quote: req.quote,
-                  observedAt: nowIso,
-                  documentId: document.documentId ?? docId,
-                },
-              ]
-            : [],
-        }));
-        return {
-          id: itemId,
-          name,
-          quantity,
-          unit,
-          requirements: [...(sourceItem?.requirements ?? []), ...workflowReqs],
-        };
-      })
-    : sourceItems;
-
-  return {
-    id: docId,
-    externalId: document.externalId ?? docId,
-    sourceId: document.sourceId ?? 'unknown',
-    url,
-    title: document.title ?? 'Без названия',
-    customer: document.customer ?? null,
-    observedAt: nowIso,
-    publishedAt: document.publishedAt ?? null,
-    deadline: document.deadline ?? null,
-    provenance: 'live',
-    documentId: document.documentId ?? docId,
-    status: document.status ?? 'unknown',
-    amountKopecks: document.amountKopecks ?? null,
-    currency: document.currency ?? null,
-    taxBasis: document.taxBasis ?? 'unknown',
-    isSoftware: document.isSoftware ?? (hasMatchedSoftware ? true : null),
-    simplified: document.simplified ?? null,
-    mspOnly: document.mspOnly ?? null,
-    hasSpecification: document.hasSpecification ?? null,
-    attachments: document.attachments ?? [],
-    payment: document.payment ?? null,
-    contract: document.contract ?? null,
-    delivery: document.delivery ?? null,
-    quoteValidUntil: document.quoteValidUntil ?? null,
-    features,
-    items,
-  };
-}
-
-function buildCandidateIdsByItem(procurementProjection, result, curatedProducts, familyProductIds) {
-  const candidateIdsByItem = {};
-  const positions = result?.positions ?? [];
-  for (let i = 0; i < positions.length; i++) {
-    const pos = positions[i];
-    const item = procurementProjection.items[i];
-    if (!item) continue;
-    const matches = pos.identity?.matches ?? [];
-    if (!matches.length) continue;
-    const ids = new Set();
-    for (const match of matches) {
-      const fam = normFamilyId(match.id);
-      for (const pid of familyProductIds[fam] ?? []) ids.add(pid);
-      for (const pid of familyProductIds[`softline:${fam}`] ?? []) ids.add(pid);
-      for (const product of curatedProducts) {
-        if (product.id === match.id || product.id.startsWith(`${match.id}:`) || product.id.startsWith(`softline:${fam}:`)) {
-          ids.add(product.id);
-        }
-      }
-    }
-    if (ids.size > 0) candidateIdsByItem[item.id] = [...ids];
-  }
-  return candidateIdsByItem;
-}
-
 const opts = parseArgs(process.argv.slice(2));
 const qwen = opts.model.startsWith('qwen');
 const longcat = opts.model.startsWith('LongCat-');
@@ -363,6 +238,25 @@ const rawCatalog = JSON.parse(await readFile(resolve(repoRoot, 'outputs/softline
 const rawHtmlByFile = await loadSoftlineRawHtmlMap(resolve(repoRoot, 'outputs/softline-catalog'));
 const curatedCatalog = curateSoftlineCatalog(rawCatalog, { rawHtmlByFile });
 const curatedProducts = curatedCatalog.products ?? [];
+const familyPlaceholders = buildSoftlineFamilyPlaceholders(rawCatalog);
+const vendorPlaceholders = buildSoftlineVendorPlaceholders(rawCatalog);
+const allCatalogProducts = [...curatedProducts, ...familyPlaceholders, ...vendorPlaceholders];
+const familyPlaceholderIds = {};
+for (const ph of familyPlaceholders) {
+  const famFeat = ph.features?.find((f) => f.featureId === 'softline.familyId');
+  if (famFeat?.status === 'known' && famFeat.value) {
+    const norm = normFamilyId(famFeat.value);
+    familyPlaceholderIds[norm] = ph.id;
+    familyPlaceholderIds[`softline:${norm}`] = ph.id;
+  }
+}
+const vendorPlaceholderIds = {};
+for (const vph of vendorPlaceholders) {
+  const vFeat = vph.features?.find((f) => f.featureId === 'softline.vendorKey');
+  if (vFeat?.status === 'known' && vFeat.value) {
+    vendorPlaceholderIds[String(vFeat.value)] = vph.id;
+  }
+}
 const families = (rawCatalog.products ?? []).filter((p) => p.kind === 'family');
 const skuToFamily = new Map();
 for (const family of families) {
@@ -507,9 +401,18 @@ async function runOne(doc) {
     const cacheKey = isSageOp
       ? hash(['sage-hybrid-v2', request])
       : hash([baseCacheArm, 'tuple-v4', promptProfile, enableThinking ?? null, thinkingMode, responseFormatMode, minQuoteLength, request]);
+    const legacyTupleKey =
+      !isSageOp && thinkingMode === 'enable_thinking' && responseFormatMode === 'json_schema'
+        ? hash([baseCacheArm, 'tuple-v4', promptProfile, enableThinking ?? null, minQuoteLength, request])
+        : null;
+    const hitKey = Object.hasOwn(saved, cacheKey)
+      ? cacheKey
+      : legacyTupleKey && Object.hasOwn(saved, legacyTupleKey)
+        ? legacyTupleKey
+        : null;
 
-    if (Object.hasOwn(saved, cacheKey)) {
-      const entry = saved[cacheKey];
+    if (hitKey) {
+      const entry = saved[hitKey];
       const rawUsage = entry.response?.meta?.usage ?? entry.response?.usage ?? null;
       ledger.record({
         model: providerModel,
@@ -521,6 +424,10 @@ async function runOne(doc) {
       });
       docCalls.push({ operation: request.operation, provider: providerModel, cached: true, ms: entry.ms ?? null });
       return entry.value;
+    }
+
+    if (opts.replayOnly) {
+      throw new Error(`Cache miss in --replay-only mode: ${doc.id} ${request.operation}`);
     }
 
     const start = Date.now();
@@ -617,20 +524,33 @@ async function runOne(doc) {
 
     const projection = buildProcurementProjection(doc, workflowResult);
     const eligibility = qualify(projection, new Date(doc.observedAt));
-    const candidateIdsByItem = buildCandidateIdsByItem(projection, workflowResult, curatedProducts, familyProductIds);
+    const candidateIdsByItem = buildCandidateIdsByItem(
+      projection,
+      workflowResult,
+      allCatalogProducts,
+      familyProductIds,
+      familyPlaceholderIds,
+      vendorPlaceholderIds,
+      matchSoftlineVendorKey,
+    );
     const hasCandidates = Object.keys(candidateIdsByItem).length > 0;
-    const offer = eligibility.kind !== 'rejected' ? matchOffer(projection, curatedProducts, candidateIdsByItem) : null;
-    const offerDiagnostic = hasCandidates ? matchOffer(projection, curatedProducts, candidateIdsByItem) : null;
+    const offer = eligibility.kind !== 'rejected' ? matchOffer(projection, allCatalogProducts, candidateIdsByItem) : null;
+    const offerDiagnostic = hasCandidates ? matchOffer(projection, allCatalogProducts, candidateIdsByItem) : null;
     const quoteCheck = offer ? quotationReadiness(projection, offer, { issuedAt: doc.observedAt }) : null;
 
     const predictedFamilies = [...new Set(
       (workflowResult.positions ?? []).flatMap((p) => (p.identity?.matches ?? []).map((m) => normFamilyId(m.id))),
     )].sort();
+    const hasCuratedSkuCandidates = predictedFamilies.some((fam) => (familyProductIds[fam]?.length ?? 0) > 0);
     const quoteOnRequestFamilies = [...new Set(
       predictedFamilies.filter((fam) => !(familyProductIds[fam]?.length > 0)),
     )].sort();
     const partialFailedPositions = (workflowResult.positions ?? []).filter((p) => p.status === 'failed').length;
     const budgetTruncated = Boolean(workflowResult.budgetTruncated);
+    const diagnosticLines = offerDiagnostic?.lines ?? [];
+    const concreteSkuLinesCount = diagnosticLines.filter((l) => l.product.sku !== 'По запросу').length;
+    const placeholderLinesCount = diagnosticLines.filter((l) => l.product.sku === 'По запросу').length;
+    const pricedLinesCount = diagnosticLines.filter((l) => l.product.priceKopecks !== null || l.totalKopecks !== null).length;
 
     results.push({
       id: doc.id,
@@ -654,14 +574,19 @@ async function runOne(doc) {
       predictedEligibility: eligibility.kind,
       predictedFamilies,
       quoteOnRequestFamilies,
-      hasCuratedSkuCandidates: hasCandidates,
+      hasCuratedSkuCandidates,
+      hasTemplateCandidates: hasCandidates,
+      concreteSkuLinesCount,
+      placeholderLinesCount,
+      pricedLinesCount,
+      matchedLineSkus: diagnosticLines.map((l) => l.product.sku),
       offerStatus: offer?.status ?? null,
       offerLinesCount: offer?.lines?.length ?? 0,
       offerDiagnosticStatus: offerDiagnostic?.status ?? null,
       offerDiagnosticLinesCount: offerDiagnostic?.lines?.length ?? 0,
       quotationStatus: quoteCheck?.status ?? null,
       quotationReasons: quoteCheck?.reasons ?? [],
-      taxTreatmentsMatched: (offerDiagnostic?.lines ?? []).map((l) => l.product.taxTreatment),
+      taxTreatmentsMatched: diagnosticLines.map((l) => l.product.taxTreatment),
     });
   } catch (error) {
     results.push({
@@ -819,14 +744,20 @@ const summary = {
   },
   offerFunnel: {
     curatedCatalogSkus: curatedProducts.length,
+    familyPlaceholders: familyPlaceholders.length,
     nonRejectedWithOffer: orderedResults.filter((r) => r.offerStatus !== null).length,
     nonRejectedOfferReady: orderedResults.filter((r) => r.offerStatus === 'ready').length,
     nonRejectedOfferNeedsReview: orderedResults.filter((r) => r.offerStatus === 'needs-review').length,
     nonRejectedOfferUnmatched: orderedResults.filter((r) => r.offerStatus === 'unmatched').length,
+    diagnosticSoftlineMatched: orderedResults.filter((r) => r.hasTemplateCandidates || (r.offerDiagnosticLinesCount ?? 0) > 0).length,
+    diagnosticSoftlineWithDraftLines: orderedResults.filter((r) => (r.offerDiagnosticLinesCount ?? 0) > 0).length,
     diagnosticSoftlineWithSkuCandidates: orderedResults.filter((r) => r.hasCuratedSkuCandidates).length,
     diagnosticOfferReady: orderedResults.filter((r) => r.offerDiagnosticStatus === 'ready').length,
     diagnosticOfferNeedsReview: orderedResults.filter((r) => r.offerDiagnosticStatus === 'needs-review').length,
     diagnosticOfferUnmatched: orderedResults.filter((r) => r.offerDiagnosticStatus === 'unmatched').length,
+    concreteSkuLinesTotal: orderedResults.reduce((s, r) => s + (r.concreteSkuLinesCount ?? 0), 0),
+    placeholderLinesTotal: orderedResults.reduce((s, r) => s + (r.placeholderLinesCount ?? 0), 0),
+    pricedLinesTotal: orderedResults.reduce((s, r) => s + (r.pricedLinesCount ?? 0), 0),
     quotationReady: orderedResults.filter((r) => r.quotationStatus === 'ready').length,
     quotationDraft: orderedResults.filter((r) => r.quotationStatus === 'draft').length,
   },
@@ -857,7 +788,7 @@ const md = [
   `| Квалификация (\`qualify\`) совпала | ${eligCorrect}/${eligRows.length} (${pct(summary.qualification.accuracy)}), falseEligible=${falseEligible} |`,
   `| Закупки с gold-Softline | ${procGoldPos}, из них найдено пресечение: ${procBothPos}, точный сет семейств: ${procExactSet} |`,
   `| Softline семейства (TP / FP / FN) | **${famTp} / ${famFp} / ${famFn}** (P=${pct(prec)}, R=${pct(rec)}, F1=${pct(f1)}) |`,
-  `| Воронка SKU (\`matchOffer\`, диагностика по всем совпавшим) | кандидаты SKU: ${summary.offerFunnel.diagnosticSoftlineWithSkuCandidates}; ready: ${summary.offerFunnel.diagnosticOfferReady}, needs-review: ${summary.offerFunnel.diagnosticOfferNeedsReview}, unmatched: ${summary.offerFunnel.diagnosticOfferUnmatched}; без SKU (по запросу): ${summary.softlineMatching.procurementsQuoteOnRequestOnly} |`,
+  `| Воронка заготовок КП (\`matchOffer\`, без цен по витрине) | сматчено Softline: ${summary.offerFunnel.diagnosticSoftlineMatched}, с заготовкой КП: **${summary.offerFunnel.diagnosticSoftlineWithDraftLines}** (needs-review: ${summary.offerFunnel.diagnosticOfferNeedsReview}, unmatched: ${summary.offerFunnel.diagnosticOfferUnmatched}); строки: SKU без цены=${summary.offerFunnel.concreteSkuLinesTotal}, «По запросу»=${summary.offerFunnel.placeholderLinesTotal}, с розничной ценой=${summary.offerFunnel.pricedLinesTotal}; семейств только «по запросу»: ${summary.softlineMatching.procurementsQuoteOnRequestOnly} |`,
   `| Латентность на закупку (p50 / p95) | ${p50DocMs ?? '—'} ms / ${p95DocMs ?? '—'} ms |`,
   '',
   '### Разбивка завершения по числу позиций (страты)',

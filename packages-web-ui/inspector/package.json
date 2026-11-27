@@ -10,9 +10,11 @@
     "test": "node --test *.test.mjs"
   },
   "dependencies": {
+    "@forge/artifacts": "workspace:*",
     "@forge/catalog": "workspace:*",
     "@forge/domain": "workspace:*",
     "@forge/document-text": "workspace:*",
+    "@forge/mail": "workspace:*",
     "@forge/matching": "workspace:*",
     "@forge/pipeline": "workspace:*",
     "@forge/quotations": "workspace:*",

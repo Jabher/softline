@@ -167,3 +167,44 @@ test('qualify rejection forces quotation readiness to draft with explicit reason
   const pdf = await PDFDocument.load(await generateQuotation({ ...procurement, mspOnly: true }, offer));
   assert.match(pdf.getTitle() ?? '', /черновик/);
 });
+
+test('price-free draft offer renders valid draft PDF and uses price-free tax summary', async () => {
+  const placeholderProduct = {
+    ...product,
+    id: 'softline:family:3953',
+    sku: 'По запросу',
+    name: 'Kaspersky Endpoint Security для бизнеса Стандартный',
+    priceKopecks: null,
+    vatRate: null,
+    taxTreatment: 'unknown' as const,
+    taxBasis: 'unknown' as const,
+  };
+  const unpricedSku = {
+    ...product,
+    id: 'softline:+0257017',
+    sku: '+0257017',
+    priceKopecks: null,
+    vatRate: null,
+    taxTreatment: 'unknown' as const,
+    taxBasis: 'unknown' as const,
+  };
+  const draftOnlyOffer: Offer = {
+    procurementId: procurement.id,
+    status: 'needs-review',
+    lines: [
+      { itemId: 'i-1', product: unpricedSku, packs: 2, quantity: 2, totalKopecks: null, reasons: ['Подтверждённая цена недоступна'] },
+      { itemId: 'i-2', product: placeholderProduct, packs: 0, quantity: 0, totalKopecks: null, reasons: ['Артикул и цена требуют уточнения в конфигураторе / у пресейла'] },
+    ],
+    totalKopecks: null,
+    reasons: ['Частичное покрытие лота'],
+  };
+  const notes = buildQuotationTaxNotes(draftOnlyOffer);
+  assert.equal(notes.vatTotalText, '—');
+  assert.equal(notes.summaryGrossKopecks, null);
+  assert.match(notes.taxParagraph, /Заготовка КП без цен/);
+  assert.equal(quotationReadiness(procurement, draftOnlyOffer).status, 'draft');
+
+  const pdf = await PDFDocument.load(await generateQuotation(procurement, draftOnlyOffer));
+  assert.equal(pdf.getPageCount(), 1);
+  assert.match(pdf.getTitle() ?? '', /черновик/);
+});

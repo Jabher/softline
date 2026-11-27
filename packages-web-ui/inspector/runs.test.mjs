@@ -116,7 +116,19 @@ test("cancellation aborts model work and stops queued jobs", async (t) => {
 });
 test("HTTP launch, detail, exports and local mutation boundary", async (t) => {
   const store = await setup(t, {
-    scan: async () => ({ procurements: [doc("a")], errors: [] }),
+    scan: async () => ({
+      procurements: [
+        {
+          ...doc("a"),
+          features: [
+            { featureId: "fixed.title", status: "known", value: "T", evidence: [] },
+            { featureId: "items.source-context", status: "known", value: "ctx", evidence: [] },
+            { featureId: "procedure.method", status: "known", value: "Запрос цен", evidence: [] },
+          ],
+        },
+      ],
+      errors: [],
+    }),
     analyze: async () => ({
       positions: [
         {
@@ -169,9 +181,13 @@ test("HTTP launch, detail, exports and local mutation boundary", async (t) => {
   assert.equal(xlsxBuf.subarray(0, 2).toString(), "PK");
   const wb = new ExcelJS.Workbook();
   await wb.xlsx.load(xlsxBuf);
-  assert.ok(wb.getWorksheet("Закупки"));
+  const mainWs = wb.getWorksheet("Закупки");
+  assert.ok(mainWs);
   assert.ok(wb.getWorksheet("Позиции"));
   assert.ok(wb.getWorksheet("Основания"));
+  const headers = mainWs.getRow(5).values.filter(Boolean).map(String);
+  assert.ok(headers.includes("Способ закупки"));
+  assert.ok(!headers.some((h) => /fixed\.title|items\.source-context/i.test(h)));
 
   const jobId = store.get(r.id).jobs[0].id;
   const missingOfferPdf = await fetch(
@@ -266,4 +282,175 @@ test("GET /api/runs/:id/jobs/:jobId/quotation.pdf streams PDF when offer has lin
   );
   const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
   assert.equal(pdfBuf.subarray(0, 5).toString(), "%PDF-");
+
+  const inlineRes = await fetch(
+    base + `/api/runs/${r.id}/jobs/${jobId}/quotation.pdf?inline=1`,
+  );
+  assert.equal(inlineRes.status, 200);
+  assert.match(inlineRes.headers.get("content-disposition") ?? "", /^inline;/);
+});
+
+test("manager overrides, margin calculation, overview business fields, PDF update and mail delivery", async (t) => {
+  const prevMailMode = process.env.MAIL_MODE;
+  process.env.MAIL_MODE = "file";
+  t.after(() => {
+    if (prevMailMode === undefined) delete process.env.MAIL_MODE;
+    else process.env.MAIL_MODE = prevMailMode;
+  });
+
+  const store = await setup(t, {
+    scan: async () => ({
+      procurements: [
+        {
+          ...doc("deal-1"),
+          amountKopecks: 50_000_000,
+          currency: "RUB",
+          deadline: new Date(Date.now() + 3600_000).toISOString(),
+          payment: "Постоплата 30 дней",
+          items: [{ id: "item-1", name: "Astra Linux", quantity: 10, unit: "шт", requirements: [] }],
+        },
+      ],
+      errors: [],
+    }),
+    analyze: async () => ({
+      positions: [
+        {
+          number: 1,
+          route: "named-product",
+          identity: { matches: [], unresolved: [] },
+        },
+      ],
+      eligibility: { kind: "needs-review", reasons: ["Упрощённая подача КП: неизвестно"] },
+      offer: {
+        procurementId: "deal-1",
+        status: "unmatched",
+        lines: [],
+        totalKopecks: null,
+        reasons: ["Подходящие позиции не подобраны"],
+      },
+    }),
+  });
+
+  const server = createInspectorServer({ runStore: store });
+  server.listen(0, "127.0.0.1");
+  await once(server, "listening");
+  t.after(() => new Promise((r) => server.close(r)));
+  const base = `http://127.0.0.1:${server.address().port}`;
+
+  const created = await (
+    await fetch(base + "/api/runs", {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: base },
+      body: JSON.stringify(config),
+    })
+  ).json();
+  await wait(store, created.id);
+
+  const overviewBefore = await (await fetch(base + `/api/runs/${created.id}`)).json();
+  const jobSummary = overviewBefore.jobs[0];
+  assert.equal(jobSummary.eligibilityKind, "needs-review");
+  assert.equal(jobSummary.managerStatus, "new");
+  assert.ok(jobSummary.riskFlags.includes("postpay"));
+  assert.ok(jobSummary.riskFlags.includes("urgent"));
+  assert.equal(overviewBefore.businessCounts.urgent, 1);
+
+  const jobId = jobSummary.id;
+  // Unmatched initially -> PDF 409
+  assert.equal(
+    (await fetch(base + `/api/runs/${created.id}/jobs/${jobId}/quotation.pdf`)).status,
+    409,
+  );
+  // Foreign origin rejected on manager PATCH
+  assert.equal(
+    (
+      await fetch(base + `/api/runs/${created.id}/jobs/${jobId}/manager`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json", origin: "https://evil.invalid" },
+        body: JSON.stringify({ status: "in-progress" }),
+      })
+    ).status,
+    403,
+  );
+
+  // Manager fills manual KP line + conditions + 20% partner discount
+  const patchRes = await fetch(base + `/api/runs/${created.id}/jobs/${jobId}/manager`, {
+    method: "PATCH",
+    headers: { "content-type": "application/json", origin: base },
+    body: JSON.stringify({
+      status: "in-progress",
+      eligibilityOverride: "eligible",
+      customer: "ООО Ромашка",
+      payment: "Предоплата 100%",
+      delivery: "3 рабочих дня",
+      quoteValidUntil: "2026-12-31",
+      discountPercent: 20,
+      lines: [
+        {
+          itemId: "item-1",
+          sku: "AL-SRV-1",
+          name: "Astra Linux Special Edition",
+          unit: "шт",
+          packSize: 1,
+          packs: 10,
+          quantity: 10,
+          listPriceKopecks: 4_000_000,
+          sellPriceKopecks: 4_000_000,
+          vatRate: 0,
+          taxTreatment: "vat-0",
+          taxBasis: "included",
+        },
+      ],
+    }),
+  });
+  assert.equal(patchRes.status, 200);
+  const patched = await patchRes.json();
+  assert.equal(patched.job.effective.offer.totalKopecks, 40_000_000);
+  assert.equal(patched.job.effective.margin.costKopecks, 32_000_000);
+  assert.equal(patched.job.effective.margin.profitKopecks, 8_000_000);
+  assert.equal(patched.job.effective.margin.marginPercent, 20);
+  assert.equal(patched.job.effective.readiness.status, "ready");
+  assert.equal(patched.overview.jobs[0].managerEdited, true);
+  assert.equal(patched.overview.jobs[0].eligibilityKind, "eligible");
+
+  // Reload from disk to confirm persistence
+  const reloaded = await new RunStore(store.directory, {
+    snapshot,
+    checkKeys: false,
+  }).init();
+  assert.equal(reloaded.get(created.id).jobs[0].manager.customer, "ООО Ромашка");
+
+  // Now PDF succeeds with manager's manual line
+  const pdfRes = await fetch(
+    base + `/api/runs/${created.id}/jobs/${jobId}/quotation.pdf`,
+  );
+  assert.equal(pdfRes.status, 200);
+  const pdfBuf = Buffer.from(await pdfRes.arrayBuffer());
+  assert.equal(pdfBuf.subarray(0, 5).toString(), "%PDF-");
+
+  // Mail digest and single job KP in file mode
+  const digestMailRes = await fetch(base + `/api/runs/${created.id}/mail`, {
+    method: "POST",
+    headers: { "content-type": "application/json", origin: base },
+    body: JSON.stringify({ to: "sales@softline.local" }),
+  });
+  assert.equal(digestMailRes.status, 200);
+  const digestMail = await digestMailRes.json();
+  assert.equal(digestMail.receipt.status, "filed");
+  assert.match(digestMail.text, new RegExp(`run=${created.id}`));
+  const digestEml = await readFile(digestMail.receipt.location, "utf8");
+  assert.match(digestEml, /sales@softline\.local/);
+
+  const jobMailRes = await fetch(
+    base + `/api/runs/${created.id}/jobs/${jobId}/mail`,
+    {
+      method: "POST",
+      headers: { "content-type": "application/json", origin: base },
+      body: JSON.stringify({ to: "sales@softline.local" }),
+    },
+  );
+  assert.equal(jobMailRes.status, 200);
+  const jobMail = await jobMailRes.json();
+  assert.equal(jobMail.receipt.status, "filed");
+  assert.match(jobMail.text, new RegExp(`job=${jobId}`));
+  assert.match(jobMail.text, /Расчётная маржа:/);
 });

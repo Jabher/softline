@@ -114,6 +114,8 @@ test("XLSX retains rejected rows, typed values, positions, evidence and coverage
   assert.equal(main.getCell("D6").value, 2500.01);
   assert.ok(main.getCell("C6").value instanceof Date);
   assert.equal(main.getCell("A6").value, "Нужно уточнить");
+  assert.equal(main.getCell("AB5").value, "Места");
+  assert.equal(main.getCell("AC5").value, "Поддержка");
   assert.equal(main.getCell("AB6").value, 25);
   assert.equal(main.getCell("AC6").value, "Неприменимо");
   assert.ok(main.getTable("Procurements"));

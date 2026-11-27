@@ -66,22 +66,6 @@ function isInStock(availability: unknown): boolean {
   return trimmed === 'InStock' || /(?:^|\/|#)InStock$/u.test(trimmed);
 }
 
-function parsePositivePriceKopecks(price: unknown): number | null {
-  let numeric: number;
-  if (typeof price === 'number') {
-    numeric = price;
-  } else if (typeof price === 'string') {
-    const cleaned = price.trim().replace(/\s+/gu, '').replace(',', '.');
-    if (!/^\d+(?:\.\d+)?$/u.test(cleaned)) return null;
-    numeric = Number(cleaned);
-  } else {
-    return null;
-  }
-  if (!Number.isFinite(numeric) || numeric <= 0) return null;
-  const kopecks = Math.round(numeric * 100);
-  return Number.isSafeInteger(kopecks) && kopecks > 0 ? kopecks : null;
-}
-
 function parseLicenseKind(text: string): 'new' | 'renewal' | 'upgrade' {
   if (/продлен/iu.test(text)) return 'renewal';
   if (/переход|расшир|апгрейд|миграц/iu.test(text)) return 'upgrade';
@@ -258,7 +242,8 @@ function parseFeatures(
 
 /**
  * Curates raw store.softline.ru catalog JSON into validated `@forge/domain` Product records.
- * SKUs missing required public fields (SKU, name, RUB currency, InStock, positive numeric price) are excluded.
+ * Retail storefront prices are intentionally excluded (`priceKopecks: null`); commercial pricing is requested separately.
+ * SKUs missing required identity/availability fields (SKU, name, url, InStock) are excluded.
  */
 export function curateSoftlineCatalog(
   rawCatalog: unknown,
@@ -332,14 +317,11 @@ export function curateSoftlineCatalog(
       const skuCode = nonEmptyString(rawSku.sku);
       const skuName = nonEmptyString(rawSku.name);
       const skuUrl = nonEmptyString(rawSku.url) ?? productUrl;
-      const priceKopecks = parsePositivePriceKopecks(rawSku.price);
       if (
         !skuCode ||
         !skuName ||
         !skuUrl ||
-        rawSku.priceCurrency !== 'RUB' ||
-        !isInStock(rawSku.availability) ||
-        priceKopecks === null
+        !isInStock(rawSku.availability)
       ) {
         excludedInsufficientData++;
         continue;
@@ -392,7 +374,7 @@ export function curateSoftlineCatalog(
           licenseKind,
           unit,
           packSize,
-          priceKopecks,
+          priceKopecks: null,
           vatRate,
           taxTreatment,
           taxBasis,
@@ -450,6 +432,184 @@ export function buildSoftlineFamilyEntries(rawCatalog: unknown): SoftlineFamilyE
     });
   }
   return entries;
+}
+
+/**
+ * Builds price-free `'По запросу'` placeholder Product templates for every Softline catalog family.
+ * Enables draft quotation generation when a matched family has no public SKUs or lacks a requested variant SKU.
+ */
+export function buildSoftlineFamilyPlaceholders(rawCatalog: unknown): Product[] {
+  if (!isRecord(rawCatalog) || !Array.isArray(rawCatalog.products)) return [];
+  const observedAt =
+    nonEmptyString(rawCatalog.capturedAt) ??
+    nonEmptyString(rawCatalog.collectedAt) ??
+    new Date().toISOString();
+  const entriesById = new Map(
+    buildSoftlineFamilyEntries(rawCatalog).map((entry) => [entry.id, entry]),
+  );
+  const placeholders: Product[] = [];
+  const seenFamilyIds = new Set<string>();
+
+  for (const item of rawCatalog.products) {
+    if (!isRecord(item) || item.kind !== 'family') continue;
+    const familyId = nonEmptyString(item.familyId);
+    if (!familyId || seenFamilyIds.has(familyId)) continue;
+    seenFamilyIds.add(familyId);
+
+    const entry = entriesById.get(`softline:${familyId}`);
+    const name = entry?.name ?? nonEmptyString(item.name);
+    const url =
+      nonEmptyString(item.url) ??
+      nonEmptyString(item.canonicalUrl) ??
+      nestedSourceUrl(item.evidence);
+    if (!name || !url) continue;
+
+    const category =
+      nonEmptyString(item.vendorKey) ??
+      nonEmptyString(item.vendor) ??
+      'software';
+    const sourceUrl = nestedSourceUrl(item.evidence) ?? url;
+
+    placeholders.push(
+      productSchema.parse({
+        id: `softline:family:${familyId}`,
+        sku: 'По запросу',
+        name,
+        url,
+        category,
+        licenseKind: 'new',
+        unit: 'шт',
+        packSize: 1,
+        priceKopecks: null,
+        vatRate: null,
+        taxTreatment: 'unknown',
+        taxBasis: 'unknown',
+        observedAt,
+        provenance: 'live',
+        features: [
+          {
+            featureId: 'softline.familyId',
+            status: 'known',
+            value: familyId,
+            evidence: [
+              { sourceUrl, quote: familyId, observedAt, documentId: familyId },
+            ],
+          },
+          {
+            featureId: 'softline.isPlaceholder',
+            status: 'known',
+            value: true,
+            evidence: [
+              { sourceUrl, quote: name, observedAt, documentId: familyId },
+            ],
+          },
+        ],
+      }),
+    );
+  }
+  return placeholders;
+}
+
+const SOFTLINE_VENDOR_MATCHERS: ReadonlyArray<{ vendorKey: string; defaultLabel: string; pattern: RegExp }> = [
+  { vendorKey: 'kaspersky', defaultLabel: 'Kaspersky', pattern: /(?<!\p{L})(?:kaspersky|касперск\p{L}*)(?!\p{L})/iu },
+  { vendorKey: 'drweb', defaultLabel: 'Dr.Web', pattern: /(?<!\p{L})(?:dr\.?\s*web|доктор\s+веб)(?!\p{L})/iu },
+  { vendorKey: 'astra', defaultLabel: 'ГК Астра (Astra Linux)', pattern: /(?<!\p{L})(?:astra\s*linux|гк\s+астра|астра\s+линукс|ald\s*pro|alse)(?!\p{L})/iu },
+  { vendorKey: 'cryptopro', defaultLabel: 'CryptoPro (КриптоПро)', pattern: /(?<!\p{L})(?:cryptopro|криптопро)(?!\p{L})/iu },
+  { vendorKey: 'cyberprotect', defaultLabel: 'Cyberprotect (Кибер Бэкап)', pattern: /(?<!\p{L})(?:cyberprotect|киберпротект|кибер\s+бэкап)(?!\p{L})/iu },
+  { vendorKey: 'contentai', defaultLabel: 'ContentAI', pattern: /(?<!\p{L})(?:content\s*ai|contentreader|contentcapture)(?!\p{L})/iu },
+  { vendorKey: 'pro32', defaultLabel: 'Pro32', pattern: /(?<!\p{L})pro32(?!\p{L})/iu },
+  { vendorKey: 'usergate', defaultLabel: 'UserGate', pattern: /(?<!\p{L})usergate(?!\p{L})/iu },
+  { vendorKey: 'yandex', defaultLabel: 'Yandex / Яндекс', pattern: /(?<!\p{L})(?:яндекс\s*(?:360|облак\p{L}*)|yandex\s*(?:360|cloud))(?!\p{L})/iu },
+  { vendorKey: 'basealt', defaultLabel: 'Базальт СПО', pattern: /(?<!\p{L})(?:базальт\s+спо|basealt|альт\s+(?:линукс|рабочая\s+станция|сервер|образование|сп))(?!\p{L})/iu },
+  { vendorKey: 'positive-technologies', defaultLabel: 'Positive Technologies', pattern: /(?<!\p{L})(?:positive\s+technologies|maxpatrol|pt\s+(?:nad|edr|sandbox|siem|af|xdr)|xspider)(?!\p{L})/iu },
+  { vendorKey: 'redsoft', defaultLabel: 'РедСофт', pattern: /(?<!\p{L})(?:ре[дт]\s*софт|red\s*soft|ред\s+ос|red\s*os)(?!\p{L})/iu },
+];
+
+/** Matches a Softline catalog vendorKey when a procurement mentions a known vendor without specifying an edition. */
+export function matchSoftlineVendorKey(text: string): string | null {
+  if (!text || !text.trim()) return null;
+  for (const entry of SOFTLINE_VENDOR_MATCHERS) {
+    if (entry.pattern.test(text)) return entry.vendorKey;
+  }
+  return null;
+}
+
+/**
+ * Builds vendor-level `'По запросу'` placeholder Product templates so procurements mentioning
+ * a Softline vendor without an exact edition (e.g. "антивирусное ПО Kaspersky") still produce a draft line.
+ */
+export function buildSoftlineVendorPlaceholders(rawCatalog: unknown): Product[] {
+  if (!isRecord(rawCatalog) || !Array.isArray(rawCatalog.products)) return [];
+  const observedAt =
+    nonEmptyString(rawCatalog.capturedAt) ??
+    nonEmptyString(rawCatalog.collectedAt) ??
+    new Date().toISOString();
+  const byVendorKey = new Map<string, { vendorLabel: string; url: string; sourceUrl: string }>();
+
+  for (const item of rawCatalog.products) {
+    if (!isRecord(item) || item.kind !== 'family') continue;
+    const vendorKey = nonEmptyString(item.vendorKey);
+    const url =
+      nonEmptyString(item.url) ??
+      nonEmptyString(item.canonicalUrl) ??
+      nestedSourceUrl(item.evidence);
+    if (!vendorKey || !url || byVendorKey.has(vendorKey)) continue;
+    const vendorLabel =
+      nonEmptyString(item.vendor) ??
+      SOFTLINE_VENDOR_MATCHERS.find((m) => m.vendorKey === vendorKey)?.defaultLabel ??
+      vendorKey;
+    const sourceUrl = nestedSourceUrl(item.evidence) ?? url;
+    byVendorKey.set(vendorKey, { vendorLabel, url, sourceUrl });
+  }
+
+  const placeholders: Product[] = [];
+  for (const [vendorKey, info] of byVendorKey) {
+    placeholders.push(
+      productSchema.parse({
+        id: `softline:vendor:${vendorKey}`,
+        sku: 'По запросу',
+        name: `${info.vendorLabel} (уточнить редакцию / продукт)`,
+        url: info.url,
+        category: vendorKey,
+        licenseKind: 'new',
+        unit: 'шт',
+        packSize: 1,
+        priceKopecks: null,
+        vatRate: null,
+        taxTreatment: 'unknown',
+        taxBasis: 'unknown',
+        observedAt,
+        provenance: 'live',
+        features: [
+          {
+            featureId: 'softline.vendorKey',
+            status: 'known',
+            value: vendorKey,
+            evidence: [
+              { sourceUrl: info.sourceUrl, quote: vendorKey, observedAt, documentId: vendorKey },
+            ],
+          },
+          {
+            featureId: 'softline.isPlaceholder',
+            status: 'known',
+            value: true,
+            evidence: [
+              { sourceUrl: info.sourceUrl, quote: info.vendorLabel, observedAt, documentId: vendorKey },
+            ],
+          },
+          {
+            featureId: 'softline.isVendorFallback',
+            status: 'known',
+            value: true,
+            evidence: [
+              { sourceUrl: info.sourceUrl, quote: info.vendorLabel, observedAt, documentId: vendorKey },
+            ],
+          },
+        ],
+      }),
+    );
+  }
+  return placeholders;
 }
 
 /** Reads saved Softline HTML snapshots from `<catalogDir>/raw/` into a map keyed by `'raw/<file>'`. */

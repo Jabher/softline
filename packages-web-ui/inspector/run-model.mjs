@@ -1,9 +1,21 @@
 import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir, rename } from "node:fs/promises";
 import { join } from "node:path";
-import { buildSoftlineFamilyEntries, curateSoftlineCatalog, loadSoftlineRawHtmlMap } from "@forge/catalog";
+import { fileURLToPath } from "node:url";
+import {
+  buildSoftlineFamilyEntries,
+  buildSoftlineFamilyPlaceholders,
+  buildSoftlineVendorPlaceholders,
+  curateSoftlineCatalog,
+  loadSoftlineRawHtmlMap,
+  matchSoftlineVendorKey,
+} from "@forge/catalog";
 import { qualify, preFilterProcurement } from "@forge/step-qualification";
-import { matchOffer } from "@forge/matching";
+import {
+  buildCandidateIdsByItem,
+  buildProcurementProjection,
+  matchOffer,
+} from "@forge/matching";
 import {
   procurementCapability,
   inputSchema,
@@ -30,174 +42,6 @@ function isSageExtendedContextError(error, detail) {
   );
 }
 
-function buildProcurementProjection(
-  document,
-  result,
-  attachmentContextTruncated,
-) {
-  const nowIso = new Date().toISOString();
-  const observedAt = document.observedAt ?? nowIso;
-  const docId = document.id ?? document.documentId ?? "unknown";
-  const url = document.url ?? "";
-  const positions = result?.positions ?? [];
-  const hasMatchedSoftware = positions.some(
-    (p) =>
-      (p.identity?.matches?.length ?? 0) > 0 ||
-      (typeof p.category === "string" && p.category.length > 0),
-  );
-  const hasAttachments =
-    (document.attachmentTexts?.length ?? 0) > 0 ||
-    (document.attachments?.length ?? 0) > 0;
-  const allAttachmentsComplete = !(document.attachmentTexts ?? []).some(
-    (file) => file.status !== "complete",
-  );
-  const hasUnresolved = positions.some(
-    (p) =>
-      p.status === "outside-catalog" ||
-      (p.identity?.unresolved?.length ?? 0) > 0 ||
-      p.route === "unknown",
-  );
-  const extractionComplete =
-    !attachmentContextTruncated &&
-    allAttachmentsComplete &&
-    positions.length > 0 &&
-    !hasUnresolved;
-
-  const features = [...(document.features ?? [])];
-  if (!features.some((f) => f.featureId === "extraction.complete")) {
-    features.push({
-      featureId: "extraction.complete",
-      status: "known",
-      value: extractionComplete,
-      evidence: [],
-    });
-  }
-
-  const sourceItems = document.items ?? [];
-  const items = positions.length
-    ? positions.map((pos, index) => {
-        const sourceItem =
-          sourceItems[Math.max(0, (pos.number ?? index + 1) - 1)] ??
-          sourceItems[index] ??
-          null;
-        const itemId =
-          sourceItem?.id ?? `${docId}:position:${pos.number ?? index + 1}`;
-        const rawQty = pos.metrics?.quantity?.value;
-        const quantity =
-          typeof rawQty === "number" && Number.isFinite(rawQty) && rawQty > 0
-            ? rawQty
-            : (sourceItem?.quantity ?? null);
-        const rawUnit = pos.metrics?.unit?.value;
-        const unit =
-          typeof rawUnit === "string" && rawUnit.trim()
-            ? rawUnit.trim()
-            : (sourceItem?.unit ?? null);
-        const name =
-          sourceItem?.name && sourceItem.name !== "Неизвестно"
-            ? sourceItem.name
-            : (pos.identity?.matches?.[0]?.name ??
-              (typeof pos.category === "string" ? pos.category : null) ??
-              `Позиция ${pos.number ?? index + 1}`);
-        const workflowReqs = [
-          ...(pos.extras?.requirements ?? []),
-          ...(pos.details?.requirements ?? []),
-        ].map((req, reqIndex) => ({
-          id: `${itemId}:req:${reqIndex + 1}`,
-          featureId: `workflow.${req.scope ?? "product"}`,
-          itemId,
-          importance: "unknown",
-          operator: "contains",
-          value: req.text,
-          evidence: req.quote
-            ? [
-                {
-                  sourceUrl: url,
-                  quote: req.quote,
-                  observedAt,
-                  documentId: document.documentId ?? docId,
-                },
-              ]
-            : [],
-        }));
-        return {
-          id: itemId,
-          name,
-          quantity,
-          unit,
-          requirements: [...(sourceItem?.requirements ?? []), ...workflowReqs],
-        };
-      })
-    : sourceItems;
-
-  return {
-    id: docId,
-    externalId: document.externalId ?? docId,
-    sourceId: document.sourceId ?? "unknown",
-    url,
-    title: document.title ?? "Без названия",
-    customer: document.customer ?? null,
-    observedAt,
-    publishedAt: document.publishedAt ?? null,
-    deadline: document.deadline ?? null,
-    provenance: document.provenance ?? "live",
-    documentId: document.documentId ?? docId,
-    status: document.status ?? "unknown",
-    amountKopecks: document.amountKopecks ?? null,
-    currency: document.currency ?? null,
-    taxBasis: document.taxBasis ?? "unknown",
-    isSoftware: document.isSoftware ?? (hasMatchedSoftware ? true : null),
-    simplified: document.simplified ?? null,
-    mspOnly: document.mspOnly ?? null,
-    hasSpecification:
-      document.hasSpecification ?? (hasAttachments ? true : null),
-    attachments: document.attachments ?? [],
-    payment: document.payment ?? null,
-    contract: document.contract ?? null,
-    delivery: document.delivery ?? null,
-    quoteValidUntil: document.quoteValidUntil ?? null,
-    features,
-    items,
-  };
-}
-
-function buildCandidateIdsByItem(procurementProjection, result, snapshot) {
-  const curatedProducts = snapshot.curatedProducts ?? [];
-  const familyProductIds = snapshot.familyProductIds ?? {};
-  const candidateIdsByItem = {};
-  const positions = result?.positions ?? [];
-  for (let i = 0; i < positions.length; i++) {
-    const pos = positions[i];
-    const item = procurementProjection.items[i];
-    if (!item) continue;
-    const matches = pos.identity?.matches ?? [];
-    if (!matches.length) continue;
-    const ids = new Set();
-    for (const match of matches) {
-      const familyKey = String(match.id);
-      for (const pid of familyProductIds[familyKey] ?? []) ids.add(pid);
-      for (const product of curatedProducts) {
-        if (product.id === familyKey || product.id.startsWith(`${familyKey}:`)) {
-          ids.add(product.id);
-          continue;
-        }
-        const famFeature = product.features?.find(
-          (f) =>
-            f.featureId === "softline.familyId" || f.featureId === "familyId",
-        );
-        if (
-          famFeature?.status === "known" &&
-          (String(famFeature.value) === familyKey ||
-            `softline:${famFeature.value}` === familyKey)
-        ) {
-          ids.add(product.id);
-        }
-      }
-    }
-    if (ids.size > 0) candidateIdsByItem[item.id] = [...ids];
-  }
-  return candidateIdsByItem;
-}
-
 export async function analyzeDocument(
   document,
   snapshot,
@@ -217,7 +61,12 @@ export async function analyzeDocument(
       positions: [],
       requirements: [],
       evidenceSources: [],
-      attachmentCoverage: [],
+      attachmentCoverage: (document.attachmentTexts ?? []).map((file) => ({
+        id: file.attachmentId,
+        name: file.name,
+        status: file.status,
+        issues: file.issues,
+      })),
     };
   }
 
@@ -469,16 +318,20 @@ export async function analyzeDocument(
   };
   collect(result);
 
-  const procurementProjection = buildProcurementProjection(
-    document,
-    result,
+  const procurementProjection = buildProcurementProjection(document, result, {
     attachmentContextTruncated,
-  );
+  });
   const eligibility = qualify(procurementProjection, new Date());
+  const catalogProducts =
+    snapshot.catalogProducts ?? snapshot.curatedProducts ?? [];
   const candidateIdsByItem = buildCandidateIdsByItem(
     procurementProjection,
     result,
-    snapshot,
+    catalogProducts,
+    snapshot.familyProductIds,
+    snapshot.familyPlaceholderIds,
+    snapshot.vendorPlaceholderIds,
+    matchSoftlineVendorKey,
   );
   const quoteOnRequestFamilies = [];
   for (const pos of result?.positions ?? []) {
@@ -499,7 +352,7 @@ export async function analyzeDocument(
   }
   const offer = matchOffer(
     procurementProjection,
-    snapshot.curatedProducts ?? [],
+    catalogProducts,
     candidateIdsByItem,
   );
 
@@ -548,6 +401,29 @@ export async function modelSnapshot(root, model) {
     }
   }
   const curatedProducts = curated.products ?? curated.skus ?? [];
+  const familyPlaceholders = buildSoftlineFamilyPlaceholders(catalog);
+  const vendorPlaceholders = buildSoftlineVendorPlaceholders(catalog);
+  const catalogProducts = [
+    ...curatedProducts,
+    ...familyPlaceholders,
+    ...vendorPlaceholders,
+  ];
+  const familyPlaceholderIds = {};
+  for (const ph of familyPlaceholders) {
+    const famFeat = ph.features?.find((f) => f.featureId === "softline.familyId");
+    if (famFeat?.status === "known" && famFeat.value) {
+      const norm = String(famFeat.value).replace(/^softline:/, "");
+      familyPlaceholderIds[norm] = ph.id;
+      familyPlaceholderIds[`softline:${norm}`] = ph.id;
+    }
+  }
+  const vendorPlaceholderIds = {};
+  for (const vph of vendorPlaceholders) {
+    const vFeat = vph.features?.find((f) => f.featureId === "softline.vendorKey");
+    if (vFeat?.status === "known" && vFeat.value) {
+      vendorPlaceholderIds[String(vFeat.value)] = vph.id;
+    }
+  }
   const familyProductIds = {};
   for (const product of curatedProducts) {
     const familyFeature = product.features?.find(
@@ -583,8 +459,11 @@ export async function modelSnapshot(root, model) {
     program,
     software,
     curatedProducts,
+    catalogProducts,
     catalogStats: curated.stats ?? null,
     familyProductIds,
+    familyPlaceholderIds,
+    vendorPlaceholderIds,
     categories: categories.map((c) => ({
       id: c.id,
       description: c.definition ?? c.description ?? c.name,

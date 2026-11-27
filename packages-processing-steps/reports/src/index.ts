@@ -313,7 +313,7 @@ export async function generateReport(input: ReportInput, assessments: readonly O
   workbook.creator = "Softline Forge";
   workbook.created = new Date(input.createdAt);
 
-  const mainHeaders = [
+  const fixedHeaders = [
     "Квалификация",
     "Название",
     "Срок подачи",
@@ -341,7 +341,19 @@ export async function generateReport(input: ReportInput, assessments: readonly O
     "Валюта",
     "Число позиций",
     "Документ ID",
-    ...definitions.map((feature) => `${feature.label} [${feature.id}]`),
+  ];
+  const fixedHeaderSet = new Set(fixedHeaders);
+  const labelCounts = new Map<string, number>();
+  for (const feature of definitions) {
+    labelCounts.set(feature.label, (labelCounts.get(feature.label) ?? 0) + 1);
+  }
+  const mainHeaders = [
+    ...fixedHeaders,
+    ...definitions.map((feature) =>
+      fixedHeaderSet.has(feature.label) || (labelCounts.get(feature.label) ?? 0) > 1
+        ? `${feature.label} [${feature.id}]`
+        : feature.label,
+    ),
   ];
   const main = sheet(workbook, "Закупки", mainHeaders);
   const positions = sheet(workbook, "Позиции", [

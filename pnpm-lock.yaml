@@ -576,6 +576,9 @@ importers:
 
   packages-web-ui/inspector:
     dependencies:
+      '@forge/artifacts':
+        specifier: workspace:*
+        version: link:../../packages-common/artifacts
       '@forge/catalog':
         specifier: workspace:*
         version: link:../../packages-common/catalog
@@ -585,6 +588,9 @@ importers:
       '@forge/domain':
         specifier: workspace:*
         version: link:../../packages-common/domain
+      '@forge/mail':
+        specifier: workspace:*
+        version: link:../../packages-common/mail
       '@forge/matching':
         specifier: workspace:*
         version: link:../../packages-processing-steps/matching

@@ -409,4 +409,12 @@
   --yandex: #fc3f1d;
   --google: #4285f4;
   --vk: #0077ff;
+
+  /* Шрифты, тени и движение из Клея (theme.css). */
+  --font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, Monaco, Consolas, monospace;
+  --shadow-monogram: 2px 2px 0 0 var(--monogram-shadow, var(--outline));
+  --shadow-pop: 0 4px 12px -2px var(--shadow-ink);
+  --shadow-panel: -6px 0 16px -6px var(--shadow-ink);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
 }

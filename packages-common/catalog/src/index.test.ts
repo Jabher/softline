@@ -1,6 +1,13 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { buildSoftlineFamilyEntries, curateSoftlineCatalog, parseCatalog } from './index.js';
+import {
+  buildSoftlineFamilyEntries,
+  buildSoftlineFamilyPlaceholders,
+  buildSoftlineVendorPlaceholders,
+  curateSoftlineCatalog,
+  matchSoftlineVendorKey,
+  parseCatalog,
+} from './index.js';
 
 test('catalog rejects duplicate SKU and preserves unknown price', () => {
   const product = {
@@ -153,15 +160,15 @@ test('curateSoftlineCatalog filters insufficient SKUs and parses Softline excerp
 
   const result = curateSoftlineCatalog(rawCatalog, { rawHtmlByFile });
   assert.equal(result.stats.totalRawSkus, 8);
-  assert.equal(result.stats.excludedInsufficientData, 4);
+  assert.equal(result.stats.excludedInsufficientData, 2);
   assert.equal(result.stats.duplicateSkusSkipped, 1);
-  assert.equal(result.stats.curatedCount, 3);
+  assert.equal(result.stats.curatedCount, 5);
 
-  assert.equal(parseCatalog(result.products).length, 3);
+  assert.equal(parseCatalog(result.products).length, 5);
 
   const ald = result.products[0]!;
   assert.equal(ald.sku, 'AD2100X8610DIG1D8SR02-SO12');
-  assert.equal(ald.priceKopecks, 12_148_000);
+  assert.equal(ald.priceKopecks, null);
   assert.equal(ald.licenseKind, 'new');
   assert.equal(ald.unit, 'устройство');
   assert.equal(ald.packSize, 8);
@@ -178,11 +185,12 @@ test('curateSoftlineCatalog filters insufficient SKUs and parses Softline excerp
     'P12M',
   );
 
-  const renew = result.products[1]!;
+  // Retail prices are stripped across all SKUs (including BAD-USD / BAD-ZERO which remain valid in-stock SKUs once price filtering is removed).
+  const renew = result.products.find((p) => p.sku === 'RENEW-25U')!;
   assert.equal(renew.licenseKind, 'renewal');
   assert.equal(renew.unit, 'пользователь');
   assert.equal(renew.packSize, 25);
-  assert.equal(renew.priceKopecks, 4_500_050);
+  assert.equal(renew.priceKopecks, null);
   assert.equal(renew.taxTreatment, 'vat');
   assert.equal(renew.vatRate, 22);
   assert.equal(renew.taxBasis, 'included');
@@ -191,10 +199,11 @@ test('curateSoftlineCatalog filters insufficient SKUs and parses Softline excerp
     'perpetual',
   );
 
-  const upg = result.products[2]!;
+  const upg = result.products.find((p) => p.sku === 'UPG-1')!;
   assert.equal(upg.licenseKind, 'upgrade');
   assert.equal(upg.unit, 'сервер');
   assert.equal(upg.packSize, 5);
+  assert.equal(upg.priceKopecks, null);
   assert.equal(upg.taxTreatment, 'unknown');
   assert.equal(upg.vatRate, null);
 });
@@ -277,4 +286,78 @@ test('buildSoftlineFamilyEntries appends vendor to generic-named families while 
     { id: 'softline:121231', name: 'Astra Linux Special Edition', vendor: 'ГК Астра (Rusbitech)' },
     { id: 'softline:4069', name: 'Dr.Web Desktop Security Suite', vendor: 'Dr.Web' },
   ]);
+});
+
+test('buildSoftlineFamilyPlaceholders emits price-free По запросу templates for each family', () => {
+  const placeholders = buildSoftlineFamilyPlaceholders({
+    collectedAt: '2026-11-27T10:00:00Z',
+    products: [
+      {
+        kind: 'family',
+        familyId: '3953',
+        name: 'Kaspersky Endpoint Security для бизнеса Стандартный',
+        vendor: 'Лаборатория Касперского',
+        vendorKey: 'kaspersky',
+        url: 'https://store.softline.ru/kaspersky/kes/',
+      },
+      {
+        kind: 'family',
+        familyId: '385325',
+        name: 'Сертификаты технической поддержки',
+        vendor: 'CryptoPro',
+        vendorKey: 'cryptopro',
+        url: 'https://store.softline.ru/cryptopro/support/',
+      },
+    ],
+  });
+  assert.equal(placeholders.length, 2);
+  assert.equal(placeholders[0]?.id, 'softline:family:3953');
+  assert.equal(placeholders[0]?.sku, 'По запросу');
+  assert.equal(placeholders[0]?.priceKopecks, null);
+  assert.equal(placeholders[0]?.taxTreatment, 'unknown');
+  assert.equal(
+    placeholders[0]?.features.find((f) => f.featureId === 'softline.isPlaceholder')?.value,
+    true,
+  );
+  assert.equal(
+    placeholders[0]?.features.find((f) => f.featureId === 'softline.familyId')?.value,
+    '3953',
+  );
+  assert.equal(placeholders[1]?.name, 'Сертификаты технической поддержки (CryptoPro)');
+});
+
+test('matchSoftlineVendorKey and buildSoftlineVendorPlaceholders support vendor-level fallback without guessing editions', () => {
+  assert.equal(matchSoftlineVendorKey('Антивирусное программное обеспечение Kaspersky'), 'kaspersky');
+  assert.equal(matchSoftlineVendorKey('Лаборатория Касперского'), 'kaspersky');
+  assert.equal(matchSoftlineVendorKey('Astra Linux Special Edition'), 'astra');
+  assert.equal(matchSoftlineVendorKey('СКЗИ КриптоПро CSP 5.0'), 'cryptopro');
+  assert.equal(matchSoftlineVendorKey('КонсультантПлюс'), null);
+
+  const vendors = buildSoftlineVendorPlaceholders({
+    collectedAt: '2026-11-27T10:00:00Z',
+    products: [
+      {
+        kind: 'family',
+        familyId: '3953',
+        name: 'Kaspersky Endpoint Security',
+        vendor: 'Kaspersky',
+        vendorKey: 'kaspersky',
+        url: 'https://store.softline.ru/kaspersky/kes/',
+      },
+      {
+        kind: 'family',
+        familyId: '3935',
+        name: 'Kaspersky Endpoint Security Advanced',
+        vendor: 'Kaspersky',
+        vendorKey: 'kaspersky',
+        url: 'https://store.softline.ru/kaspersky/kes-adv/',
+      },
+    ],
+  });
+  assert.equal(vendors.length, 1);
+  assert.equal(vendors[0]?.id, 'softline:vendor:kaspersky');
+  assert.equal(vendors[0]?.sku, 'По запросу');
+  assert.equal(vendors[0]?.priceKopecks, null);
+  assert.match(vendors[0]?.name ?? '', /уточнить редакцию/i);
+  assert.equal(vendors[0]?.features.find((f) => f.featureId === 'softline.isVendorFallback')?.value, true);
 });

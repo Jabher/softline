@@ -175,6 +175,17 @@ export function buildQuotationTaxNotes(offer: Offer): {
   taxParagraph: string;
   vatZeroFootnote: string | null;
 } {
+  const allPriceUnknown =
+    offer.lines.length > 0 && offer.lines.every((l) => l.product.priceKopecks === null);
+  if (allPriceUnknown) {
+    return {
+      vatTotalText: '—',
+      summaryGrossKopecks: null,
+      taxParagraph: 'Заготовка КП без цен: стоимость лицензий и применимая ставка НДС уточняются менеджером / пресейлом.',
+      vatZeroFootnote: null,
+    };
+  }
+
   const summaries = offer.lines.map(summarizeLineTax);
   const calculable =
     offer.lines.length > 0 &&
@@ -247,19 +258,20 @@ export async function generateQuotation(procurement: Procurement, offer: Offer, 
     for (const x of TABLE_XS) line(page, x, y, x, y - height);
     nameLines.forEach((text, index) => draw(page, text, 129, y - 14 - index * 11, font, 8));
     skuLines.forEach((text, index) => draw(page, text, 54, y - 14 - index * 11, font, 8));
-    draw(page, String(item.packs), 341, y - 14, font, 8);
-    draw(page, money(item.product.priceKopecks), 383, y - 14, font, 7.2);
+    draw(page, item.packs > 0 ? String(item.packs) : 'Уточнить', 341, y - 14, font, 8);
+    draw(page, item.product.priceKopecks === null ? 'По запросу' : money(item.product.priceKopecks), 383, y - 14, font, 7.2);
     draw(page, money(item.totalKopecks), 443, y - 14, font, 7.2);
     draw(page, summarizeLineTax(item).vatText, 497, y - 14, font, 7.0);
     line(page, 50, y - height, 545, y - height);
     y -= height;
   }
   const confirmed = readiness.status === 'ready';
+  const allPriceUnknown = offer.lines.length > 0 && offer.lines.every((l) => l.product.priceKopecks === null);
   const calculable = offer.lines.length > 0 && offer.totalKopecks !== null && offer.lines.every((l) => l.totalKopecks !== null) && offer.lines.reduce((sum, l) => sum + (l.totalKopecks ?? 0), 0) === offer.totalKopecks;
   const taxNotes = buildQuotationTaxNotes(offer);
   if (y - 38 < 245) { page = pdf.addPage([595.32, 841.92]); y = 780; }
   page.drawRectangle({ x: 50, y: y - 35, width: 495, height: 35, color: rgb(0.95, 0.95, 0.95) });
-  draw(page, confirmed ? 'Итого, руб.' : calculable ? 'Расчётный итог, руб.' : 'Итого (уточнить)', 260, y - 22, font, 9);
+  draw(page, confirmed ? 'Итого, руб.' : calculable ? 'Расчётный итог, руб.' : allPriceUnknown ? 'Итого: по запросу' : 'Итого (уточнить)', 260, y - 22, font, 9);
   draw(page, money(calculable ? taxNotes.summaryGrossKopecks : null), 443, y - 22, font, 8.5);
   draw(page, taxNotes.vatTotalText, 497, y - 22, font, 7.2);
   y -= 65;
