@@ -79,9 +79,15 @@ importers:
 
   apps/inspector:
     dependencies:
+      '@forge/pipeline':
+        specifier: workspace:*
+        version: link:../../packages/pipeline
       '@forge/workflows':
         specifier: workspace:*
         version: link:../../packages/workflows
+      exceljs:
+        specifier: ^4.4.0
+        version: 4.4.0
 
   apps/worker:
     dependencies:
@@ -192,6 +198,9 @@ importers:
       '@forge/source-b2b-center':
         specifier: workspace:*
         version: link:../source-b2b-center
+      '@forge/source-contract':
+        specifier: workspace:*
+        version: link:../source-contract
       zod:
         specifier: ^4.0.0
         version: 4.6.7

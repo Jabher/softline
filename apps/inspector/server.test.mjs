@@ -5,7 +5,7 @@ import { once } from "node:events";
 import { createInspectorServer } from "./server.mjs";
 
 test("inspector serves bounded read-only artifacts without arbitrary filesystem access", async (t) => {
-  const server = createInspectorServer();
+  const server = createInspectorServer({runStore:{list:()=>[]}});
   server.listen(0, "127.0.0.1");
   await once(server, "listening");
   t.after(() => new Promise((resolve) => server.close(resolve)));

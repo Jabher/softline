@@ -22,7 +22,7 @@ async function atomicJson(path: string, value: unknown) {
 function missing(error: unknown): boolean { return error instanceof Error && 'code' in error && error.code === 'ENOENT'; }
 
 /** Bounded scan with durable per-card checkpoints. Never sends mail or follows attachment URLs. */
-export async function scanB2bStatic(config: { listingUrl: string; stateDir: string; maxPages: number; maxLinks: number }, observedAt: string, options: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown> } = {}) {
+export async function scanB2bStatic(config: { listingUrl: string; stateDir: string; maxPages: number; maxLinks: number }, observedAt: string, options: { fetchImpl?: typeof fetch; wait?: (ms: number) => Promise<unknown>; onProgress?: (progress: { completed: number; discovered: number; url: string; errors: number }) => Promise<void> } = {}) {
   assertB2bUrl(config.listingUrl);
   if (!Number.isSafeInteger(config.maxPages) || config.maxPages < 1 || config.maxPages > 20 || !Number.isSafeInteger(config.maxLinks) || config.maxLinks < 1 || config.maxLinks > 200) throw new Error('Invalid static scan limits');
   const dir = resolve(config.stateDir);
@@ -86,6 +86,7 @@ export async function scanB2bStatic(config: { listingUrl: string; stateDir: stri
         if (state.entries[url]) state.entries[url].error = detail;
       }
       progress.completed.push(url); await atomicJson(statePath, state);
+      await options.onProgress?.({ completed: progress.completed.length, discovered: progress.queue.length, url, errors: progress.errors.length });
     }
     const procurements = Object.values(state.entries).flatMap(entry => projectObservation(entry.observation, entry.error ?? (progress.completed.includes(entry.url) ? null : 'Not refreshed in this bounded scan')));
     for (const [url, detail] of Object.entries(state.failures)) {

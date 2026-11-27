@@ -1,31 +1,15 @@
-# Inspector
+# Web workbench
 
-Локальный интерфейс отладки Softline Forge, только чтение. Без базы, сборщика frontend
-и внешних CDN. Источник — артефакты прогона, не отдельная копия результатов.
+`pnpm inspector` starts http://127.0.0.1:4317 and reads the project-root `.env`. Run `pnpm build` after installing dependencies. Requires the local Arrival checkout, `outputs/softline-catalog/catalog.json` (collect with `node scripts/collect-softline-catalog.mjs`), LEVANTO_API_KEY and credentials for the selected Qwen or Cloud.ru model. Missing prerequisites are reported before collection starts. The catalog snapshot is frozen into each run.
 
-```sh
-pnpm --filter @forge/workflows build
-pnpm --filter @forge/inspector start
-```
+The root page runs public B2B-Center collection and Arrival analysis on demand. It has no mail or scheduler integration. Default: 5 cards, 1 search page, Qwen Flash; limits: 200 cards / 20 pages. Only B2B-Center search URLs are accepted. Listing coverage is bounded, attachments are not fetched. Source read errors remain errors and require a new collection rather than model analysis of an unread card.
 
-Открыть http://127.0.0.1:4317. Порт меняется через INSPECTOR_PORT. Сервер слушает
-только loopback, не предназначен для публикации без отдельной авторизации.
+Runs and checkpoints live in `outputs/web-runs/` (gitignored). One active run per server, two document workers. Model requests, rendered provider prompts, raw responses, errors, timing, cache hits and attempts are retained per job. Authorization headers and tokens are not stored. Repeated source text is represented by `document.text` in prompts and available in the source tab. Successful model calls have a persisted cache. A server restart marks unfinished work interrupted; resuming is explicit. Resuming reuses cache, while “Разобрать заново” gives the selected job a fresh cache namespace and preserves previous results/traces. Cancellation aborts outstanding HTTP requests; it cannot undo calls already processed by a provider.
 
-Показывает 100 карточек из `outputs/custdev-source-v2/dataset.json` и оба прогона
-`outputs/arrival-evals-{qwen3.8-flash,qwen4-max}-nothink-source-v2-routing`.
-Поиск, фильтры исходов, переключение модели, нормализованный исходник, позиции,
-полный результат/ошибки, переход от первой цитаты ответа к подсвеченному месту в исходнике, фильтр и пагинация ответов по операциям. Автообновление
-сводки каждые 10 секунд. Вызовы обновляются отдельной кнопкой, чтобы не сбрасывать
-раскрытые ответы. Состояние без финального результата не доказывает активность процесса.
+Search, status/route filters, sorting, paging, position results, source, trace operation filters, evidence highlighting and raw JSON are available. Downloads are a full JSON run and XLSX with filterable procurement rows plus per-position JSON and coverage notes. Position JSON in Excel is truncated at 32000 characters; full data remains in JSON. Exports include the whole run, not just currently filtered rows.
 
-Кэш содержит только сохранённые ответы. Отказы транспорта видны в журнале результата.
-Операции показываются в порядке записи, не как последовательный timeline; Arrival
-исполняет независимые операции параллельно. Семантическая точность не выводится из
-статуса `ok`. Во время записи JSON используется предыдущая читаемая версия.
+Named-product processing uses gate → independent tags ≤120 (adaptive split on admission budget) → yes/no confirmation. Functional processing uses the current category vocabulary with empty known-feature lists: residual extraction supplies requirements, but complete catalog capability matching is not yet implemented. Family matches are not SKU/price/quotation readiness. A document marked “Разобрана” completed the workflow; it is not a semantic correctness verdict.
 
-Дизайн: напрямую скопированы CSS-переменные палитры «Бюро и маркер» из
-`../kley/client/ui/src/theme.css`, шрифт Source Sans 3 и его лицензия. Нативные
-button/select/details сохраняют геометрию примитивов (радиус 0, линия 1px, высота
-кнопки 32px), клавиатурное управление и обе темы. React-движок Клея не подключён.
+`/benchmarks` preserves the read-only comparison inspector for historical source-v2 Qwen artifacts. Both areas use the copied Kley tokens/font. The server binds loopback only and requires matching Origin and JSON for mutations. This is a local single-process workbench, not a publicly authenticated multi-user deployment or Restate runtime. Do not start multiple server processes against the same run directory.
 
-Проверки: `pnpm --filter @forge/inspector test`, `pnpm --filter @forge/inspector build`.
+Validation: lifecycle/HTTP tests cover document failure isolation, retries/fresh attempts, interrupted recovery, cancellation, source URL restrictions, cross-origin rejection, JSON/XLSX exports. A browser-launched live run on 27 November 2026 collected `b2b-center:aggregate:l32616631779-1` and parsed all 3 named-product positions in 10 model calls. No catalog matches; completed without transport/contract errors. Browser checks covered selection, trace inspection, evidence highlight and filtering.

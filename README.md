@@ -20,6 +20,14 @@ pnpm --filter @forge/cli start scan examples/b2b-static/scan.json
 
 В корневом `.env` хранится конфигурация; имена переменных перечислены в `.env.example`. Секреты не добавляются в git. Подключение модели: cloud.ru `GigaChat/GigaChat-4-708B-A41`, ключ `CLOUD_RU_MODELS_KEY` (или существующий `CLOUD_RU_MODELS_KEY_SECRET`). Qwen qwen3.8-flash и qwen4-max доступны через QWEN_ENDPOINT/QWEN_TOKEN в eval-контуре; сравнение моделей продолжается.
 
+## Веб-режим по кнопке
+
+```sh
+pnpm inspector
+```
+
+Откройте http://127.0.0.1:4317: укажите страницу поиска B2B-Center, лимит карточек и модель, нажмите «Забрать и проанализировать». Есть история запусков, состояние каждой заявки, исходник и полная трасса, фильтры, отмена/повтор и JSON/XLSX. Письма и периодический сбор в этом режиме не используются. Нужны `.env` и собранный каталог Softline. [Подробности](apps/inspector/README.md).
+
 ## PostgreSQL, API и worker
 
 ```sh

@@ -1,3 +1,5 @@
+import { RunStore } from "./runs.mjs";
+import { handleRuns } from "./run-http.mjs";
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
@@ -30,7 +32,10 @@ async function jsonFile(path, fallback) {
 const prefix = (model) =>
   `outputs/arrival-evals-${model}-nothink-source-v2-routing/`;
 const staticFiles = new Map([
-  ["/", ["index.html", "text/html"]],
+  ["/", ["workbench.html", "text/html"]],
+  ["/benchmarks", ["index.html", "text/html"]],
+  ["/workbench.js", ["workbench.js", "text/javascript"]],
+  ["/workbench.css", ["workbench.css", "text/css"]],
   ["/app.js", ["app.js", "text/javascript"]],
   ["/style.css", ["style.css", "text/css"]],
   ["/kley-tokens.css", ["kley-tokens.css", "text/css"]],
@@ -39,7 +44,10 @@ const staticFiles = new Map([
     ["fonts/SourceSans3VF-Upright.ttf.woff2", "font/woff2"],
   ],
 ]);
-export function createInspectorServer() {
+export function createInspectorServer({ runStore } = {}) {
+  const ready = runStore
+    ? Promise.resolve(runStore)
+    : new RunStore(fileURLToPath(new URL("outputs/web-runs/", root))).init();
   return createServer(async (req, res) => {
     const send = (status, data) => {
       res.writeHead(status, {
@@ -57,14 +65,16 @@ export function createInspectorServer() {
         ![`http://${host}`].includes(req.headers.origin)
       )
         return send(403, { error: "Cross-origin access denied" });
-      if (req.method !== "GET")
-        return send(405, { error: "Read-only inspector" });
+
       res.setHeader("X-Content-Type-Options", "nosniff");
       res.setHeader(
         "Content-Security-Policy",
         "default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'none'",
       );
       const url = new URL(req.url, `http://${host}`);
+      if (await handleRuns(req, res, url, await ready, send)) return;
+      if (req.method !== "GET")
+        return send(405, { error: "Read-only benchmark inspector" });
       const asset = staticFiles.get(url.pathname);
       if (asset) {
         const data = await readFile(
@@ -158,23 +168,27 @@ export function createInspectorServer() {
           null,
         cacheStale: cache.stale,
         operations: Object.fromEntries(
-          ["extraction", "yesno", "tags", "choice", "discover", "position", "product"].map(
-            (op) => [
-              op,
-              calls.filter((c) => c.request.operation === op).length,
-            ],
-          ),
+          [
+            "extraction",
+            "yesno",
+            "tags",
+            "choice",
+            "discover",
+            "position",
+            "product",
+          ].map((op) => [
+            op,
+            calls.filter((c) => c.request.operation === op).length,
+          ]),
         ),
-        calls: filtered
-          .slice(offset, offset + 40)
-          .map((c) => ({
-            request: {
-              ...c.request,
-              context: { ...c.request.context, text: undefined },
-            },
-            value: c.value,
-            usage: c.response?.usage ?? c.response?.meta?.usage ?? null,
-          })),
+        calls: filtered.slice(offset, offset + 40).map((c) => ({
+          request: {
+            ...c.request,
+            context: { ...c.request.context, text: undefined },
+          },
+          value: c.value,
+          usage: c.response?.usage ?? c.response?.meta?.usage ?? null,
+        })),
         callCount: filtered.length,
         offset,
       });

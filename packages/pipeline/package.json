@@ -28,7 +28,8 @@
     "@forge/mail": "workspace:*",
     "@forge/catalog": "workspace:*",
     "zod": "^4.0.0",
-    "@forge/source-b2b-center": "workspace:*"
+    "@forge/source-b2b-center": "workspace:*",
+    "@forge/source-contract": "workspace:*"
   },
   "devDependencies": {
     "@forge/data": "workspace:*"
